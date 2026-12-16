@@ -3,3063 +3,1086 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>神秘交易所 - 魔鬼的計謀 3 (多劇本發行版)</title>
+  <title>神秘交易所 - 魔鬼的計謀 3（戰情室跨裝置發行版）</title>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
   <style>
     :root {
-      --bg-main: #0b0f17;
-      --bg-card: #131a26;
-      --bg-card-alt: #182132;
-      --bg-input: #0e141f;
-      --border: #1e293b;
-      --border-light: #334155;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --text-dim: #64748b;
-      --red-up: #ef4444;
-      --red-up-bg: rgba(239, 68, 68, 0.14);
-      --blue-down: #3b82f6;
-      --blue-down-bg: rgba(59, 130, 246, 0.14);
-      --gold: #f59e0b;
-      --gold-light: #fbbf24;
-      --gold-bg: rgba(245, 158, 11, 0.15);
-      --emerald: #10b981;
-      --emerald-bg: rgba(16, 185, 129, 0.15);
-      --purple: #a855f7;
-      --purple-bg: rgba(168, 85, 247, 0.16);
-      --radius-lg: 18px;
-      --radius-md: 12px;
-      --radius-sm: 8px;
-      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --bg-0: #060911;
+      --bg-1: #0c1220;
+      --bg-2: #121b2e;
+      --bg-3: #18233b;
+      --line: #243352;
+      --line-soft: rgba(148, 163, 184, 0.14);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --dim: #64748b;
+      --accent: #f59e0b;
+      --accent-2: #fbbf24;
+      --up: #ef4444;
+      --down: #22c55e;
+      --secret: #a855f7;
+      --info: #38bdf8;
+      --radius: 10px;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      background: var(--bg-0);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", Roboto, sans-serif;
       -webkit-tap-highlight-color: transparent;
     }
 
-    body {
-      background-color: var(--bg-main);
-      color: var(--text-main);
-      font-family: var(--font-sans);
-      line-height: 1.5;
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-
-    button, input, select, textarea {
+    button, input, select {
       font-family: inherit;
       color: inherit;
     }
 
     button {
       cursor: pointer;
-      border: none;
-      outline: none;
-      transition: transform 0.12s ease, opacity 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
-    }
-
-    button:active:not(:disabled) {
-      transform: scale(0.97);
-    }
-
-    button:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    .hidden { display: none !important; }
-    .mono { font-family: var(--font-mono); }
-    .text-up { color: var(--red-up); }
-    .text-down { color: var(--blue-down); }
-    .text-gold { color: var(--gold-light); }
-    .text-emerald { color: var(--emerald); }
-    .text-purple { color: #d8b4fe; }
-    .text-muted { color: var(--text-muted); }
-
-    /* ==================== 首頁 Landing View ==================== */
-    .landing-wrap {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 24px 16px 48px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      min-height: 100vh;
-    }
-
-    .badge-bar {
-      display: inline-flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: var(--gold-bg);
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      color: var(--gold-light);
-      font-size: 12px;
-      font-weight: 700;
-      margin: 0 auto 14px;
-    }
-
-    .btn-pill-sm {
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--bg-card-alt);
-      border: 1px solid var(--border-light);
-      color: var(--text-main);
-      font-size: 11px;
-      font-weight: 700;
-    }
-
-    .landing-header {
-      text-align: center;
-      margin-bottom: 20px;
-    }
-
-    .landing-title {
-      font-size: clamp(28px, 5vw, 44px);
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      background: linear-gradient(135deg, #ffffff 30%, #fbbf24 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 6px;
-    }
-
-    .landing-sub {
-      font-size: 13px;
-      color: var(--text-muted);
-      max-width: 600px;
-      margin: 0 auto;
-    }
-
-    /* 劇本選擇器面板 */
-    .scenario-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-lg);
-      padding: 16px 18px;
-      margin-bottom: 18px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
-    }
-
-    .scenario-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .scenario-title {
-      font-size: 14px;
-      font-weight: 900;
-      color: var(--gold-light);
-    }
-
-    .scenario-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
-
-    @media (max-width: 740px) {
-      .scenario-grid { grid-template-columns: 1fr; }
-    }
-
-    .scenario-card {
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 12px;
-      text-align: left;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .scenario-card.active {
-      border-color: var(--gold);
-      background: rgba(245, 158, 11, 0.09);
-      box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.3);
-    }
-
-    .scenario-card-name {
-      font-size: 14px;
-      font-weight: 900;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .scenario-card-desc {
-      font-size: 11px;
-      color: var(--text-muted);
-      line-height: 1.45;
-    }
-
-    .mode-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-      margin-bottom: 16px;
-    }
-
-    @media (max-width: 740px) {
-      .mode-grid { grid-template-columns: 1fr; }
-    }
-
-    .mode-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
-    }
-
-    .mode-card.gold-border { border-color: rgba(245, 158, 11, 0.4); }
-    .mode-card.purple-border { border-color: rgba(168, 85, 247, 0.4); }
-
-    .mode-card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-    }
-
-    .mode-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 13px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 22px;
-    }
-
-    .mode-tag {
-      font-size: 11px;
-      font-weight: 800;
-      padding: 4px 10px;
+      border: 1px solid var(--line);
+      background: var(--bg-2);
       border-radius: 8px;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
     }
-
-    .mode-title {
-      font-size: 18px;
-      font-weight: 900;
-      margin-bottom: 6px;
+    button:hover:not(:disabled) {
+      background: var(--bg-3);
+      border-color: #3b5282;
     }
+    button:active:not(:disabled) { transform: scale(0.98); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
 
-    .mode-desc {
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-bottom: 16px;
-      line-height: 1.55;
-    }
-
-    .btn-primary-gold {
-      width: 100%;
-      padding: 13px 16px;
-      border-radius: var(--radius-md);
-      background: linear-gradient(135deg, #f59e0b, #ea580c);
+    .btn-primary {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      border-color: #f59e0b;
       color: #090d16;
-      font-weight: 900;
-      font-size: 14px;
-      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.25);
-    }
-
-    .btn-primary-purple {
-      width: 100%;
-      padding: 13px 16px;
-      border-radius: var(--radius-md);
-      background: linear-gradient(135deg, #9333ea, #4f46e5);
-      color: #ffffff;
-      font-weight: 900;
-      font-size: 14px;
-      box-shadow: 0 8px 20px rgba(147, 51, 234, 0.28);
-    }
-
-    .btn-row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 8px;
-    }
-
-    .btn-secondary {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      background: var(--bg-card-alt);
-      border: 1px solid var(--border-light);
-      color: var(--text-main);
       font-weight: 700;
-      font-size: 12px;
     }
-
-    .btn-secondary.mt-8 { margin-top: 8px; }
-
-    .rules-strip {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 11px 16px;
-      text-align: center;
-      font-size: 12px;
-      color: var(--text-muted);
+    .btn-primary:hover:not(:disabled) {
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      border-color: #fbbf24;
     }
+    .btn-ghost { background: transparent; border-color: var(--line); color: var(--muted); }
+    .btn-sm { padding: 5px 10px; font-size: 12px; }
+    .btn-md { padding: 8px 14px; font-size: 13px; }
+    .btn-lg { padding: 11px 18px; font-size: 14px; font-weight: 700; }
 
-    /* ==================== 手機個人終端 Mobile Terminal ==================== */
-    .mobile-shell {
-      max-width: 480px;
-      margin: 0 auto;
-      min-height: 100vh;
-      background: var(--bg-main);
-      border-left: 1px solid var(--border);
-      border-right: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      padding-bottom: 84px;
-    }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .up { color: var(--up); }
+    .down { color: var(--down); }
+    .secret-col { color: var(--secret); }
+    .muted { color: var(--muted); }
 
-    .hud-header {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      background: rgba(15, 21, 33, 0.95);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-      padding: 10px 14px;
-    }
-
-    .hud-top {
+    /* Top Bar */
+    .topbar {
+      height: 46px;
+      padding: 0 14px;
+      background: var(--bg-1);
+      border-bottom: 1px solid var(--line);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .hud-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-    }
-
-    .btn-icon {
-      width: 32px;
-      height: 32px;
-      border-radius: 9px;
-      background: var(--bg-card-alt);
-      border: 1px solid var(--border);
-      color: var(--text-main);
-      font-weight: 800;
-      font-size: 13px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      gap: 10px;
       flex-shrink: 0;
     }
-
-    .hud-title-row {
+    .brand {
       display: flex;
       align-items: center;
-      gap: 6px;
-    }
-
-    .hud-player-name {
-      font-weight: 900;
+      gap: 8px;
+      font-weight: 800;
       font-size: 14px;
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
-
-    .room-pill {
-      font-size: 10px;
-      font-weight: 800;
-      padding: 2px 6px;
+    .brand-badge {
+      width: 24px;
+      height: 24px;
       border-radius: 6px;
-      background: var(--gold-bg);
-      color: var(--gold-light);
-      font-family: var(--font-mono);
-    }
-
-    .hud-meta {
-      font-size: 11px;
-      color: var(--text-muted);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .hud-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .btn-qr-mini {
-      padding: 6px 9px;
-      border-radius: 9px;
-      background: var(--emerald-bg);
-      border: 1px solid rgba(16, 185, 129, 0.45);
-      color: #6ee7b7;
-      font-size: 11px;
-      font-weight: 800;
-    }
-
-    .btn-piece {
-      padding: 6px 10px;
-      border-radius: 9px;
-      background: var(--gold-bg);
+      background: rgba(245, 158, 11, 0.16);
       border: 1px solid rgba(245, 158, 11, 0.45);
-      color: var(--gold-light);
-      font-size: 12px;
-      font-weight: 900;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .asset-grid {
+      color: var(--accent-2);
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 8px 10px;
-    }
-
-    .asset-cell:nth-child(2) {
-      border-left: 1px solid var(--border);
-      border-right: 1px solid var(--border);
-      padding: 0 8px;
-    }
-
-    .asset-cell:nth-child(3) {
-      padding-left: 8px;
-    }
-
-    .asset-label {
-      font-size: 10px;
-      color: var(--text-muted);
-    }
-
-    .asset-val {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 800;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .host-strip {
-      background: linear-gradient(90deg, rgba(16, 185, 129, 0.18), rgba(19, 26, 38, 0.95));
-      border-bottom: 1px solid rgba(16, 185, 129, 0.35);
-      padding: 8px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 12px;
-    }
-
-    .btn-force-settle {
-      padding: 5px 10px;
-      border-radius: 8px;
-      background: var(--emerald);
-      color: #062016;
-      font-weight: 900;
-      font-size: 11px;
-    }
-
-    .tab-bar {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      padding: 12px 14px 4px;
-    }
-
-    .tab-btn {
-      padding: 9px;
-      border-radius: 11px;
-      font-size: 12px;
-      font-weight: 800;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-    }
-
-    .tab-btn.active {
-      background: var(--gold);
-      border-color: var(--gold);
-      color: #090d16;
-    }
-
-    .section-pad {
-      padding: 10px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    /* 股票操作卡片 */
-    .stock-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 12px;
-    }
-
-    .stock-card.secret-active {
-      border-color: rgba(168, 85, 247, 0.65);
-      box-shadow: 0 0 0 1px rgba(168, 85, 247, 0.25);
-    }
-
-    .stock-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .stock-name-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .stock-name {
-      font-size: 15px;
-      font-weight: 900;
-    }
-
-    .tag-secret {
-      font-size: 10px;
-      font-weight: 800;
-      padding: 2px 6px;
-      border-radius: 6px;
-      background: var(--purple-bg);
-      color: #e9d5ff;
-      border: 1px solid rgba(168, 85, 247, 0.45);
-    }
-
-    .stock-sub {
-      font-size: 11px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .stock-price-box {
-      text-align: right;
-    }
-
-    .stock-price {
-      font-family: var(--font-mono);
-      font-size: 16px;
-      font-weight: 900;
-    }
-
-    .stock-delta {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-    }
-
-    .spark-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 6px 10px;
-      margin-bottom: 8px;
-    }
-
-    .clue-box {
-      font-size: 11.5px;
-      color: #e2e8f0;
-      background: rgba(30, 41, 59, 0.6);
-      border-radius: 8px;
-      padding: 7px 9px;
-      margin-bottom: 9px;
-      line-height: 1.48;
-      letter-spacing: 0.01em;
-    }
-
-    .trade-btns {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-    }
-
-    .btn-trade {
-      padding: 8px 4px;
-      border-radius: 9px;
-      font-size: 12px;
-      font-weight: 800;
-      text-align: center;
-    }
-
-    .btn-buy {
-      background: var(--red-up-bg);
-      border: 1px solid rgba(239, 68, 68, 0.4);
-      color: #fca5a5;
-    }
-
-    .btn-sell {
-      background: var(--blue-down-bg);
-      border: 1px solid rgba(59, 130, 246, 0.4);
-      color: #93c5fd;
-    }
-
-    /* 底部固定結算列 */
-    .bottom-dock {
-      position: fixed;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100%;
-      max-width: 480px;
-      background: rgba(15, 21, 33, 0.96);
-      backdrop-filter: blur(10px);
-      border-top: 1px solid var(--border);
-      padding: 10px 14px;
-      display: flex;
-      gap: 8px;
-      z-index: 35;
-    }
-
-    .btn-secret-dock {
-      padding: 12px 12px;
-      border-radius: 12px;
-      background: var(--purple-bg);
-      border: 1px solid rgba(168, 85, 247, 0.5);
-      color: #e9d5ff;
-      font-size: 12px;
-      font-weight: 800;
-      white-space: nowrap;
-    }
-
-    .btn-secret-dock.active {
-      background: #9333ea;
-      color: #fff;
-    }
-
-    .btn-commit-dock {
-      flex: 1;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #f59e0b, #ea580c);
-      color: #090d16;
+      place-items: center;
       font-size: 13px;
       font-weight: 900;
     }
-
-    .btn-commit-dock.locked {
-      background: var(--emerald);
-      color: #042217;
-    }
-
-    /* ==================== 大螢幕派對看板 Host Dashboard ==================== */
-    .host-shell {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .host-topbar {
-      background: var(--bg-card);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 20px;
-      display: flex;
-      flex-wrap: wrap;
+    .chip {
+      display: inline-flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      background: var(--bg-2);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      white-space: nowrap;
     }
+    .chip-ok { border-color: rgba(34, 197, 94, 0.45); color: #86efac; background: rgba(34, 197, 94, 0.1); }
+    .chip-warn { border-color: rgba(245, 158, 11, 0.45); color: #fde68a; background: rgba(245, 158, 11, 0.12); }
+    .chip-secret { border-color: rgba(168, 85, 247, 0.5); color: #e9d5ff; background: rgba(168, 85, 247, 0.15); }
 
-    .host-brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .host-logo {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: var(--gold-bg);
-      border: 1px solid rgba(245, 158, 11, 0.45);
-      color: var(--gold-light);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 22px;
-      font-weight: 900;
-    }
-
-    .host-controls {
+    .topbar-left, .topbar-right {
       display: flex;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
     }
 
-    .timer-pill {
+    /* Ticker Marquee */
+    .ticker-wrap {
+      height: 28px;
+      background: #080d18;
+      border-bottom: 1px solid var(--line);
+      overflow: hidden;
       display: flex;
       align-items: center;
-      gap: 8px;
-      padding: 6px 12px;
-      border-radius: 12px;
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      font-size: 12px;
+      position: relative;
+      flex-shrink: 0;
     }
-
-    .lobby-container {
-      max-width: 1080px;
-      width: 100%;
-      margin: auto;
-      padding: 24px 16px;
-    }
-
-    .lobby-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 24px;
-      display: grid;
-      grid-template-columns: 320px 1fr;
+    .ticker-track {
+      display: flex;
+      align-items: center;
       gap: 24px;
+      white-space: nowrap;
+      padding-left: 100%;
+      animation: marquee 36s linear infinite;
+      font-size: 12px;
     }
-
-    @media (max-width: 820px) {
-      .lobby-card { grid-template-columns: 1fr; }
+    .ticker-wrap:hover .ticker-track { animation-play-state: paused; }
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
     }
+    .ticker-item { display: inline-flex; align-items: center; gap: 6px; }
 
-    .qr-panel {
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 20px;
-      text-align: center;
+    /* Lobby */
+    .lobby-wrap {
+      min-height: calc(100vh - 46px);
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
+      padding: 18px;
+      background: radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.08), transparent 55%), var(--bg-0);
     }
-
-    .qr-frame {
-      background: #ffffff;
-      padding: 12px;
-      border-radius: 16px;
-      display: inline-flex;
-      margin: 10px 0 14px;
-    }
-
-    .seat-grid {
+    .lobby-card {
+      width: 100%;
+      max-width: 780px;
+      background: var(--bg-1);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
-      gap: 10px;
-      margin: 14px 0 20px;
-    }
-
-    .seat-item {
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .seat-item.human {
-      border-color: rgba(16, 185, 129, 0.55);
-      background: rgba(16, 185, 129, 0.08);
-    }
-
-    .host-board {
-      padding: 16px 20px;
-      display: grid;
-      grid-template-columns: 1fr 340px;
       gap: 16px;
-      flex: 1;
     }
-
-    @media (max-width: 1024px) {
-      .host-board { grid-template-columns: 1fr; }
-    }
-
-    .host-stocks-grid {
+    .lobby-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 12px;
-      align-content: start;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
     }
-
-    .host-sidebar {
+    .option-box {
+      background: var(--bg-2);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 6px;
+    }
+    .option-box label { font-size: 11px; color: var(--muted); font-weight: 600; }
+    .option-box select, .option-box input {
+      background: var(--bg-0);
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 7px 10px;
+      font-size: 13px;
+      width: 100%;
+    }
+    .script-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+      gap: 10px;
+    }
+    .script-card {
+      text-align: left;
+      padding: 11px 12px;
+      border-radius: 10px;
+      background: var(--bg-2);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .script-card.active {
+      border-color: var(--accent);
+      background: rgba(245, 158, 11, 0.1);
+    }
+    .script-title { font-weight: 700; font-size: 13px; color: var(--accent-2); }
+    .script-desc { font-size: 11px; color: var(--muted); line-height: 1.4; }
+
+    /* War Room Desktop (100vh zero dead space) */
+    .warroom-page {
+      height: calc(100vh - 74px);
+      display: grid;
+      grid-template-rows: 1fr 1.25fr;
+      gap: 8px;
+      padding: 8px;
+      overflow: hidden;
+    }
+    .stocks-row {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 7px;
+      min-height: 0;
+    }
+    .stock-card {
+      background: var(--bg-1);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 8px 9px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 0;
+      overflow: hidden;
+    }
+    .stock-card.is-secret {
+      border-color: rgba(168, 85, 247, 0.65);
+      background: linear-gradient(180deg, rgba(168, 85, 247, 0.12), var(--bg-1) 55%);
+    }
+    .stock-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 4px; }
+    .stock-name { font-weight: 800; font-size: 13px; line-height: 1.2; }
+    .stock-price { font-size: 15px; font-weight: 800; line-height: 1.2; }
+    .stock-chg { font-size: 11px; font-weight: 700; }
+    .stock-meta { font-size: 10px; color: var(--muted); display: flex; justify-content: space-between; gap: 4px; }
+    .stock-spark { width: 100%; height: 28px; flex-shrink: 0; }
+    .stock-rule {
+      font-size: 10px;
+      color: #cbd5e1;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--line-soft);
+      border-radius: 6px;
+      padding: 4px 6px;
+      line-height: 1.3;
+      max-height: 44px;
+      overflow-y: auto;
     }
 
-    .panel-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 14px;
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr 0.95fr;
+      gap: 8px;
+      min-height: 0;
     }
+    .panel {
+      background: var(--bg-1);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+    }
+    .panel-hd {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 6px;
+      flex-shrink: 0;
+    }
+    .panel-title { font-size: 12px; font-weight: 700; color: var(--text); }
+    .chart-box { flex: 1; min-height: 0; position: relative; }
+    .chart-box svg { width: 100%; height: 100%; display: block; }
 
+    .legend-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 4px;
+      flex-shrink: 0;
+    }
+    .legend-pill {
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--bg-2);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .legend-pill.dimmed { opacity: 0.35; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+
+    .mid-split {
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      gap: 8px;
+      min-height: 0;
+    }
+    .flow-list, .feed-list, .rank-list {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .flow-row {
+      display: grid;
+      grid-template-columns: 64px 1fr 56px;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+    }
+    .bar-track {
+      height: 8px;
+      background: var(--bg-0);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, #38bdf8, #f59e0b); }
+    .feed-item {
+      font-size: 11px;
+      padding: 4px 6px;
+      border-radius: 6px;
+      background: var(--bg-2);
+      border-left: 2px solid var(--accent);
+      line-height: 1.35;
+    }
     .rank-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 8px 10px;
-      border-radius: 10px;
-      background: var(--bg-input);
-      margin-bottom: 6px;
+      padding: 5px 7px;
+      border-radius: 7px;
+      background: var(--bg-2);
+      font-size: 11px;
+    }
+    .rank-row.human { border: 1px solid rgba(56, 189, 248, 0.45); background: rgba(56, 189, 248, 0.08); }
+
+    /* Mobile Trading Terminal */
+    .mobile-page {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 10px 10px 84px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .wallet-bar {
+      background: var(--bg-1);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      text-align: center;
+    }
+    .wallet-val { font-size: 14px; font-weight: 800; margin-top: 2px; }
+    .m-stock-card {
+      background: var(--bg-1);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .m-stock-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .trade-controls {
+      display: grid;
+      grid-template-columns: 84px 1fr 1fr 1fr;
+      gap: 6px;
+      align-items: center;
+    }
+    .trade-controls input {
+      background: var(--bg-0);
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 6px 8px;
       font-size: 13px;
+      text-align: center;
+      width: 100%;
+    }
+    .sticky-footer {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      background: rgba(12, 18, 32, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--line);
+      padding: 8px 12px;
+      display: flex;
+      justify-content: center;
+      z-index: 20;
+    }
+    .sticky-footer-inner {
+      width: 100%;
+      max-width: 640px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
     }
 
-    /* ==================== Modals & Toast ==================== */
+    /* Modals & Toast */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      z-index: 60;
-      background: rgba(4, 7, 13, 0.84);
-      backdrop-filter: blur(6px);
-      display: flex;
+      background: rgba(2, 6, 15, 0.78);
+      display: none;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 14px;
+      z-index: 50;
     }
-
-    .modal-box {
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
       width: 100%;
-      max-width: 440px;
-      max-height: 88vh;
-      overflow-y: auto;
-      background: var(--bg-card);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-lg);
-      padding: 20px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
-    }
-
-    .modal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-    }
-
-    .modal-title {
-      font-size: 17px;
-      font-weight: 900;
-    }
-
-    .input-field {
-      width: 100%;
-      background: var(--bg-input);
-      border: 1px solid var(--border-light);
-      border-radius: 11px;
-      padding: 11px 12px;
-      font-size: 14px;
-      margin-top: 5px;
-      margin-bottom: 12px;
-    }
-
-    .list-btn {
-      width: 100%;
-      text-align: left;
-      padding: 11px 12px;
-      border-radius: 11px;
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      margin-bottom: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 13px;
-    }
-
-    .list-btn:hover:not(:disabled) {
-      border-color: var(--gold);
-    }
-
-    .toast {
-      position: fixed;
-      top: 16px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 90;
-      background: #1e293b;
-      border: 1px solid var(--gold);
-      color: #fff;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
-      max-width: 92vw;
-      text-align: center;
-    }
-
-    .waiting-center {
-      flex: 1;
+      max-width: 620px;
+      max-height: 86vh;
+      background: var(--bg-1);
+      border: 1px solid var(--line);
+      border-radius: 12px;
       display: flex;
       flex-direction: column;
+      overflow: hidden;
+    }
+    .modal-hd {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
       align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 32px 20px;
+      font-weight: 800;
+    }
+    .modal-body {
+      padding: 14px 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    .modal-body h4 { color: var(--accent-2); margin-top: 4px; font-size: 14px; }
+    .modal-body ul { padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+    .toast {
+      position: fixed;
+      top: 56px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--bg-3);
+      border: 1px solid var(--accent);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      z-index: 60;
+      display: none;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+    }
+    .toast.show { display: block; }
+
+    @media (max-width: 1100px) {
+      .warroom-page {
+        height: auto;
+        min-height: calc(100vh - 74px);
+        overflow: visible;
+        grid-template-rows: auto auto;
+      }
+      .stocks-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .bottom-grid { grid-template-columns: 1fr; }
+      .chart-box { height: 220px; }
     }
   </style>
 </head>
 <body>
+  <div id="toast" class="toast"></div>
 
-  <!-- 全域提示訊息條 -->
-  <div id="toastEl" class="toast hidden"></div>
-
-  <!-- =================================================================== -->
-  <!-- 0. 首頁模式選擇 (Landing View)                                      -->
-  <!-- =================================================================== -->
-  <div id="landingView" class="landing-wrap">
-    <div class="badge-bar">
-      <span>魔鬼的計謀 3 • 多劇本發行版</span>
-      <span>|</span>
-      <span id="syncStatusText" class="text-emerald">同機多視窗即時同步就緒</span>
-      <button class="btn-pill-sm" onclick="openModal('firebaseModal')">☁️ 雲端連線設定</button>
-    </div>
-
-    <div class="landing-header">
-      <h1 class="landing-title">神秘交易所</h1>
-      <p class="landing-sub">
-        7 人滿編心理與數據股市博弈。支援「原版經典 / 華爾街暗戰 / 純隨機混洗」三大劇本，朋友掃 QR Code 加入即自動接管取代 AI！
-      </p>
-    </div>
-
-    <!-- 劇本選擇器 -->
-    <div class="scenario-box">
-      <div class="scenario-header">
-        <span class="scenario-title">🎭 選擇本局股票公式劇本（決定 7 檔股票漲跌法則）</span>
-        <span id="activeScenarioBadge" class="room-pill">目前選擇：劇本 C（純隨機混洗）</span>
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="brand">
+        <span class="brand-badge">₩</span>
+        <span>神秘交易所</span>
       </div>
-      <div class="scenario-grid">
-        <button id="scenBtn_classic" class="scenario-card" onclick="selectScenario('classic')">
-          <div class="scenario-card-name">
-            <span>📺 劇本 A：原版經典</span>
-            <span class="text-muted" style="font-size:11px;">節目還原</span>
-          </div>
-          <div class="scenario-card-desc">完整還原《魔鬼的計謀 3》第 2 日主賽原版 7 檔公式與 Logo 走勢彩蛋。</div>
-        </button>
-
-        <button id="scenBtn_wallstreet" class="scenario-card" onclick="selectScenario('wallstreet')">
-          <div class="scenario-card-name">
-            <span>🐺 劇本 B：華爾街暗戰</span>
-            <span class="text-purple" style="font-size:11px;">全新變體</span>
-          </div>
-          <div class="scenario-card-desc">7 條全新設計的籌碼博弈公式（成交量反轉、冷門股暴衝、奇偶回合反轉等）。</div>
-        </button>
-
-        <button id="scenBtn_random" class="scenario-card active" onclick="selectScenario('random')">
-          <div class="scenario-card-name">
-            <span>🎲 劇本 C：純隨機混洗</span>
-            <span class="text-gold" style="font-size:11px;">推薦高重玩</span>
-          </div>
-          <div class="scenario-card-desc">每次開局從 16+ 題庫隨機抽取 7 條規則重新洗牌配對，連房主也得靠推理破局！</div>
-        </button>
-      </div>
+      <span id="cloudChip" class="chip chip-warn">雲端連線中...</span>
+      <span id="roomChip" class="chip" style="display:none;"></span>
+      <span id="roundChip" class="chip" style="display:none;"></span>
     </div>
-
-    <div class="mode-grid">
-      <!-- 模式 1：純手機模式 -->
-      <div class="mode-card gold-border">
-        <div>
-          <div class="mode-card-top">
-            <div class="mode-icon" style="background: var(--gold-bg); border: 1px solid rgba(245,158,11,0.35);">📱</div>
-            <span class="mode-tag" style="background: var(--gold-bg); color: var(--gold-light);">免大螢幕 • 單人/聚會通用</span>
-          </div>
-          <h2 class="mode-title">純手機模式</h2>
-          <p class="mode-desc">
-            開局即自動配置 <strong>1 玩家 + 6 AI</strong>。自己玩時一鍵秒結算；聚會時點右上角 <strong class="text-gold">邀請 / QR Code</strong> 讓朋友掃碼，新玩家會<strong class="text-emerald">直接取代場上 AI</strong> 一起操盤！
-          </p>
-        </div>
-        <div>
-          <button class="btn-primary-gold" onclick="startMobileMode('mystery')">
-            🧩 開始盲猜推理（R5/10/15/20 解鎖）
-          </button>
-          <div class="btn-row-2">
-            <button class="btn-secondary" onclick="startMobileMode('open')">📊 明牌策略開局</button>
-            <button class="btn-secondary" style="border-color: rgba(16,185,129,0.45); color: #6ee7b7;" onclick="openJoinModal()">🔑 輸入房號加入</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- 模式 2：大螢幕派對模式 -->
-      <div class="mode-card purple-border">
-        <div>
-          <div class="mode-card-top">
-            <div class="mode-icon" style="background: var(--purple-bg); border: 1px solid rgba(168,85,247,0.35);">🖥️</div>
-            <span class="mode-tag" style="background: var(--purple-bg); color: #e9d5ff;">投影看板 + 手機控制器</span>
-          </div>
-          <h2 class="mode-title">大螢幕派對模式</h2>
-          <p class="mode-desc">
-            電腦投影 7 檔股票即時大盤與倒數計時。預設 <strong>7 席 AI 滿編</strong>，每位朋友用手機掃描大螢幕 <strong class="text-purple">QR Code</strong> 加入時，都會自動接管並取代一席 AI！
-          </p>
-        </div>
-        <div>
-          <button class="btn-primary-purple" onclick="openModal('createScreenModal')">
-            📺 建立大螢幕行情看板
-          </button>
-          <button class="btn-secondary mt-8" onclick="openJoinModal()">
-            📲 手機掃碼 / 輸入房號當終端
-          </button>
-        </div>
-      </div>
+    <div class="topbar-right">
+      <button class="btn-ghost btn-sm" onclick="openModal('rulesModal')">📖 規則說明</button>
+      <button class="btn-ghost btn-sm" onclick="openModal('cloudModal')">⚙️ 雲端設定</button>
+      <button id="exitBtn" class="btn-ghost btn-sm" style="display:none;" onclick="leaveRoom()">離開</button>
     </div>
+  </header>
 
-    <div class="rules-strip">
-      初始資金 <strong class="text-emerald mono">100,000 ₩</strong> • 初始皮斯 <strong class="text-gold">3 顆 (◆)</strong> • 韓股慣例 <strong class="text-up">紅漲</strong><strong class="text-down">藍跌</strong> • 最低股價 <strong class="mono">100 ₩</strong>
-    </div>
+  <div id="tickerBar" class="ticker-wrap" style="display:none;">
+    <div id="tickerTrack" class="ticker-track"></div>
   </div>
 
-  <!-- =================================================================== -->
-  <!-- 1. 大螢幕派對看板 (Host Display View)                               -->
-  <!-- =================================================================== -->
-  <div id="hostDashboardView" class="host-shell hidden">
-    <header class="host-topbar">
-      <div class="host-brand">
-        <div class="host-logo">₩</div>
-        <div>
-          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            <strong style="font-size:17px;">神秘交易所 • 大螢幕即時看板</strong>
-            <span id="hostRoomBadge" class="room-pill" style="font-size:12px;">房號: ----</span>
-            <span id="hostScenarioBadge" class="room-pill" style="background:var(--purple-bg); color:#e9d5ff;">劇本 C</span>
-          </div>
-          <div style="font-size:12px; color:var(--text-muted);">
-            回合：<strong id="hostRoundLabel" class="text-gold mono">1 / 24</strong> •
-            真人已鎖定：<strong id="hostReadyLabel" class="text-emerald mono">0 / 0</strong>（其餘 AI 自動操盤）
-          </div>
-        </div>
+  <main id="appRoot"></main>
+
+  <!-- Rules Modal -->
+  <div id="rulesModal" class="modal-backdrop" onclick="if(event.target===this)closeModal('rulesModal')">
+    <div class="modal-card">
+      <div class="modal-hd">
+        <span>📖 神秘交易所 — 完整規則手冊</span>
+        <button class="btn-ghost btn-sm" onclick="closeModal('rulesModal')">✕</button>
       </div>
-
-      <div class="host-controls">
-        <div id="hostTimerBox" class="timer-pill hidden">
-          <span class="text-muted">剩餘</span>
-          <strong id="hostTimerText" class="text-gold mono" style="font-size:18px;">02:00</strong>
-          <button id="hostPauseBtn" class="btn-pill-sm" onclick="toggleHostPause()">暫停</button>
-        </div>
-        <button id="hostSettleBtn" class="btn-primary-gold hidden" style="width:auto; padding:9px 14px; font-size:12px;" onclick="hostSettleRound()">
-          ⚡ 立即結算本回合
-        </button>
-        <button class="btn-secondary" style="width:auto;" onclick="openModal('qrModal')">📱 顯示 QR Code</button>
-        <button class="btn-secondary" style="width:auto;" onclick="exitToLanding()">離開</button>
-      </div>
-    </header>
-
-    <!-- 大廳等待畫面 -->
-    <div id="hostLobbyPanel" class="lobby-container">
-      <div class="lobby-card">
-        <div class="qr-panel">
-          <div class="text-purple" style="font-size:12px; font-weight:800;">手機掃描立即加入</div>
-          <div id="hostLobbyQr" class="qr-frame"></div>
-          <div class="text-muted" style="font-size:12px;">或開啟網頁輸入 4 碼房號</div>
-          <div id="hostLobbyCode" class="text-gold mono" style="font-size:34px; font-weight:900; letter-spacing:0.18em; margin:4px 0;">----</div>
-          <div id="hostShareUrl" class="text-muted" style="font-size:10px; word-break:break-all;"></div>
-        </div>
-
-        <div style="display:flex; flex-direction:column; justify-content:space-between;">
-          <div>
-            <h3 style="font-size:18px; font-weight:900; margin-bottom:6px;">
-              7 人交易所席位（<span id="lobbyHumanNum" class="text-emerald mono">0</span> 真人 / <span id="lobbyAiNum" class="mono">7</span> AI）
-            </h3>
-            <p class="text-muted" style="font-size:13px;">
-              場上固定維持 7 名交易員。每當有朋友掃碼加入，就會<strong class="text-emerald">自動取代其中一席 AI</strong>；未滿 7 人時剩餘席位由 AI 正常參與交易。
-            </p>
-            <div id="lobbySeatsGrid" class="seat-grid"></div>
-          </div>
-
-          <div style="border-top:1px solid var(--border); padding-top:14px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
-            <div class="text-muted" style="font-size:12px;">
-              每回合限時：<strong id="lobbyDurLabel" style="color:#fff;">120 秒</strong> • 模式：<strong id="lobbyModeLabel" class="text-gold">盲猜推理</strong>
-            </div>
-            <button class="btn-primary-gold" style="width:auto; padding:12px 24px;" onclick="hostStartGame()">
-              🚀 正式開始第 1 回合
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 開局後的大螢幕即時盤面 -->
-    <div id="hostActiveBoard" class="host-board hidden">
-      <div id="hostStocksGrid" class="host-stocks-grid"></div>
-      <div class="host-sidebar">
-        <div class="panel-box">
-          <div style="font-size:13px; font-weight:900; margin-bottom:8px;">📢 最新盤勢快報</div>
-          <div id="hostLogBox" style="font-size:12px; color:#cbd5e1; line-height:1.55;"></div>
-        </div>
-        <div class="panel-box">
-          <div style="font-size:13px; font-weight:900; margin-bottom:8px;">🏆 7 人即時資產排行榜</div>
-          <div id="hostLeaderboard"></div>
-        </div>
+      <div class="modal-body">
+        <h4>一、 基本賽制與席位</h4>
+        <ul>
+          <li><strong>回合與股票：</strong>共進行 <strong>24 回合</strong>，場上共有 <strong>7 檔股票</strong>，股價最低跌至 <strong>100 ₩</strong> 不歸零。</li>
+          <li><strong>初始資源：</strong>每位玩家開局擁有 <strong>100,000 ₩</strong> 現金與 <strong>3 顆皮斯（Piece）</strong>。</li>
+          <li><strong>7 人動態補位：</strong>固定以 7 位交易員運作，真人不足時由 AI 自動補位；新玩家加入時會接管場上 AI 席位。</li>
+        </ul>
+        <h4>二、 模式與三大劇本</h4>
+        <ul>
+          <li><strong>盲猜推理模式：</strong>開局隱藏各股規則，於第 <strong>5、10、15、20</strong> 回合逐步解鎖線索，第 20 回合全面公開。</li>
+          <li><strong>明牌策略模式：</strong>開局直接顯示全部漲跌公式，適合測試籌碼控盤與套利。</li>
+          <li><strong>三大劇本：</strong>支援「原版經典」、「華爾街暗戰」、「純隨機混洗」，每局公式與連動條件皆可變化。</li>
+        </ul>
+        <h4>三、 Secret 蓋牌與皮斯（Piece）</h4>
+        <ul>
+          <li><strong>Secret（每人限用 1 次）：</strong>發動後將指定股票的價格、買賣量與總持有量對其他玩家蓋牌隱藏 <strong>2 回合</strong>。</li>
+          <li><strong>皮斯用途（第 20 回合前）：</strong>可消耗皮斯<strong>提前偷看下一階段規則線索</strong>，或<strong>兌換現金</strong>補強資金。</li>
+        </ul>
+        <h4>四、 結算與獎金門檻</h4>
+        <ul>
+          <li>第 24 回合結算後依總資產排名，突破 <strong>10,000,000 ₩</strong> 資產門檻可達成高階獎勵目標。</li>
+        </ul>
       </div>
     </div>
   </div>
 
-  <!-- =================================================================== -->
-  <!-- 2. 手機個人終端 (純手機模式 & 大螢幕手機控制器)                     -->
-  <!-- =================================================================== -->
-  <div id="mobileTerminalView" class="mobile-shell hidden">
-    <header class="hud-header">
-      <div class="hud-top">
-        <div class="hud-left">
-          <button class="btn-icon" onclick="exitToLanding()" title="返回首頁">←</button>
-          <div style="min-width:0;">
-            <div class="hud-title-row">
-              <span id="termPlayerName" class="hud-player-name">玩家 1</span>
-              <span id="termRoomTag" class="room-pill">房號 ----</span>
-            </div>
-            <div class="hud-meta">
-              <span>第 <strong id="termRound" class="text-gold mono">1</strong>/24 回合</span>
-              <span>•</span>
-              <span>排名 <strong id="termRank" class="mono" style="color:#fff;">#1</strong></span>
-              <span>•</span>
-              <span id="termScenName" class="text-purple">純隨機混洗</span>
-              <span id="termTimerPill" class="text-gold mono hidden">⏱ 02:00</span>
-            </div>
-          </div>
+  <!-- Cloud Config Modal -->
+  <div id="cloudModal" class="modal-backdrop" onclick="if(event.target===this)closeModal('cloudModal')">
+    <div class="modal-card">
+      <div class="modal-hd">
+        <span>⚙️ Firebase 雲端連線設定</span>
+        <button class="btn-ghost btn-sm" onclick="closeModal('cloudModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="muted">目前專案已內建 <code>mystery-stock-market-ac96c</code> 設定；如需替換其他 Firebase 專案，可貼上新的 <code>firebaseConfig</code> 物件或 JSON。</p>
+        <textarea id="firebaseInput" rows="8" style="width:100%; background:var(--bg-0); border:1px solid var(--line); border-radius:8px; padding:8px; font-family:var(--font-mono); font-size:12px;"></textarea>
+        <div style="display:flex; gap:8px; justify-content:flex-end;">
+          <button class="btn-ghost btn-md" onclick="resetFirebaseConfig()">還原內建設定</button>
+          <button class="btn-primary btn-md" onclick="saveFirebaseConfig()">儲存並重新連線</button>
         </div>
-
-        <div class="hud-actions">
-          <button class="btn-qr-mini" onclick="openModal('qrModal')">📲 邀請/QR</button>
-          <button class="btn-piece" onclick="openPieceModal()">
-            <span>◆</span><span id="termPieces" class="mono">3</span>
-          </button>
-          <button class="btn-icon" onclick="openModal('helpModal')">?</button>
-        </div>
-      </div>
-
-      <div class="asset-grid">
-        <div class="asset-cell">
-          <div class="asset-label">可用現金</div>
-          <div id="termCash" class="asset-val text-emerald">100,000 ₩</div>
-        </div>
-        <div class="asset-cell">
-          <div class="asset-label">持股市值</div>
-          <div id="termStockVal" class="asset-val">0 ₩</div>
-        </div>
-        <div class="asset-cell">
-          <div class="asset-label">總資產</div>
-          <div id="termTotal" class="asset-val text-gold">100,000 ₩</div>
-        </div>
-      </div>
-    </header>
-
-    <!-- 多人純手機房主快捷結算列 -->
-    <div id="mobileHostBar" class="host-strip hidden">
-      <span>👥 <strong>多人連線中</strong> • 已鎖定 <strong id="mobHostLocked" class="mono">0/0</strong> 人</span>
-      <button class="btn-force-settle" onclick="mobileSettleRound()">⚡ 結算本回合</button>
-    </div>
-
-    <!-- 大螢幕派對模式下尚未開局時的等待畫面 -->
-    <div id="mobileWaitingBox" class="waiting-center hidden">
-      <div style="font-size:46px; margin-bottom:12px;">📱</div>
-      <h2 style="font-size:20px; font-weight:900; margin-bottom:6px;">已成功接管 AI 席位！</h2>
-      <p id="mobileWaitingSub" class="text-purple mono" style="font-size:13px; margin-bottom:12px;">房間代碼: ----</p>
-      <p class="text-muted" style="font-size:13px; max-width:280px;">
-        請注視電腦大螢幕，等待房主按下「正式開始第 1 回合」後，你的手機將自動切換為個人下單終端！
-      </p>
-    </div>
-
-    <!-- 分頁切換 -->
-    <div id="mobileTabs" class="tab-bar">
-      <button id="tabMarketBtn" class="tab-btn active" onclick="switchMobileTab('market')">📈 交易所下單 (7檔)</button>
-      <button id="tabIntelBtn" class="tab-btn" onclick="switchMobileTab('intel')">🕵️ 戰況排行 & 公式情報</button>
-    </div>
-
-    <!-- 分頁 A：7 檔股票操作列表 -->
-    <div id="mobMarketView" class="section-pad"></div>
-
-    <!-- 分頁 B：戰況排行與情報 -->
-    <div id="mobIntelView" class="section-pad hidden"></div>
-
-    <!-- 底部固定操作列 -->
-    <div id="mobileBottomDock" class="bottom-dock">
-      <button id="mobSecretBtn" class="btn-secret-dock" onclick="openSecretModal()">🔮 Secret (1/1)</button>
-      <button id="mobCommitBtn" class="btn-commit-dock" onclick="handleMobileCommit()">結束第 1 回合並結算 ➔</button>
-    </div>
-  </div>
-
-  <!-- =================================================================== -->
-  <!-- Modals (彈出視窗)                                                   -->
-  <!-- =================================================================== -->
-
-  <!-- Modal 1: 建立大螢幕房間 -->
-  <div id="createScreenModal" class="modal-backdrop hidden">
-    <div class="modal-box">
-      <div class="modal-header">
-        <span class="modal-title">📺 建立大螢幕派對看板</span>
-        <button class="btn-icon" onclick="closeModal('createScreenModal')">✕</button>
-      </div>
-      <label class="text-muted" style="font-size:12px;">每回合下單倒數時間</label>
-      <select id="screenDurSelect" class="input-field">
-        <option value="60">60 秒（快節奏派對）</option>
-        <option value="120" selected>120 秒（標準推薦）</option>
-        <option value="300">300 秒（節目原版 5 分鐘）</option>
-      </select>
-
-      <label class="text-muted" style="font-size:12px;">公式公開模式</label>
-      <select id="screenModeSelect" class="input-field">
-        <option value="mystery" selected>盲猜推理模式（R5/10/15/20 逐步解鎖）</option>
-        <option value="open">明牌策略模式（第 1 回合全公開）</option>
-      </select>
-
-      <button class="btn-primary-purple" onclick="createScreenRoom()">產生大螢幕看板與 QR Code</button>
-    </div>
-  </div>
-
-  <!-- Modal 2: 加入房間 -->
-  <div id="joinRoomModal" class="modal-backdrop hidden">
-    <div class="modal-box">
-      <div class="modal-header">
-        <span class="modal-title">📲 加入房間（接管 AI 席位）</span>
-        <button class="btn-icon" onclick="closeModal('joinRoomModal')">✕</button>
-      </div>
-      <label class="text-muted" style="font-size:12px;">4 碼房間代碼</label>
-      <input id="joinCodeInput" class="input-field mono" maxlength="4" placeholder="例如：4829" style="font-size:20px; text-align:center; letter-spacing:0.2em; font-weight:900;" />
-
-      <label class="text-muted" style="font-size:12px;">你的玩家暱稱</label>
-      <input id="joinNameInput" class="input-field" maxlength="12" placeholder="輸入暱稱（例如：東民）" />
-
-      <button class="btn-primary-gold" onclick="confirmJoinRoom()">進入交易所並取代 AI</button>
-    </div>
-  </div>
-
-  <!-- Modal 3: QR Code 邀請視窗 -->
-  <div id="qrModal" class="modal-backdrop hidden">
-    <div class="modal-box" style="text-align:center;">
-      <div class="modal-header">
-        <span class="modal-title">📲 掃描 QR Code 加入對局</span>
-        <button class="btn-icon" onclick="closeModal('qrModal')">✕</button>
-      </div>
-      <p class="text-muted" style="font-size:12px; margin-bottom:8px;">
-        朋友掃描後會自動帶入房號並<strong>取代場上一位 AI 席位</strong>（進行中亦可隨時中途加入）！
-      </p>
-      <div id="modalQrBox" class="qr-frame"></div>
-      <div id="modalRoomCodeText" class="text-gold mono" style="font-size:30px; font-weight:900; letter-spacing:0.2em; margin-bottom:10px;">----</div>
-      <div id="modalShareUrl" class="text-muted" style="font-size:11px; word-break:break-all; margin-bottom:14px;"></div>
-      <button class="btn-secondary" onclick="closeModal('qrModal')">關閉</button>
-    </div>
-  </div>
-
-  <!-- Modal 4: 皮斯 (Piece) 商店 -->
-  <div id="pieceModal" class="modal-backdrop hidden">
-    <div class="modal-box">
-      <div class="modal-header">
-        <span class="modal-title">◆ 消耗皮斯（目前持有：<span id="pieceModalCount" class="text-gold mono">3</span> 顆）</span>
-        <button class="btn-icon" onclick="closeModal('pieceModal')">✕</button>
-      </div>
-      <p class="text-muted" style="font-size:12px; margin-bottom:12px;">
-        限第 20 回合前使用。你偷看的線索只會顯示在<strong>你自己的手機上</strong>，不會公開給其他玩家或大螢幕！
-      </p>
-      <button class="list-btn" onclick="usePieceForCash()">
-        <span>💰 兌換 <strong>+10,000 ₩</strong> 虛擬現金</span>
-        <span class="text-gold font-bold">-1 ◆</span>
-      </button>
-      <div style="font-size:12px; font-weight:800; margin:12px 0 8px;">🔍 私下偷看下一階段股票公式（-1 ◆）：</div>
-      <div id="piecePeekList"></div>
-    </div>
-  </div>
-
-  <!-- Modal 5: Secret 蓋牌選擇 -->
-  <div id="secretModal" class="modal-backdrop hidden">
-    <div class="modal-box">
-      <div class="modal-header">
-        <span class="modal-title">🔮 發動特殊道具「Secret」</span>
-        <button class="btn-icon" onclick="closeModal('secretModal')">✕</button>
-      </div>
-      <p class="text-muted" style="font-size:12px; margin-bottom:12px;">
-        整場限用 1 次！結算後該股票的<strong>股價、買賣量與總持有量</strong>將對全場隱藏 2 回合（並可能觸發特定股票的 Secret 連動規則）。
-      </p>
-      <div id="secretStockList"></div>
-    </div>
-  </div>
-
-  <!-- Modal 6: 盤後結算快報 / 最終結算 -->
-  <div id="summaryModal" class="modal-backdrop hidden">
-    <div class="modal-box">
-      <div class="modal-header">
-        <span id="summaryTitle" class="modal-title">📊 回合結算快報</span>
-        <button class="btn-icon" onclick="closeModal('summaryModal')">✕</button>
-      </div>
-      <div id="summaryBody" style="font-size:13px; line-height:1.6;"></div>
-      <button class="btn-primary-gold" style="margin-top:14px;" onclick="closeModal('summaryModal')">繼續操盤</button>
-    </div>
-  </div>
-
-  <!-- Modal 7: 遊戲規則說明 -->
-  <div id="helpModal" class="modal-backdrop hidden">
-    <div class="modal-box">
-      <div class="modal-header">
-        <span class="modal-title">📖 神秘交易所核心規則</span>
-        <button class="btn-icon" onclick="closeModal('helpModal')">✕</button>
-      </div>
-      <div style="font-size:12px; color:#cbd5e1; line-height:1.65; display:flex; flex-direction:column; gap:8px;">
-        <div>• <strong>7 檔連動股市</strong>：共 24 回合，初始資金 100,000 ₩，所有股票起跳 10,000 ₩（最低 100 ₩）。</div>
-        <div>• <strong>三大劇本池</strong>：支援原版經典、華爾街暗戰與純隨機混洗（每局從 16+ 題庫隨機抽取 7 條規則重新配對）。</div>
-        <div>• <strong>線索解鎖</strong>：盲猜模式下，第 5、10、15 回合逐步解鎖部分公式文字，第 20 回合全公開。</div>
-        <div>• <strong>Secret 蓋牌</strong>：每人限用 1 次，隱藏指定股票資訊 2 回合，也是觸發 Secret 連動股暴漲的關鍵。</div>
-        <div>• <strong>7 人動態補位</strong>：任何時刻朋友掃 QR Code 加入，都會直接接管並取代場上一位 AI 席位。</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal 8: 雲端連線設定 (Firebase) -->
-  <div id="firebaseModal" class="modal-backdrop hidden">
-    <div class="modal-box">
-      <div class="modal-header">
-        <span class="modal-title">☁️ 跨手機雲端連線設定</span>
-        <button class="btn-icon" onclick="closeModal('firebaseModal')">✕</button>
-      </div>
-      <p class="text-muted" style="font-size:12px; margin-bottom:10px;">
-        貼上你的免費 Firebase Realtime Database 網址（例如 <code class="mono">https://xxx-default-rtdb.firebaseio.com</code>），或是直接把 <code class="mono">firebaseConfig</code> 貼進程式碼頂端的 <code class="mono">DEFAULT_FIREBASE_CONFIG</code>，即可讓所有掃碼的朋友跨手機即時連線：
-      </p>
-      <input id="firebaseUrlInput" class="input-field mono" placeholder="https://your-project-default-rtdb.firebaseio.com" />
-      <div class="btn-row-2">
-        <button class="btn-secondary" onclick="clearFirebaseConfig()">清除恢復本機模式</button>
-        <button class="btn-primary-gold" onclick="saveFirebaseConfig()">儲存並啟用</button>
       </div>
     </div>
   </div>
 
   <script>
-    // =========================================================================
-    // ★ 發行設定區：若希望朋友掃 QR Code 免設定直接跨手機連線，
-    //   請將你的 Firebase 設定貼進下方 DEFAULT_FIREBASE_CONFIG（填入 databaseURL 即可）
-    // =========================================================================
     const DEFAULT_FIREBASE_CONFIG = {
-      apiKey: "",
-      authDomain: "",
-      databaseURL: "", // 例如: "https://mystery-stock-default-rtdb.firebaseio.com"
-      projectId: "",
-      storageBucket: "",
-      messagingSenderId: "",
-      appId: ""
+      apiKey: "AIzaSyB2DeTIctfWK4eSbYx0HYwUTd2CSP7YRzw",
+      authDomain: "mystery-stock-market-ac96c.firebaseapp.com",
+      projectId: "mystery-stock-market-ac96c",
+      storageBucket: "mystery-stock-market-ac96c.firebasestorage.app",
+      messagingSenderId: "11537837541",
+      appId: "1:11537837541:web:bcd38ea777a2f5f042530c",
+      measurementId: "G-Z9J0VLLZP9"
     };
 
-    // =========================================================================
-    // 1. 內嵌純 JS QR Code 矩陣生成器 (離線 100% 可用，無外部 CDN 依賴)
-    // =========================================================================
-    const MiniQR = (function () {
-      const EXP = new Array(256), LOG = new Array(256);
-      for (let i = 0; i < 8; i++) EXP[i] = 1 << i;
-      for (let i = 8; i < 256; i++) EXP[i] = EXP[i - 4] ^ EXP[i - 5] ^ EXP[i - 6] ^ EXP[i - 8];
-      for (let i = 0; i < 255; i++) LOG[EXP[i]] = i;
-
-      function gfMul(a, b) {
-        if (a === 0 || b === 0) return 0;
-        return EXP[(LOG[a] + LOG[b]) % 255];
-      }
-
-      function rsGenPoly(ecLen) {
-        let poly = [1];
-        for (let i = 0; i < ecLen; i++) {
-          const next = new Array(poly.length + 1).fill(0);
-          for (let j = 0; j < poly.length; j++) {
-            next[j] ^= poly[j];
-            next[j + 1] ^= gfMul(poly[j], EXP[i]);
-          }
-          poly = next;
-        }
-        return poly;
-      }
-
-      function rsEncode(data, ecLen) {
-        const gen = rsGenPoly(ecLen);
-        const res = data.concat(new Array(ecLen).fill(0));
-        for (let i = 0; i < data.length; i++) {
-          const coef = res[i];
-          if (coef !== 0) {
-            for (let j = 0; j < gen.length; j++) {
-              res[i + j] ^= gfMul(gen[j], coef);
-            }
-          }
-        }
-        return res.slice(data.length);
-      }
-
-      const VERSIONS = [
-        null,
-        { size: 21, dataBytes: 19, ecBytes: 7, align: [] },
-        { size: 25, dataBytes: 34, ecBytes: 10, align: [6, 18] },
-        { size: 29, dataBytes: 55, ecBytes: 15, align: [6, 22] },
-        { size: 33, dataBytes: 80, ecBytes: 20, align: [6, 26] },
-        { size: 37, dataBytes: 108, ecBytes: 26, align: [6, 30] },
-        { size: 41, dataBytes: 136, ecBytes: 18, align: [6, 34] }
-      ];
-
-      function encodeBytes(text) {
-        const bytes = Array.from(new TextEncoder().encode(text));
-        let ver = 1;
-        while (ver < VERSIONS.length && bytes.length + 2 > VERSIONS[ver].dataBytes) ver++;
-        if (ver >= VERSIONS.length) ver = VERSIONS.length - 1;
-        const spec = VERSIONS[ver];
-        const maxPayload = spec.dataBytes - 2;
-        const payload = bytes.slice(0, maxPayload);
-
-        const bits = [];
-        const pushBits = (val, len) => {
-          for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
-        };
-
-        pushBits(0b0100, 4);
-        pushBits(payload.length, 8);
-        payload.forEach(b => pushBits(b, 8));
-        pushBits(0, 4);
-        while (bits.length % 8 !== 0) bits.push(0);
-
-        const codewords = [];
-        for (let i = 0; i < bits.length; i += 8) {
-          let b = 0;
-          for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
-          codewords.push(b);
-        }
-        const pads = [0xec, 0x11];
-        let pIdx = 0;
-        while (codewords.length < spec.dataBytes) {
-          codewords.push(pads[pIdx % 2]);
-          pIdx++;
-        }
-
-        const ec = rsEncode(codewords, spec.ecBytes);
-        return { ver, spec, fullCodewords: codewords.concat(ec) };
-      }
-
-      function buildMatrix(text) {
-        const { spec, fullCodewords } = encodeBytes(text);
-        const N = spec.size;
-        const mat = Array.from({ length: N }, () => new Array(N).fill(null));
-        const isFunc = Array.from({ length: N }, () => new Array(N).fill(false));
-
-        const setFunc = (r, c, val) => {
-          if (r >= 0 && r < N && c >= 0 && c < N) {
-            mat[r][c] = val ? 1 : 0;
-            isFunc[r][c] = true;
-          }
-        };
-
-        const placeFinder = (r0, c0) => {
-          for (let dr = -1; dr <= 7; dr++) {
-            for (let dc = -1; dc <= 7; dc++) {
-              const inOuter = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
-              const onBorder = dr === 0 || dr === 6 || dc === 0 || dc === 6;
-              const inInner = dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4;
-              setFunc(r0 + dr, c0 + dc, inOuter && (onBorder || inInner));
-            }
-          }
-        };
-        placeFinder(0, 0);
-        placeFinder(0, N - 7);
-        placeFinder(N - 7, 0);
-
-        if (spec.align.length > 0) {
-          const ar = spec.align[1], ac = spec.align[1];
-          for (let dr = -2; dr <= 2; dr++) {
-            for (let dc = -2; dc <= 2; dc++) {
-              const v = Math.abs(dr) === 2 || Math.abs(dc) === 2 || (dr === 0 && dc === 0);
-              setFunc(ar + dr, ac + dc, v);
-            }
-          }
-        }
-
-        for (let i = 8; i < N - 8; i++) {
-          setFunc(6, i, i % 2 === 0);
-          setFunc(i, 6, i % 2 === 0);
-        }
-
-        setFunc(N - 8, 8, 1);
-        for (let i = 0; i < 9; i++) {
-          if (!isFunc[8][i]) setFunc(8, i, 0);
-          if (!isFunc[i][8]) setFunc(i, 8, 0);
-        }
-        for (let i = 0; i < 8; i++) {
-          setFunc(8, N - 1 - i, 0);
-          setFunc(N - 1 - i, 8, 0);
-        }
-
-        const bitStream = [];
-        fullCodewords.forEach(cw => {
-          for (let b = 7; b >= 0; b--) bitStream.push((cw >> b) & 1);
-        });
-
-        let bitIdx = 0;
-        let up = true;
-        for (let col = N - 1; col >= 1; col -= 2) {
-          if (col === 6) col--;
-          for (let i = 0; i < N; i++) {
-            const row = up ? N - 1 - i : i;
-            for (let dx = 0; dx < 2; dx++) {
-              const c = col - dx;
-              if (!isFunc[row][c]) {
-                const rawBit = bitIdx < bitStream.length ? bitStream[bitIdx++] : 0;
-                const masked = ((row + c) % 2 === 0) ? (rawBit ^ 1) : rawBit;
-                mat[row][c] = masked;
-              }
-            }
-          }
-          up = !up;
-        }
-
-        const fmt = [1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1, 0, 0];
-        const coords1 = [
-          [8, 0], [8, 1], [8, 2], [8, 3], [8, 4], [8, 5], [8, 7], [8, 8],
-          [7, 8], [5, 8], [4, 8], [3, 8], [2, 8], [1, 8], [0, 8]
-        ];
-        const coords2 = [
-          [N - 1, 8], [N - 2, 8], [N - 3, 8], [N - 4, 8], [N - 5, 8], [N - 6, 8], [N - 7, 8],
-          [8, N - 8], [8, N - 7], [8, N - 6], [8, N - 5], [8, N - 4], [8, N - 3], [8, N - 2], [8, N - 1]
-        ];
-        for (let i = 0; i < 15; i++) {
-          mat[coords1[i][0]][coords1[i][1]] = fmt[i];
-          mat[coords2[i][0]][coords2[i][1]] = fmt[i];
-        }
-
-        return mat;
-      }
-
-      function renderToElement(el, text, pixelSize = 180) {
-        if (!el) return;
-        const mat = buildMatrix(text);
-        const N = mat.length;
-        const cell = Math.floor(pixelSize / (N + 2));
-        const dim = cell * (N + 2);
-        let rects = '';
-        for (let r = 0; r < N; r++) {
-          for (let c = 0; c < N; c++) {
-            if (mat[r][c] === 1) {
-              rects += `<rect x="${(c + 1) * cell}" y="${(r + 1) * cell}" width="${cell}" height="${cell}" fill="#0b0f17"/>`;
-            }
-          }
-        }
-        el.innerHTML = `<svg width="${dim}" height="${dim}" viewBox="0 0 ${dim} ${dim}" xmlns="http://www.w3.org/2000/svg"><rect width="${dim}" height="${dim}" fill="#ffffff"/>${rects}</svg>`;
-      }
-
-      return { renderToElement };
-    })();
-
-    // =========================================================================
-    // 2. 遊戲核心常數 & 多劇本動態公式題庫 (16+ 條高可玩性公式)
-    // =========================================================================
-    const MAX_ROUNDS = 24;
-    const INITIAL_CASH = 100000;
-    const INITIAL_PIECES = 3;
-    const INITIAL_PRICE = 10000;
-    const MIN_PRICE = 100;
-    const AI_ROSTER = ['張東民 (AI)', '軌道 (AI)', '河錫辰 (AI)', '李偲源 (AI)', '朴京林 (AI)', '金東載 (AI)', '徐東珠 (AI)'];
-
-    const STOCK_BASE = [
-      { id: 'notso', name: '味所金融', en: 'NotSoGood Capital' },
-      { id: 'mucho', name: '無條件建設', en: 'Mucho Construction' },
-      { id: 'banger', name: '防禦製鐵', en: 'Banger Steel' },
-      { id: 'alt', name: 'Alt 娛樂', en: 'Alt Entertainment' },
-      { id: 'open', name: '開放資安', en: 'Open Security' },
-      { id: 'coyo', name: 'CoyoTech', en: 'CoyoTech Corp' },
-      { id: 'analog', name: '類比電子', en: 'Analog Electronics' }
+    const STORAGE_FB_KEY = "msm_firebase_config_v1";
+    const AI_NAMES = ["河錫辰 (AI)", "張東民 (AI)", "朴京林 (AI)", "金東載 (AI)", "軌道 (AI)", "李偲源 (AI)", "徐東珠 (AI)"];
+    const STOCK_DEFS = [
+      { id: "S1", name: "味所金融", color: "#38bdf8", base: 10000 },
+      { id: "S2", name: "無條件建設", color: "#f59e0b", base: 10000 },
+      { id: "S3", name: "防禦製鐵", color: "#22c55e", base: 10000 },
+      { id: "S4", name: "Alt 娛樂", color: "#f472b6", base: 10000 },
+      { id: "S5", name: "開放資安", color: "#a78bfa", base: 10000 },
+      { id: "S6", name: "CoyoTech", color: "#fb7185", base: 10000 },
+      { id: "S7", name: "類比電子", color: "#34d399", base: 10000 }
     ];
 
-    // Alt 娛樂 24 回合節目 Logo 折線走勢
-    const ALT_ENT_PRICES = [
-      10000, 11200, 12800, 11000, 8800, 7200, 9500, 12400,
-      14600, 13200, 10500, 8200, 6500, 9200, 13500, 16200,
-      14800, 11600, 9400, 12000, 15200, 17800, 14500, 16800
-    ];
-
-    // 動態字元遮罩產生器：根據最終完整規則文字，自動產生 R1 / R5 / R10 / R15 漸進線索
-    function buildProgressiveClues(fullRuleText, hintSummary) {
-      const chars = Array.from(fullRuleText);
-      const maskWithRatio = (revealProb, seedOffset) => {
-        return chars.map((ch, idx) => {
-          if (' ，。；：！？（）「」＋－＋%＋₩／><＝=0123456789+-'.includes(ch)) {
-            // 數字在早期階段也要遮蔽
-            if (/[0-9]/.test(ch) && revealProb < 0.55) return '■';
-            return ch;
-          }
-          const pseudo = ((idx * 17 + seedOffset * 31) % 100) / 100;
-          return pseudo < revealProb ? ch : '□';
-        }).join('');
-      };
-
-      return [
-        `🔒 [階段 0] ${maskWithRatio(0.18, 1)}`,
-        `🔍 [階段 1] ${maskWithRatio(0.45, 2)}`,
-        `🔍 [階段 2] ${maskWithRatio(0.75, 3)}`,
-        `💡 [階段 3] ${hintSummary}`,
-        `✅ [完整規則] ${fullRuleText}`
-      ];
-    }
-
-    // 16 條動態公式題庫（支援任意配對至 7 檔股票）
-    const FORMULA_POOL = {
-      // --- 原版經典 7 條 ---
-      classic_market_breadth: {
-        id: 'classic_market_breadth',
-        tag: '景氣循環',
-        getRuleText: () => '若上一回合有 4 檔以上股票上漲 ➔ 本回合 +20%；若有 4 檔以上下跌 ➔ -10%（其餘 0%）',
-        hint: '與前一回合全體 7 檔股票「上漲／下跌檔數」連動的景氣指數股',
-        evalPrice: (ctx) => {
-          if (ctx.state.prevRoundUpCount >= 4) return Math.round(ctx.stock.price * 1.20);
-          if (ctx.state.prevRoundDownCount >= 4) return Math.round(ctx.stock.price * 0.90);
-          return ctx.stock.price;
-        }
-      },
-      classic_follow_banger: {
-        id: 'classic_follow_banger',
-        tag: '連動跟隨',
-        getRuleText: (ctx) => `若「${ctx.stockName('banger')}」本回合股價上漲 ➔ +10%；否則 ➔ -10%`,
-        hint: '同回合漲跌方向完全跟隨另一檔指定股票的連動股',
-        evalPrice: (ctx) => {
-          const rose = ctx.nextPrices.banger > ctx.state.stocks.banger.price;
-          return Math.round(ctx.stock.price * (rose ? 1.10 : 0.90));
-        }
-      },
-      classic_inverse_held: {
-        id: 'classic_inverse_held',
-        tag: '反向籌碼',
-        getRuleText: () => '本回合全體總持有股數相比上回合每 +1 股 ➔ -200 ₩；每 -1 股 ➔ +200 ₩',
-        hint: '反向操作抗跌股：大家越買進它越跌、大家越拋售它越漲',
-        evalPrice: (ctx) => {
-          const diff = ctx.heldNow - (ctx.stock.lastTotalHeld || 0);
-          return ctx.stock.price - (200 * diff);
-        }
-      },
-      classic_logo_wave: {
-        id: 'classic_logo_wave',
-        tag: '固定劇本',
-        getRuleText: () => '完全不受任何玩家買賣影響，24 回合走勢圖即為《神秘交易所》Logo 折線',
-        hint: '完全獨立於全場買賣之外的固定波段股，逢低買進即可獲利',
-        evalPrice: (ctx) => ALT_ENT_PRICES[Math.min(ctx.settledRound, ALT_ENT_PRICES.length - 1)]
-      },
-      classic_secret_analog: {
-        id: 'classic_secret_analog',
-        tag: 'Secret連動',
-        getRuleText: (ctx) => `若「${ctx.stockName('analog')}」本回合被任一玩家發動 Secret ➔ +13%；否則 ➔ -1,000 ₩`,
-        hint: '需要玩家對指定核心股發動 Secret 蓋牌才能引爆上漲的特殊股',
-        evalPrice: (ctx) => ctx.secretTriggered.analog
-          ? Math.round(ctx.stock.price * 1.13)
-          : ctx.stock.price - 1000
-      },
-      classic_buy_vs_analog: {
-        id: 'classic_buy_vs_analog',
-        tag: '買量對決',
-        getRuleText: (ctx) => `若本回合本股全體買入量 > 「${ctx.stockName('analog')}」買入量 ➔ +1,400 ₩；否則 ➔ -700 ₩`,
-        hint: '單回合全體買入股數必須壓過另一檔指定股票才會上漲',
-        evalPrice: (ctx) => (ctx.buyVol > ctx.roundBuyVol.analog)
-          ? ctx.stock.price + 1400
-          : ctx.stock.price - 700
-      },
-      classic_held_band: {
-        id: 'classic_held_band',
-        tag: '區間控盤',
-        getRuleText: () => '若回合結束時全體 7 人總持有股數介於 10～30 股（含）➔ +1,500 ₩；否則 ➔ -1,000 ₩',
-        hint: '全場總持有股數必須精準控制在特定區間內才會上漲的控盤股',
-        evalPrice: (ctx) => (ctx.heldNow >= 10 && ctx.heldNow <= 30)
-          ? ctx.stock.price + 1500
-          : ctx.stock.price - 1000
-      },
-
-      // --- 擴充 9 條全新變體公式 (供劇本 B & 劇本 C 隨機池使用) ---
-      contrarian_least_held: {
-        id: 'contrarian_least_held',
-        tag: '冷門暴衝',
-        getRuleText: () => '若本股是全場 7 檔中「總持有股數最少（可並列）」的股票 ➔ +1,600 ₩；否則 ➔ -600 ₩',
-        hint: '逆向冷門股：只要全場持有它的人最少，就會大幅上漲',
-        evalPrice: (ctx) => {
-          const minHeld = Math.min(...Object.values(ctx.totalHeldNow));
-          return ctx.heldNow <= minHeld ? ctx.stock.price + 1600 : ctx.stock.price - 600;
-        }
-      },
-      overheat_most_bought: {
-        id: 'overheat_most_bought',
-        tag: '過熱反轉',
-        getRuleText: () => '若本回合全體買入量為全場最高（大於 0 且第一）➔ -15%；否則 ➔ +800 ₩',
-        hint: '人多的地方不要去：單回合買氣最旺時反而會過熱暴跌',
-        evalPrice: (ctx) => {
-          const maxBuy = Math.max(...Object.values(ctx.roundBuyVol));
-          if (maxBuy > 0 && ctx.buyVol === maxBuy) return Math.round(ctx.stock.price * 0.85);
-          return ctx.stock.price + 800;
-        }
-      },
-      parity_round_rule: {
-        id: 'parity_round_rule',
-        tag: '奇偶節奏',
-        getRuleText: () => '偶數回合且全體總持有股數為「偶數」➔ +1,300 ₩；奇數回合且總持有為「奇數」➔ +1,300 ₩；其餘 -700 ₩',
-        hint: '與「當前回合數」及「全場總持有股數」奇偶性一致時上漲',
-        evalPrice: (ctx) => {
-          const sameParity = (ctx.settledRound % 2) === (ctx.heldNow % 2);
-          return sameParity ? ctx.stock.price + 1300 : ctx.stock.price - 700;
-        }
-      },
-      any_secret_boost: {
-        id: 'any_secret_boost',
-        tag: '暗盤效應',
-        getRuleText: () => '若本回合場上「有任何 1 檔股票」被發動 Secret ➔ +12%；若無人發動 Secret ➔ -800 ₩',
-        hint: '只要本回合有玩家交出 Secret 蓋牌，本股就會跟著受惠上漲',
-        evalPrice: (ctx) => {
-          const anySec = Object.values(ctx.secretTriggered).some(Boolean);
-          return anySec ? Math.round(ctx.stock.price * 1.12) : ctx.stock.price - 800;
-        }
-      },
-      self_secret_surge: {
-        id: 'self_secret_surge',
-        tag: '自體引爆',
-        getRuleText: () => '若「本股自己」本回合被發動 Secret ➔ +25%；否則每次被動下跌 -500 ₩',
-        hint: '直接對這檔股票自己施放 Secret 蓋牌就能讓它單回合暴漲 +25%',
-        evalPrice: (ctx) => ctx.secretTriggered[ctx.stock.id]
-          ? Math.round(ctx.stock.price * 1.25)
-          : ctx.stock.price - 500
-      },
-      cash_king_favorite: {
-        id: 'cash_king_favorite',
-        tag: '首富風向',
-        getRuleText: () => '若目前「現金最多」的玩家持有本股 >= 1 股 ➔ +1,200 ₩；否則 ➔ -700 ₩',
-        hint: '跟著場上現金最充裕的「現金王」持股走就會上漲',
-        evalPrice: (ctx) => {
-          let richest = ctx.state.players[0];
-          ctx.state.players.forEach(p => { if (p.cash > richest.cash) richest = p; });
-          return (richest && (richest.holdings[ctx.stock.id] || 0) >= 1)
-            ? ctx.stock.price + 1200
-            : ctx.stock.price - 700;
-        }
-      },
-      underdog_shield: {
-        id: 'underdog_shield',
-        tag: '弱勢扶植',
-        getRuleText: () => '若目前「總資產最後一名」的玩家持有本股 >= 2 股 ➔ +1,500 ₩；否則 ➔ -600 ₩',
-        hint: '專屬於墊底玩家的逆轉救命股，最後一名買滿 2 股以上即觸發大漲',
-        evalPrice: (ctx) => {
-          const ranked = getRankedPlayers(ctx.state);
-          const lastPlayer = ranked[ranked.length - 1];
-          return (lastPlayer && (lastPlayer.holdings[ctx.stock.id] || 0) >= 2)
-            ? ctx.stock.price + 1500
-            : ctx.stock.price - 600;
-        }
-      },
-      zero_buy_sprint: {
-        id: 'zero_buy_sprint',
-        tag: '無人問津',
-        getRuleText: () => '若本回合全體玩家「完全沒有買入本股（買入量 = 0）」➔ +1,100 ₩；有人買入則 -800 ₩',
-        hint: '只要這回合全場沒人買進它，下回合結算就會自動跳漲',
-        evalPrice: (ctx) => ctx.buyVol === 0 ? ctx.stock.price + 1100 : ctx.stock.price - 800
-      },
-      step_momentum: {
-        id: 'step_momentum',
-        tag: '慣性動能',
-        getRuleText: () => '若上一回合本股股價上漲 ➔ 本回合繼續 +10%；若上一回合下跌 ➔ 觸底反彈 +600 ₩；持平則 -900 ₩',
-        hint: '強者恆強、跌深反彈的動能股，唯獨盤整持平時會下跌',
-        evalPrice: (ctx) => {
-          if (ctx.stock.lastDelta > 0) return Math.round(ctx.stock.price * 1.10);
-          if (ctx.stock.lastDelta < 0) return ctx.stock.price + 600;
-          return ctx.stock.price - 900;
-        }
-      }
-    };
-
-    const SCENARIO_META = {
+    const SCRIPTS = {
       classic: {
-        label: '劇本 A（原版經典）',
-        short: '原版經典',
-        mapping: {
-          notso: 'classic_market_breadth',
-          mucho: 'classic_follow_banger',
-          banger: 'classic_inverse_held',
-          alt: 'classic_logo_wave',
-          open: 'classic_secret_analog',
-          coyo: 'classic_buy_vs_analog',
-          analog: 'classic_held_band'
-        }
+        id: "classic",
+        name: "劇本 A · 原版經典",
+        desc: "兼顧全場持股門檻、買賣單量差與 Secret 蓋牌連動，節奏穩健。",
+        rules: [
+          "全場持有 >= 25 股：+12%，否則 -6%；本回合有買入額外 +4%。",
+          "本回合淨買超（買進 - 賣出）> 0：+14%，淨賣超：-10%。",
+          "全場持有 <= 12 股：+15%，否則 -8%；被發動 Secret 時額外 +6%。",
+          "上回合漲幅 > 0：+10% 慣性續漲，否則 -7%。",
+          "全場持有介於 14～24 股（含）：+16%，其餘 -9%。",
+          "本回合買進總股數 >= 6 股：+13%，否則 -7%。",
+          "全場持有 >= 18 股且無人賣出：+18%，否則 -8%。"
+        ]
       },
       wallstreet: {
-        label: '劇本 B（華爾街暗戰）',
-        short: '華爾街暗戰',
-        mapping: {
-          notso: 'cash_king_favorite',
-          mucho: 'overheat_most_bought',
-          banger: 'contrarian_least_held',
-          alt: 'parity_round_rule',
-          open: 'any_secret_boost',
-          coyo: 'step_momentum',
-          analog: 'underdog_shield'
-        }
+        id: "wallstreet",
+        name: "劇本 B · 華爾街暗戰",
+        desc: "高波動對沖與籌碼集中度博弈，適合觀察大戶單向重倉。",
+        rules: [
+          "全場持有 >= 30 股：+22%，否則 -14%。",
+          "本回合買進股數 >= 8 股：+20%，否則 -12%。",
+          "全場持有 <= 8 股：+24%，被發動 Secret 時額外 +10%。",
+          "本回合有賣出行為：-15%，否則 +11%。",
+          "全場持有 >= 20 股：+15%，否則 -9%。",
+          "上回合價格低於 9,000 ₩：+19%，否則 -8%。",
+          "全場持有介於 10～22 股（含）：+17%，其餘 -11%。"
+        ]
       },
-      random: {
-        label: '劇本 C（純隨機混洗）',
-        short: '純隨機混洗',
-        mapping: null // 每次開局動態從 FORMULA_POOL 抽取 7 條洗牌
+      shuffle: {
+        id: "shuffle",
+        name: "劇本 C · 純隨機混洗",
+        desc: "每次開局隨機抽配公式與權重，杜絕背板套利，考驗臨場推理。",
+        rules: [
+          "全場持有 >= 22 股：+15%，否則 -8%。",
+          "本回合買進股數 > 賣出股數：+13%，否則 -9%。",
+          "全場持有 <= 14 股：+16%，被 Secret 蓋牌時 +5%。",
+          "本回合總成交股數 >= 5 股：+12%，否則 -7%。",
+          "全場持有 >= 16 股：+14%，否則 -8%。",
+          "本回合無人買進：-12%，有買進：+10%。",
+          "全場持有 <= 18 股且 >= 6 股：+15%，否則 -9%。"
+        ]
       }
     };
 
-    // 產生本局 7 檔股票的公式配對表
-    function generateScenarioMapping(scenarioKey) {
-      if (SCENARIO_META[scenarioKey] && SCENARIO_META[scenarioKey].mapping) {
-        return { ...SCENARIO_META[scenarioKey].mapping };
-      }
-      // 純隨機混洗：確保 dependent 規則（依賴 banger 或 analog 的規則）不會被配給 banger/analog 自己造成自我矛盾
-      const allKeys = Object.keys(FORMULA_POOL);
-      const shuffled = [...allKeys].sort(() => Math.random() - 0.5);
-      const picked = shuffled.slice(0, 7);
+    let db = null;
+    let auth = null;
+    let uid = null;
+    let unsubscribeRoom = null;
+    let currentRoom = null;
+    let focusedStockIdx = null;
 
-      // 避免 classic_follow_banger 配到 banger；避免 classic_secret_analog / classic_buy_vs_analog 配到 analog
-      const stockIds = STOCK_BASE.map(s => s.id);
-      for (let attempt = 0; attempt < 20; attempt++) {
-        let valid = true;
-        stockIds.forEach((sid, idx) => {
-          const fid = picked[idx];
-          if (sid === 'banger' && fid === 'classic_follow_banger') valid = false;
-          if (sid === 'analog' && (fid === 'classic_secret_analog' || fid === 'classic_buy_vs_analog')) valid = false;
-        });
-        if (valid) break;
-        picked.sort(() => Math.random() - 0.5);
-      }
-
-      const result = {};
-      stockIds.forEach((sid, idx) => { result[sid] = picked[idx]; });
-      return result;
-    }
-
-    // =========================================================================
-    // 3. 多人同步引擎 (BroadcastChannel 同機即時同步 + Firebase 跨裝置同步)
-    // =========================================================================
-    const bc = ('BroadcastChannel' in window) ? new BroadcastChannel('mystery_stock_s3_v5') : null;
-    const localRooms = {};
-    let activeSubCallback = null;
-    let activeSubRoom = null;
-    let firebasePollTimer = null;
-
-    function getFirebaseDbUrl() {
-      const saved = localStorage.getItem('msm_firebase_url');
-      if (saved && saved.startsWith('http')) return saved.replace(/\/+$/, '');
-      if (DEFAULT_FIREBASE_CONFIG.databaseURL && DEFAULT_FIREBASE_CONFIG.databaseURL.startsWith('http')) {
-        return DEFAULT_FIREBASE_CONFIG.databaseURL.replace(/\/+$/, '');
-      }
-      return '';
-    }
-
-    function updateSyncStatusBadge() {
-      const fb = getFirebaseDbUrl();
-      const el = document.getElementById('syncStatusText');
-      if (!el) return;
-      if (fb) {
-        el.textContent = '☁️ 雲端跨手機連線已啟用';
-        el.className = 'text-gold';
-      } else {
-        el.textContent = '同機多視窗即時同步就緒';
-        el.className = 'text-emerald';
-      }
-    }
-
-    if (bc) {
-      bc.onmessage = (ev) => {
-        const { type, roomCode, state } = ev.data || {};
-        if (type === 'STATE_UPDATE' && roomCode && state) {
-          localRooms[roomCode] = state;
-          try { localStorage.setItem(`msm_room_${roomCode}`, JSON.stringify(state)); } catch (e) {}
-          if (activeSubRoom === roomCode && activeSubCallback) {
-            activeSubCallback(state);
-          }
-        }
-      };
-    }
-
-    async function saveRoomState(roomCode, state) {
-      localRooms[roomCode] = JSON.parse(JSON.stringify(state));
-      try { localStorage.setItem(`msm_room_${roomCode}`, JSON.stringify(state)); } catch (e) {}
-      if (bc) {
-        bc.postMessage({ type: 'STATE_UPDATE', roomCode, state });
-      }
-      const fb = getFirebaseDbUrl();
-      if (fb) {
-        try {
-          await fetch(`${fb}/rooms/${roomCode}.json`, {
-            method: 'PUT',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(state)
-          });
-        } catch (err) {
-          console.warn('Firebase write failed:', err);
-        }
-      }
-    }
-
-    async function fetchRoomState(roomCode) {
-      const fb = getFirebaseDbUrl();
-      if (fb) {
-        try {
-          const res = await fetch(`${fb}/rooms/${roomCode}.json`);
-          if (res.ok) {
-            const data = await res.json();
-            if (data) {
-              localRooms[roomCode] = data;
-              return data;
-            }
-          }
-        } catch (err) {
-          console.warn('Firebase fetch failed:', err);
-        }
-      }
-      if (localRooms[roomCode]) return localRooms[roomCode];
-      try {
-        const raw = localStorage.getItem(`msm_room_${roomCode}`);
-        if (raw) return JSON.parse(raw);
-      } catch (e) {}
-      return null;
-    }
-
-    function subscribeToRoom(roomCode, callback) {
-      activeSubRoom = roomCode;
-      activeSubCallback = callback;
-      if (firebasePollTimer) clearInterval(firebasePollTimer);
-
-      const fb = getFirebaseDbUrl();
-      if (fb) {
-        firebasePollTimer = setInterval(async () => {
-          const latest = await fetchRoomState(roomCode);
-          if (latest && activeSubRoom === roomCode && activeSubCallback) {
-            activeSubCallback(latest);
-          }
-        }, 1800);
-      }
-    }
-
-    window.openModal = (id) => {
-      if (id === 'firebaseModal') {
-        document.getElementById('firebaseUrlInput').value = getFirebaseDbUrl();
-      }
-      document.getElementById(id).classList.remove('hidden');
+    let lobbyState = {
+      mode: "warroom",
+      script: "classic",
+      revealMode: "blind",
+      roundSeconds: 90,
+      nickname: "鄭兆鈞",
+      joinCode: ""
     };
 
-    window.closeModal = (id) => {
-      document.getElementById(id).classList.add('hidden');
+    let mobileDraft = {
+      orders: {},
+      secretTarget: "S1",
+      ready: false
     };
 
-    window.saveFirebaseConfig = () => {
-      const val = document.getElementById('firebaseUrlInput').value.trim();
-      if (val && !val.startsWith('http')) {
-        showToast('請輸入有效的 https:// 網址！');
-        return;
-      }
-      localStorage.setItem('msm_firebase_url', val);
-      updateSyncStatusBadge();
-      closeModal('firebaseModal');
-      showToast(val ? '☁️ 已啟用雲端跨手機連線！' : '已切換為本機同步模式。');
-    };
-
-    window.clearFirebaseConfig = () => {
-      localStorage.removeItem('msm_firebase_url');
-      document.getElementById('firebaseUrlInput').value = '';
-      updateSyncStatusBadge();
-      closeModal('firebaseModal');
-      showToast('已清除雲端設定。');
-    };
-
-    // =========================================================================
-    // 4. 應用程式狀態與劇本初始化
-    // =========================================================================
-    let selectedScenario = 'random'; // 'classic' | 'wallstreet' | 'random'
-
-    window.selectScenario = (key) => {
-      selectedScenario = key;
-      ['classic', 'wallstreet', 'random'].forEach(k => {
-        document.getElementById(`scenBtn_${k}`).classList.toggle('active', k === key);
-      });
-      document.getElementById('activeScenarioBadge').textContent = `目前選擇：${SCENARIO_META[key].label}`;
-    };
-
-    let session = {
-      role: 'landing',
-      roomCode: null,
-      myPlayerId: null,
-      state: null,
-      mobileTab: 'market',
-      hostTimer: null,
-      hostPaused: false
-    };
-
-    let toastTimeout = null;
     function showToast(msg) {
-      const el = document.getElementById('toastEl');
+      const el = document.getElementById("toast");
       el.textContent = msg;
-      el.classList.remove('hidden');
-      if (toastTimeout) clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => el.classList.add('hidden'), 3200);
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2400);
     }
 
-    function showView(viewId) {
-      ['landingView', 'hostDashboardView', 'mobileTerminalView'].forEach(id => {
-        document.getElementById(id).classList.add('hidden');
-      });
-      document.getElementById(viewId).classList.remove('hidden');
+    function openModal(id) {
+      if (id === "cloudModal") {
+        document.getElementById("firebaseInput").value = JSON.stringify(getActiveFirebaseConfig(), null, 2);
+      }
+      document.getElementById(id).classList.add("open");
     }
 
-    function formatTime(sec) {
-      const m = Math.floor(sec / 60).toString().padStart(2, '0');
-      const s = (sec % 60).toString().padStart(2, '0');
-      return `${m}:${s}`;
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
     }
 
-    function createPlayer(id, name, isAI) {
-      return {
-        id,
+    function getActiveFirebaseConfig() {
+      try {
+        const raw = localStorage.getItem(STORAGE_FB_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.projectId && parsed.apiKey) return parsed;
+        }
+      } catch (_) {}
+      return DEFAULT_FIREBASE_CONFIG;
+    }
+
+    function parseConfigText(text) {
+      const trimmed = text.trim();
+      const match = trimmed.match(/\{[\s\S]*\}/);
+      if (!match) throw new Error("找不到設定物件");
+      const jsonLike = match[0]
+        .replace(/\/\/[^\n]*/g, "")
+        .replace(/([a-zA-Z0-9_]+)\s*:/g, '"$1":')
+        .replace(/'/g, '"')
+        .replace(/,\s*([}\]])/g, "$1");
+      return JSON.parse(jsonLike);
+    }
+
+    function saveFirebaseConfig() {
+      try {
+        const cfg = parseConfigText(document.getElementById("firebaseInput").value);
+        localStorage.setItem(STORAGE_FB_KEY, JSON.stringify(cfg));
+        closeModal("cloudModal");
+        initFirebase();
+        showToast("已更新 Firebase 連線設定");
+      } catch (e) {
+        showToast("設定格式有誤，請檢查大括號內容");
+      }
+    }
+
+    function resetFirebaseConfig() {
+      localStorage.removeItem(STORAGE_FB_KEY);
+      document.getElementById("firebaseInput").value = JSON.stringify(DEFAULT_FIREBASE_CONFIG, null, 2);
+      initFirebase();
+      showToast("已還原內建專案設定");
+    }
+
+    async function initFirebase() {
+      const chip = document.getElementById("cloudChip");
+      const cfg = getActiveFirebaseConfig();
+      try {
+        const existingApp = firebase.apps.find(a => a.name === "msmApp");
+        const app = existingApp ? await existingApp.delete().then(() => firebase.initializeApp(cfg, "msmApp")) : firebase.initializeApp(cfg, "msmApp");
+        auth = app.auth();
+        db = app.firestore();
+        if (!auth.currentUser) {
+          await auth.signInAnonymously();
+        }
+        uid = auth.currentUser.uid;
+        chip.textContent = "雲端已連線";
+        chip.className = "chip chip-ok";
+      } catch (err) {
+        console.error(err);
+        chip.textContent = "雲端連線異常";
+        chip.className = "chip chip-warn";
+      }
+    }
+
+    function formatWon(n) {
+      return `${Math.round(Number(n) || 0).toLocaleString("en-US")} ₩`;
+    }
+
+    function getUnlockedCluesCount(room) {
+      if (room.revealMode === "open") return 4;
+      const r = room.round || 1;
+      if (r >= 20) return 4;
+      if (r >= 15) return 3;
+      if (r >= 10) return 2;
+      if (r >= 5) return 1;
+      return 0;
+    }
+
+    function getStockRuleDisplay(room, stockIdx) {
+      const script = SCRIPTS[room.script] || SCRIPTS.classic;
+      const fullRule = script.rules[stockIdx];
+      const clues = getUnlockedCluesCount(room);
+      if (clues >= 4) return fullRule;
+      const parts = fullRule.split("；");
+      if (clues === 0) return `盲猜階段（第 5/10/15/20 回合逐步解鎖線索）`;
+      return `線索 ${clues}/4：${parts.slice(0, Math.min(clues, parts.length)).join("；")}`;
+    }
+
+    function createInitialRoom(code, opts) {
+      const players = AI_NAMES.map((name, idx) => ({
+        id: `ai_${idx}`,
         name,
-        isAI,
-        cash: INITIAL_CASH,
-        pieces: INITIAL_PIECES,
+        isAI: true,
+        cash: 100000,
+        pieces: 3,
         secretUsed: false,
-        pendingSecret: null,
-        lockedIn: false,
-        holdings: { notso: 0, mucho: 0, banger: 0, alt: 0, open: 0, coyo: 0, analog: 0 },
-        roundBought: { notso: 0, mucho: 0, banger: 0, alt: 0, open: 0, coyo: 0, analog: 0 },
-        privateClues: { notso: 0, mucho: 0, banger: 0, alt: 0, open: 0, coyo: 0, analog: 0 }
-      };
-    }
+        ready: true,
+        holdings: { S1: 0, S2: 0, S3: 0, S4: 0, S5: 0, S6: 0, S7: 0 },
+        lastOrders: {}
+      }));
 
-    function createInitialState({ hostType, ruleMode, scenarioKey, roundDuration = 120 }) {
-      const mapping = generateScenarioMapping(scenarioKey);
-      const stockNameHelper = (sid) => STOCK_BASE.find(b => b.id === sid)?.name || sid;
-
-      const stocks = {};
-      STOCK_BASE.forEach(base => {
-        const formulaId = mapping[base.id];
-        const formulaObj = FORMULA_POOL[formulaId];
-        const fullRuleText = formulaObj.getRuleText({ stockName: stockNameHelper });
-        const clues = buildProgressiveClues(fullRuleText, formulaObj.hint);
-
-        stocks[base.id] = {
-          id: base.id,
-          name: base.name,
-          en: base.en,
-          formulaId,
-          formulaTag: formulaObj.tag,
-          clues,
-          price: INITIAL_PRICE,
-          prevPrice: INITIAL_PRICE,
-          history: [INITIAL_PRICE],
-          publicClueLevel: ruleMode === 'open' ? 4 : 0,
-          secretRemainingRounds: 0,
-          lastTotalHeld: 0,
-          lastBuyVolume: 0,
-          lastDelta: 0,
-          lastDeltaPct: 0
-        };
-      });
+      const stocks = STOCK_DEFS.map(s => ({
+        id: s.id,
+        name: s.name,
+        color: s.color,
+        price: s.base,
+        prevPrice: s.base,
+        history: [s.base],
+        totalHeld: 0,
+        lastBought: 0,
+        lastSold: 0,
+        secretRoundsLeft: 0
+      }));
 
       return {
-        hostType,
-        ruleMode,
-        scenarioKey,
-        scenarioLabel: SCENARIO_META[scenarioKey].short,
-        status: hostType === 'screen' ? 'lobby' : 'playing',
+        code,
+        hostId: uid || "local_host",
+        mode: opts.mode,
+        script: opts.script,
+        revealMode: opts.revealMode,
+        roundSeconds: opts.roundSeconds || 90,
         round: 1,
-        roundDuration,
-        timeLeft: roundDuration,
+        maxRounds: 24,
+        status: "lobby",
+        players,
         stocks,
-        players: [],
-        prevRoundUpCount: 0,
-        prevRoundDownCount: 0,
-        latestLog: `【${SCENARIO_META[scenarioKey].label}】第 1 回合交易開始！所有股票起跳價 10,000 ₩。`
+        feed: [
+          `交易所開市！劇本：${SCRIPTS[opts.script]?.name || opts.script}，共 24 回合。`
+        ],
+        updatedAt: Date.now()
       };
     }
 
-    function getPlayerTotalAssets(player, stocks) {
-      let stockVal = 0;
-      STOCK_BASE.forEach(d => {
-        stockVal += (player.holdings[d.id] || 0) * stocks[d.id].price;
-      });
-      return player.cash + stockVal;
-    }
+    async function createRoomAction() {
+      const mode = document.getElementById("lobbyMode").value;
+      const revealMode = document.getElementById("lobbyReveal").value;
+      const roundSeconds = Number(document.getElementById("lobbySec").value) || 90;
+      const nickname = (document.getElementById("lobbyNick").value || "玩家").trim();
+      lobbyState = { ...lobbyState, mode, revealMode, roundSeconds, nickname };
 
-    function getRankedPlayers(state) {
-      return [...state.players]
-        .map(p => ({ ...p, totalAssets: getPlayerTotalAssets(p, state.stocks) }))
-        .sort((a, b) => b.totalAssets - a.totalAssets);
-    }
+      if (!db) await initFirebase();
+      const code = String(Math.floor(1000 + Math.random() * 9000));
+      const room = createInitialRoom(code, lobbyState);
 
-    function renderRoomQRs(roomCode) {
-      const baseUrl = window.location.href.split('?')[0];
-      const joinUrl = `${baseUrl}?room=${roomCode}`;
-      MiniQR.renderToElement(document.getElementById('modalQrBox'), joinUrl, 200);
-      document.getElementById('modalRoomCodeText').textContent = roomCode;
-      document.getElementById('modalShareUrl').textContent = joinUrl;
-      return joinUrl;
-    }
-
-    function renderSparklineSVG(history, isUp) {
-      const w = 110, h = 28;
-      if (!history || history.length < 2) {
-        return `<svg width="${w}" height="${h}"><line x1="2" y1="${h / 2}" x2="${w - 2}" y2="${h / 2}" stroke="#475569" stroke-width="2" stroke-dasharray="3,3"/></svg>`;
-      }
-      const min = Math.min(...history);
-      const max = Math.max(...history);
-      const span = max - min || 1;
-      const pts = history.map((val, idx) => {
-        const x = 3 + (idx / (history.length - 1)) * (w - 6);
-        const y = (h - 4) - ((val - min) / span) * (h - 8);
-        return `${x.toFixed(1)},${y.toFixed(1)}`;
-      }).join(' ');
-      const stroke = isUp ? '#ef4444' : '#3b82f6';
-      return `<svg width="${w}" height="${h}"><polyline fill="none" stroke="${stroke}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="${pts}"/></svg>`;
-    }
-
-    // =========================================================================
-    // 5. 模式 1：純手機模式 (1 真人 + 6 AI，隨時掃碼取代 AI)
-    // =========================================================================
-    window.startMobileMode = async (ruleMode) => {
-      const roomCode = Math.floor(1000 + Math.random() * 9000).toString();
-      const state = createInitialState({ hostType: 'mobile', ruleMode, scenarioKey: selectedScenario });
-      const myId = `host_${Date.now()}`;
-
-      state.players.push(createPlayer(myId, '玩家 1 (房主)', false));
-      for (let i = 0; i < 6; i++) {
-        state.players.push(createPlayer(`ai_${i}`, AI_ROSTER[i], true));
-      }
-
-      session = {
-        role: 'mobile_host',
-        roomCode,
-        myPlayerId: myId,
-        state,
-        mobileTab: 'market',
-        hostTimer: null,
-        hostPaused: false
-      };
-
-      renderRoomQRs(roomCode);
-      await saveRoomState(roomCode, state);
-
-      showView('mobileTerminalView');
-      document.getElementById('termPlayerName').textContent = '玩家 1 (房主)';
-      document.getElementById('termRoomTag').textContent = `房號 ${roomCode}`;
-      document.getElementById('termScenName').textContent = state.scenarioLabel;
-
-      subscribeToRoom(roomCode, (latest) => {
-        const prevHumans = session.state ? session.state.players.filter(p => !p.isAI).length : 1;
-        const currHumans = latest.players.filter(p => !p.isAI).length;
-        session.state = latest;
-        if (currHumans > prevHumans) {
-          const joined = [...latest.players].reverse().find(p => !p.isAI);
-          showToast(`🎉 ${joined ? joined.name : '朋友'} 已掃碼加入並接管了 1 席 AI！`);
-        }
-        renderMobileTerminal();
-      });
-
-      renderMobileTerminal();
-      showToast(`【${state.scenarioLabel}】房號 ${roomCode} 已開啟！點右上角可隨時邀朋友取代 AI。`);
-    };
-
-    // =========================================================================
-    // 6. 模式 2：大螢幕派對模式 (7 席 AI 滿編，掃碼自動取代 AI)
-    // =========================================================================
-    window.createScreenRoom = async () => {
-      const dur = parseInt(document.getElementById('screenDurSelect').value, 10);
-      const ruleMode = document.getElementById('screenModeSelect').value;
-      const roomCode = Math.floor(1000 + Math.random() * 9000).toString();
-
-      const state = createInitialState({
-        hostType: 'screen',
-        ruleMode,
-        scenarioKey: selectedScenario,
-        roundDuration: dur
-      });
-      for (let i = 0; i < 7; i++) {
-        state.players.push(createPlayer(`ai_${i}`, AI_ROSTER[i], true));
-      }
-
-      session = {
-        role: 'screen_host',
-        roomCode,
-        myPlayerId: null,
-        state,
-        mobileTab: 'market',
-        hostTimer: null,
-        hostPaused: false
-      };
-
-      const joinUrl = renderRoomQRs(roomCode);
-      await saveRoomState(roomCode, state);
-
-      closeModal('createScreenModal');
-      showView('hostDashboardView');
-
-      document.getElementById('hostRoomBadge').textContent = `房號: ${roomCode}`;
-      document.getElementById('hostScenarioBadge').textContent = state.scenarioLabel;
-      document.getElementById('hostLobbyCode').textContent = roomCode;
-      document.getElementById('hostShareUrl').textContent = joinUrl;
-      document.getElementById('lobbyDurLabel').textContent = `${dur} 秒`;
-      document.getElementById('lobbyModeLabel').textContent = ruleMode === 'open' ? '明牌全公開' : '盲猜推理';
-      MiniQR.renderToElement(document.getElementById('hostLobbyQr'), joinUrl, 180);
-
-      subscribeToRoom(roomCode, (latest) => {
-        session.state = latest;
-        renderHostDashboard();
-      });
-
-      renderHostDashboard();
-      showToast(`大螢幕看板 ${roomCode} (${state.scenarioLabel}) 已建立！掃碼即自動接管 AI。`);
-    };
-
-    window.hostStartGame = async () => {
-      const state = session.state;
-      state.status = 'playing';
-      state.timeLeft = state.roundDuration;
-      state.latestLog = `【${state.scenarioLabel}】第 1 回合交易正式開始！請玩家在手機端進行買賣與 Secret 決策。`;
-      await saveRoomState(session.roomCode, state);
-      startHostTimer();
-      renderHostDashboard();
-    };
-
-    function startHostTimer() {
-      if (session.hostTimer) clearInterval(session.hostTimer);
-      session.hostPaused = false;
-      document.getElementById('hostPauseBtn').textContent = '暫停';
-
-      session.hostTimer = setInterval(async () => {
-        const state = session.state;
-        if (!state || state.status !== 'playing' || session.hostPaused) return;
-        if (state.timeLeft > 0) {
-          state.timeLeft -= 1;
-          document.getElementById('hostTimerText').textContent = formatTime(state.timeLeft);
-          if (state.timeLeft % 5 === 0 || state.timeLeft <= 5) {
-            await saveRoomState(session.roomCode, state);
-          }
-        } else {
-          await hostSettleRound();
-        }
-      }, 1000);
-    }
-
-    window.toggleHostPause = () => {
-      session.hostPaused = !session.hostPaused;
-      document.getElementById('hostPauseBtn').textContent = session.hostPaused ? '繼續' : '暫停';
-    };
-
-    window.hostSettleRound = async () => {
-      const state = session.state;
-      if (!state || state.status !== 'playing') return;
-      const { unlocked, settledRound } = executeRoundSettlement(state);
-      state.timeLeft = state.roundDuration;
-      await saveRoomState(session.roomCode, state);
-      renderHostDashboard();
-
-      if (state.status === 'finished') {
-        if (session.hostTimer) clearInterval(session.hostTimer);
-        showFinalSummary(state, null);
-      } else {
-        showToast(unlocked
-          ? `第 ${settledRound} 回合結算完成！系統已解鎖新一階段股票規則！`
-          : `第 ${settledRound} 回合結算完成，進入第 ${state.round} 回合！`);
-      }
-    };
-
-    // =========================================================================
-    // 7. 手機端加入房間（自動接管取代 1 位 AI 席位）
-    // =========================================================================
-    window.openJoinModal = (prefill = '') => {
-      if (prefill) document.getElementById('joinCodeInput').value = prefill;
-      openModal('joinRoomModal');
-    };
-
-    window.confirmJoinRoom = async () => {
-      const code = document.getElementById('joinCodeInput').value.trim();
-      const nickname = document.getElementById('joinNameInput').value.trim() || `玩家${Math.floor(10 + Math.random() * 89)}`;
-
-      if (code.length !== 4) {
-        showToast('請輸入 4 碼房間代碼！');
-        return;
-      }
-
-      const state = await fetchRoomState(code);
-      if (!state) {
-        showToast(`找不到房號 ${code}，請確認 QR Code 或房號是否正確！`);
-        return;
-      }
-      if (state.status === 'finished') {
-        showToast('該房間對局已經結束囉！');
-        return;
-      }
-
-      const aiIdx = state.players.findIndex(p => p.isAI);
-      if (aiIdx === -1) {
-        showToast('該房間 7 個席位已全數為真人玩家，無法再加入！');
-        return;
-      }
-
-      const replacedAi = state.players[aiIdx];
-      const myId = `p_${Date.now()}_${Math.floor(Math.random() * 999)}`;
-
-      state.players[aiIdx] = {
-        ...replacedAi,
-        id: myId,
-        name: nickname,
-        isAI: false,
-        lockedIn: false,
-        pendingSecret: null
-      };
-
-      await saveRoomState(code, state);
-
-      session = {
-        role: 'party_player',
-        roomCode: code,
-        myPlayerId: myId,
-        state,
-        mobileTab: 'market',
-        hostTimer: null,
-        hostPaused: false
-      };
-
-      renderRoomQRs(code);
-      closeModal('joinRoomModal');
-      showView('mobileTerminalView');
-      document.getElementById('termPlayerName').textContent = nickname;
-      document.getElementById('termRoomTag').textContent = `房號 ${code}`;
-      document.getElementById('termScenName').textContent = state.scenarioLabel || '標準局';
-      document.getElementById('mobileWaitingSub').textContent = `房間代碼: ${code} • 已接管 ${replacedAi.name}`;
-
-      subscribeToRoom(code, (latest) => {
-        const prevRound = session.state ? session.state.round : 1;
-        session.state = latest;
-        if (latest.round > prevRound) {
-          showToast(`第 ${prevRound} 回合已結算！進入第 ${latest.round} 回合。`);
-        }
-        if (latest.status === 'finished' && prevRound === MAX_ROUNDS) {
-          showFinalSummary(latest, myId);
-        }
-        renderMobileTerminal();
-      });
-
-      renderMobileTerminal();
-      showToast(`成功加入房號 ${code}，你已取代「${replacedAi.name}」！`);
-    };
-
-    // =========================================================================
-    // 8. 手機個人終端操盤邏輯（買賣 / 皮斯 / Secret / 結算）
-    // =========================================================================
-    function getMe() {
-      if (!session.state) return null;
-      return session.state.players.find(p => p.id === session.myPlayerId);
-    }
-
-    window.buyStock = async (stockId, qty) => {
-      const state = session.state;
-      const me = getMe();
-      if (!state || !me || state.status !== 'playing') return;
-      if (me.lockedIn) {
-        showToast('你已鎖定本回合下單，請先點擊下方解除鎖定再修改！');
-        return;
-      }
-
-      const stock = state.stocks[stockId];
-      const maxAffordable = Math.floor(me.cash / stock.price);
-      const actualQty = Math.min(qty, maxAffordable);
-      if (actualQty <= 0) {
-        showToast('可用現金不足！');
-        return;
-      }
-
-      me.cash -= actualQty * stock.price;
-      me.holdings[stockId] += actualQty;
-      me.roundBought[stockId] += actualQty;
-      renderMobileTerminal();
-      await saveRoomState(session.roomCode, state);
-    };
-
-    window.sellStock = async (stockId, qty) => {
-      const state = session.state;
-      const me = getMe();
-      if (!state || !me || state.status !== 'playing') return;
-      if (me.lockedIn) {
-        showToast('你已鎖定本回合下單，請先點擊下方解除鎖定再修改！');
-        return;
-      }
-
-      const owned = me.holdings[stockId] || 0;
-      const actualQty = qty === 'ALL' ? owned : Math.min(qty, owned);
-      if (actualQty <= 0) {
-        showToast('目前沒有可賣出的持股！');
-        return;
-      }
-
-      const stock = state.stocks[stockId];
-      me.holdings[stockId] -= actualQty;
-      me.cash += actualQty * stock.price;
-      renderMobileTerminal();
-      await saveRoomState(session.roomCode, state);
-    };
-
-    window.openPieceModal = () => {
-      const state = session.state;
-      const me = getMe();
-      if (!state || !me) return;
-
-      document.getElementById('pieceModalCount').textContent = me.pieces;
-      const list = document.getElementById('piecePeekList');
-
-      if (state.round >= 20) {
-        list.innerHTML = `<div class="text-muted" style="font-size:12px;">第 20 回合起已全場公開所有公式，無需再消耗皮斯偷看。</div>`;
-      } else {
-        list.innerHTML = STOCK_BASE.map(base => {
-          const st = state.stocks[base.id];
-          const curLvl = Math.max(st.publicClueLevel, me.privateClues[base.id] || 0);
-          const maxed = curLvl >= 4;
-          return `
-            <button class="list-btn" ${maxed || me.pieces < 1 ? 'disabled' : ''} onclick="usePieceToPeek('${base.id}')">
-              <div>
-                <strong>${base.name}</strong>
-                <div class="text-muted" style="font-size:11px;">目前你的線索等級：階段 ${curLvl} / 4</div>
-              </div>
-              <span class="text-gold font-bold">${maxed ? '已全解鎖' : '偷看下一階段 (-1 ◆)'}</span>
-            </button>
-          `;
-        }).join('');
-      }
-      openModal('pieceModal');
-    };
-
-    window.usePieceForCash = async () => {
-      const state = session.state;
-      const me = getMe();
-      if (!state || !me || me.pieces < 1) {
-        showToast('皮斯不足！');
-        return;
-      }
-      if (state.round >= 20) {
-        showToast('第 20 回合後已無法使用皮斯兌換！');
-        return;
-      }
-      me.pieces -= 1;
-      me.cash += 10000;
-      closeModal('pieceModal');
-      renderMobileTerminal();
-      await saveRoomState(session.roomCode, state);
-      showToast('已消耗 1 顆皮斯，獲得 +10,000 ₩ 現金！');
-    };
-
-    window.usePieceToPeek = async (stockId) => {
-      const state = session.state;
-      const me = getMe();
-      if (!state || !me || me.pieces < 1) return;
-      const st = state.stocks[stockId];
-      const curLvl = Math.max(st.publicClueLevel, me.privateClues[stockId] || 0);
-      if (curLvl >= 4) return;
-
-      me.pieces -= 1;
-      me.privateClues[stockId] = curLvl + 1;
-      closeModal('pieceModal');
-      renderMobileTerminal();
-      await saveRoomState(session.roomCode, state);
-      showToast(`🔍 已在你的手機私下解鎖「${st.name}」階段 ${curLvl + 1} 線索！`);
-    };
-
-    window.openSecretModal = () => {
-      const state = session.state;
-      const me = getMe();
-      if (!state || !me) return;
-      if (me.secretUsed) {
-        showToast('你本場的 Secret 已經使用完畢！');
-        return;
-      }
-      if (me.lockedIn) {
-        showToast('請先解除下單鎖定再設定 Secret！');
-        return;
-      }
-
-      const list = document.getElementById('secretStockList');
-      list.innerHTML = STOCK_BASE.map(base => {
-        const selected = me.pendingSecret === base.id;
-        return `
-          <button class="list-btn" style="${selected ? 'border-color:var(--purple); background:var(--purple-bg);' : ''}" onclick="togglePendingSecret('${base.id}')">
-            <div>
-              <strong>${base.name}</strong>
-              <div class="text-muted" style="font-size:11px;">${base.en}</div>
-            </div>
-            <span class="text-purple font-bold">${selected ? '✓ 已預約（點擊取消）' : '選擇蓋牌'}</span>
-          </button>
-        `;
-      }).join('');
-      openModal('secretModal');
-    };
-
-    window.togglePendingSecret = async (stockId) => {
-      const me = getMe();
-      if (!me || me.secretUsed) return;
-      me.pendingSecret = (me.pendingSecret === stockId) ? null : stockId;
-      closeModal('secretModal');
-      renderMobileTerminal();
-      await saveRoomState(session.roomCode, session.state);
-      if (me.pendingSecret) {
-        const base = STOCK_BASE.find(d => d.id === stockId);
-        showToast(`🔮 已預約本回合結算時對「${base.name}」發動 Secret！`);
-      } else {
-        showToast('已取消 Secret 預約。');
-      }
-    };
-
-    window.handleMobileCommit = async () => {
-      const state = session.state;
-      const me = getMe();
-      if (!state || !me) return;
-
-      const humans = state.players.filter(p => !p.isAI);
-
-      if (session.role === 'mobile_host' && humans.length === 1) {
-        await mobileSettleRound();
-        return;
-      }
-
-      me.lockedIn = !me.lockedIn;
-      renderMobileTerminal();
-      await saveRoomState(session.roomCode, state);
-
-      const allLocked = humans.length > 0 && humans.every(p => p.lockedIn);
-      if (session.role === 'mobile_host' && allLocked) {
-        showToast('所有真人玩家皆已鎖定，自動結算本回合！');
-        setTimeout(() => mobileSettleRound(), 450);
-      } else {
-        showToast(me.lockedIn ? '✓ 已鎖定本回合下單！等待其他玩家或房主結算。' : '已解除鎖定，可繼續調整下單。');
-      }
-    };
-
-    window.mobileSettleRound = async () => {
-      const state = session.state;
-      if (!state || state.status !== 'playing') return;
-      const { unlocked, settledRound, reportLines } = executeRoundSettlement(state);
-      state.timeLeft = state.roundDuration;
-      await saveRoomState(session.roomCode, state);
-      renderMobileTerminal();
-
-      if (state.status === 'finished') {
-        showFinalSummary(state, session.myPlayerId);
-      } else {
-        const humans = state.players.filter(p => !p.isAI);
-        if (humans.length === 1) {
-          document.getElementById('summaryTitle').textContent = `📊 第 ${settledRound} 回合盤後快報`;
-          document.getElementById('summaryBody').innerHTML = `
-            ${unlocked ? '<div style="padding:8px 10px; border-radius:10px; background:var(--gold-bg); color:var(--gold-light); font-weight:800; margin-bottom:10px;">🔓 系統已自動解鎖新一階段股票規則線索！</div>' : ''}
-            <div>${reportLines.join('<br>')}</div>
-          `;
-          openModal('summaryModal');
-        } else {
-          showToast(unlocked
-            ? `第 ${settledRound} 回合結算！全場解鎖新階段線索！`
-            : `第 ${settledRound} 回合結算完成！進入第 ${state.round} 回合。`);
+      if (mode === "mobile") {
+        const aiIdx = room.players.findIndex(p => p.isAI);
+        if (aiIdx >= 0) {
+          room.players[aiIdx] = {
+            ...room.players[aiIdx],
+            id: uid || `p_${Date.now()}`,
+            name: nickname,
+            isAI: false,
+            ready: false
+          };
         }
       }
-    };
 
-    // =========================================================================
-    // 9. AI 自動決策 & 多劇本動態結算引擎
-    // =========================================================================
-    function simulateAITrades(state) {
-      state.players.forEach(p => {
-        if (!p.isAI) return;
-
-        // AI 偶爾在 R7~R19 對隨機股票發動 Secret
-        if (!p.secretUsed && state.round >= 7 && state.round <= 19 && Math.random() < 0.08) {
-          const randStock = STOCK_BASE[Math.floor(Math.random() * STOCK_BASE.length)].id;
-          p.pendingSecret = randStock;
+      try {
+        if (db) {
+          await db.collection("rooms").doc(code).set(room);
         }
-
-        STOCK_BASE.forEach(base => {
-          const st = state.stocks[base.id];
-          const held = p.holdings[base.id] || 0;
-
-          if (held > 0 && Math.random() < 0.35) {
-            const sellQty = Math.max(1, Math.floor(held * (0.3 + Math.random() * 0.5)));
-            p.holdings[base.id] -= sellQty;
-            p.cash += sellQty * st.price;
-          }
-
-          let buyWeight = 0.30;
-          if (st.price <= 2500) buyWeight += 0.25; // 低價股高槓桿誘因
-
-          if (p.cash >= st.price && Math.random() < buyWeight) {
-            const maxCanBuy = Math.floor((p.cash * 0.45) / st.price);
-            if (maxCanBuy >= 1) {
-              const buyQty = Math.min(maxCanBuy, 1 + Math.floor(Math.random() * 4));
-              p.cash -= buyQty * st.price;
-              p.holdings[base.id] += buyQty;
-              p.roundBought[base.id] += buyQty;
-            }
-          }
-        });
-      });
+        subscribeToRoom(code, room);
+      } catch (e) {
+        console.error(e);
+        showToast("建立房間失敗，請檢查 Firestore 權限");
+      }
     }
 
-    function executeRoundSettlement(state) {
-      const settledRound = state.round;
-
-      // 1. AI 執行本回合交易
-      simulateAITrades(state);
-
-      // 2. 統計全體買入量、全體持有量與 Secret 發動狀態
-      const roundBuyVol = {};
-      const totalHeldNow = {};
-      const secretTriggered = {};
-      STOCK_BASE.forEach(b => {
-        roundBuyVol[b.id] = 0;
-        totalHeldNow[b.id] = 0;
-        secretTriggered[b.id] = false;
-      });
-
-      state.players.forEach(p => {
-        STOCK_BASE.forEach(b => {
-          roundBuyVol[b.id] += (p.roundBought[b.id] || 0);
-          totalHeldNow[b.id] += (p.holdings[b.id] || 0);
-        });
-        if (p.pendingSecret && !p.secretUsed) {
-          secretTriggered[p.pendingSecret] = true;
-          p.secretUsed = true;
-        }
-      });
-
-      STOCK_BASE.forEach(b => {
-        const st = state.stocks[b.id];
-        if (st.secretRemainingRounds > 0) st.secretRemainingRounds -= 1;
-        if (secretTriggered[b.id]) st.secretRemainingRounds = 2;
-      });
-
-      // 3. 兩階段計算 7 檔股票新股價（先算非跟隨型股票，再算依賴其他股票漲跌的跟隨型股票）
-      const nextPrices = {};
-      const deferredIds = [];
-
-      STOCK_BASE.forEach(b => {
-        const st = state.stocks[b.id];
-        if (st.formulaId === 'classic_follow_banger') {
-          deferredIds.push(b.id);
+    async function joinRoomAction() {
+      const code = (document.getElementById("joinCodeInput").value || "").trim();
+      const nickname = (document.getElementById("joinNickInput").value || "玩家").trim();
+      if (!/^\d{4}$/.test(code)) {
+        showToast("請輸入 4 碼數字房號");
+        return;
+      }
+      if (!db) await initFirebase();
+      try {
+        const snap = await db.collection("rooms").doc(code).get();
+        if (!snap.exists) {
+          showToast(`找不到房號 ${code}，請確認房號是否正確`);
           return;
         }
-        const formulaObj = FORMULA_POOL[st.formulaId];
-        const rawPrice = formulaObj.evalPrice({
-          state,
-          settledRound,
-          stock: st,
-          heldNow: totalHeldNow[b.id],
-          buyVol: roundBuyVol[b.id],
-          totalHeldNow,
-          roundBuyVol,
-          secretTriggered,
-          nextPrices
-        });
-        nextPrices[b.id] = Math.max(MIN_PRICE, rawPrice);
-      });
-
-      deferredIds.forEach(sid => {
-        const st = state.stocks[sid];
-        const formulaObj = FORMULA_POOL[st.formulaId];
-        const rawPrice = formulaObj.evalPrice({
-          state,
-          settledRound,
-          stock: st,
-          heldNow: totalHeldNow[sid],
-          buyVol: roundBuyVol[sid],
-          totalHeldNow,
-          roundBuyVol,
-          secretTriggered,
-          nextPrices
-        });
-        nextPrices[sid] = Math.max(MIN_PRICE, rawPrice);
-      });
-
-      // 4. 更新股票狀態與快報
-      let upCount = 0, downCount = 0;
-      const reportLines = [];
-
-      STOCK_BASE.forEach(b => {
-        const st = state.stocks[b.id];
-        const oldP = st.price;
-        const newP = nextPrices[b.id];
-        const delta = newP - oldP;
-        const pct = oldP > 0 ? ((delta / oldP) * 100).toFixed(1) : '0.0';
-
-        if (delta > 0) upCount++;
-        else if (delta < 0) downCount++;
-
-        st.prevPrice = oldP;
-        st.price = newP;
-        st.lastDelta = delta;
-        st.lastDeltaPct = pct;
-        st.lastTotalHeld = totalHeldNow[b.id];
-        st.lastBuyVolume = roundBuyVol[b.id];
-        st.history.push(newP);
-
-        if (st.secretRemainingRounds > 0) {
-          reportLines.push(`• <strong>${b.name}</strong>：<span class="text-purple">🔮 Secret 蓋牌隱藏中</span>`);
+        const room = snap.data();
+        const myId = uid || `p_${Math.random().toString(36).slice(2, 8)}`;
+        const existingIdx = room.players.findIndex(p => p.id === myId);
+        if (existingIdx >= 0) {
+          room.players[existingIdx].name = nickname;
+          room.players[existingIdx].isAI = false;
         } else {
-          const sign = delta > 0 ? '+' : '';
-          const cls = delta > 0 ? 'text-up' : (delta < 0 ? 'text-down' : 'text-muted');
-          reportLines.push(`• <strong>${b.name}</strong>：${newP.toLocaleString()} ₩ (<span class="${cls}">${sign}${delta.toLocaleString()} / ${sign}${pct}%</span>)`);
+          const aiIdx = room.players.findIndex(p => p.isAI);
+          const targetIdx = aiIdx >= 0 ? aiIdx : 0;
+          room.players[targetIdx] = {
+            ...room.players[targetIdx],
+            id: myId,
+            name: nickname,
+            isAI: false,
+            ready: false
+          };
+        }
+        room.feed = [`${nickname} 進入交易所並接管席位。`, ...(room.feed || [])].slice(0, 30);
+        room.updatedAt = Date.now();
+        await db.collection("rooms").doc(code).set(room);
+        lobbyState.mode = "mobile";
+        lobbyState.nickname = nickname;
+        subscribeToRoom(code, room);
+      } catch (e) {
+        console.error(e);
+        showToast("加入房間失敗，請稍後再試");
+      }
+    }
+
+    function subscribeToRoom(code, initialData) {
+      if (unsubscribeRoom) {
+        unsubscribeRoom();
+        unsubscribeRoom = null;
+      }
+      currentRoom = initialData;
+      render();
+      if (!db) return;
+      unsubscribeRoom = db.collection("rooms").doc(code).onSnapshot(doc => {
+        if (doc.exists) {
+          currentRoom = doc.data();
+          render();
         }
       });
+    }
 
-      state.prevRoundUpCount = upCount;
-      state.prevRoundDownCount = downCount;
+    function leaveRoom() {
+      if (unsubscribeRoom) {
+        unsubscribeRoom();
+        unsubscribeRoom = null;
+      }
+      currentRoom = null;
+      mobileDraft = { orders: {}, secretTarget: "S1", ready: false };
+      render();
+    }
 
-      // 5. 重置玩家單回合狀態
-      state.players.forEach(p => {
-        p.lockedIn = false;
-        p.pendingSecret = null;
-        STOCK_BASE.forEach(b => { p.roundBought[b.id] = 0; });
-      });
+    async function startGameAction() {
+      if (!currentRoom) return;
+      const updated = {
+        ...currentRoom,
+        status: "playing",
+        feed: [`第 1 回合正式開盤！請完成買賣決策。`, ...(currentRoom.feed || [])].slice(0, 30),
+        updatedAt: Date.now()
+      };
+      if (db) await db.collection("rooms").doc(currentRoom.code).set(updated);
+      else { currentRoom = updated; render(); }
+    }
 
-      // 6. 推進回合與解鎖線索
-      let unlocked = false;
-      if (settledRound >= MAX_ROUNDS) {
-        state.status = 'finished';
-        state.latestLog = '第 24 回合最終結算完成！最終排名與獎金代幣結算已出爐。';
+    function adjustDraftQty(stockId, delta) {
+      const cur = Number(mobileDraft.orders[stockId] || 0);
+      mobileDraft.orders[stockId] = cur + delta;
+      render();
+    }
+
+    function setDraftQty(stockId, val) {
+      const n = parseInt(val, 10);
+      mobileDraft.orders[stockId] = Number.isFinite(n) ? n : 0;
+    }
+
+    async function usePieceAction(kind) {
+      if (!currentRoom) return;
+      const myId = uid || "";
+      const pIdx = currentRoom.players.findIndex(p => p.id === myId || (!p.isAI && p.name === lobbyState.nickname));
+      if (pIdx < 0) return;
+      const player = { ...currentRoom.players[pIdx] };
+      if ((player.pieces || 0) <= 0) {
+        showToast("皮斯不足");
+        return;
+      }
+      player.pieces -= 1;
+      let note = "";
+      if (kind === "cash") {
+        player.cash += 25000;
+        note = `${player.name} 消耗 1 顆皮斯兌換 +25,000 ₩ 現金。`;
       } else {
-        state.round = settledRound + 1;
-        const targetClueLevel = state.ruleMode === 'open'
-          ? 4
-          : (state.round >= 20 ? 4 : state.round >= 15 ? 3 : state.round >= 10 ? 2 : state.round >= 5 ? 1 : 0);
+        const nextClue = Math.min(4, getUnlockedCluesCount(currentRoom) + 1);
+        note = `${player.name} 消耗 1 顆皮斯偷看線索（目前解鎖進度 ${nextClue}/4）。`;
+      }
+      const nextPlayers = [...currentRoom.players];
+      nextPlayers[pIdx] = player;
+      const updated = {
+        ...currentRoom,
+        players: nextPlayers,
+        feed: [note, ...(currentRoom.feed || [])].slice(0, 30),
+        updatedAt: Date.now()
+      };
+      if (db) await db.collection("rooms").doc(currentRoom.code).set(updated);
+      else { currentRoom = updated; render(); }
+      showToast("已使用皮斯");
+    }
 
-        STOCK_BASE.forEach(b => {
-          if (state.stocks[b.id].publicClueLevel < targetClueLevel) {
-            state.stocks[b.id].publicClueLevel = targetClueLevel;
-            unlocked = true;
+    async function submitMobileOrders() {
+      if (!currentRoom) return;
+      const myId = uid || "";
+      const pIdx = currentRoom.players.findIndex(p => p.id === myId || (!p.isAI && p.name === lobbyState.nickname));
+      if (pIdx < 0) return;
+
+      const player = JSON.parse(JSON.stringify(currentRoom.players[pIdx]));
+      const orders = { ...mobileDraft.orders };
+
+      for (const st of currentRoom.stocks) {
+        const delta = Number(orders[st.id] || 0);
+        if (delta > 0) {
+          const cost = delta * st.price;
+          if (player.cash < cost) {
+            showToast(`${st.name} 現金不足，無法買進 ${delta} 股`);
+            return;
           }
-        });
-        state.latestLog = `第 ${settledRound} 回合已結算（${upCount} 漲 / ${downCount} 跌）。進入第 ${state.round} 回合！`;
+          player.cash -= cost;
+          player.holdings[st.id] = (player.holdings[st.id] || 0) + delta;
+        } else if (delta < 0) {
+          const sellQty = Math.abs(delta);
+          const owned = player.holdings[st.id] || 0;
+          if (owned < sellQty) {
+            showToast(`${st.name} 持股不足，無法賣出 ${sellQty} 股`);
+            return;
+          }
+          player.holdings[st.id] = owned - sellQty;
+          player.cash += sellQty * st.price;
+        }
       }
 
-      return { unlocked, settledRound, reportLines };
+      player.lastOrders = orders;
+      player.ready = true;
+
+      const nextPlayers = [...currentRoom.players];
+      nextPlayers[pIdx] = player;
+      const updated = {
+        ...currentRoom,
+        players: nextPlayers,
+        feed: [`${player.name} 已鎖定第 ${currentRoom.round} 回合交易單。`, ...(currentRoom.feed || [])].slice(0, 30),
+        updatedAt: Date.now()
+      };
+      if (db) await db.collection("rooms").doc(currentRoom.code).set(updated);
+      else { currentRoom = updated; render(); }
+      showToast("本回合委託已鎖定！");
     }
 
-    function showFinalSummary(state, myId) {
-      const ranked = getRankedPlayers(state);
-      const topTotal = ranked[0].totalAssets;
-      const teamBonus = topTotal >= 10000000;
-
-      const rowsHtml = ranked.map((p, idx) => {
-        const rank = idx + 1;
-        let zone = rank <= 4 ? '🏠 生活館' : (rank === ranked.length ? '💀 淘汰候補' : '⛓️ 監獄館');
-        let bonusPieces = p.totalAssets >= 6000000 ? 3 : p.totalAssets >= 3000000 ? 2 : p.totalAssets >= 1500000 ? 1 : 0;
-        const isMe = p.id === myId;
-        return `
-          <div class="rank-row" style="${isMe ? 'border:1px solid var(--gold);' : ''}">
-            <div>
-              <strong>#${rank} ${p.name}</strong>
-              <div class="text-muted" style="font-size:11px;">${zone} ${bonusPieces > 0 ? `• 獎勵 +${bonusPieces} ◆` : ''}</div>
-            </div>
-            <div class="text-gold mono font-bold">${p.totalAssets.toLocaleString()} ₩</div>
-          </div>
-        `;
-      }).join('');
-
-      document.getElementById('summaryTitle').textContent = '🏆 第 24 回合最終大結算';
-      document.getElementById('summaryBody').innerHTML = `
-        <div style="padding:10px; border-radius:12px; background:${teamBonus ? 'var(--emerald-bg)' : 'var(--bg-input)'}; margin-bottom:12px; font-size:12px;">
-          ${teamBonus
-            ? '🎉 <strong>恭喜達成 1,000 萬韓元團隊任務！</strong> 為全體贏得 1 枚獎金代幣！'
-            : `最高總資產為 <strong>${topTotal.toLocaleString()} ₩</strong>（未達 1,000 萬獎金門檻）。`}
-        </div>
-        ${rowsHtml}
-      `;
-      openModal('summaryModal');
-    }
-
-    // =========================================================================
-    // 10. 畫面渲染：手機終端 & 大螢幕看板
-    // =========================================================================
-    window.switchMobileTab = (tab) => {
-      session.mobileTab = tab;
-      document.getElementById('tabMarketBtn').classList.toggle('active', tab === 'market');
-      document.getElementById('tabIntelBtn').classList.toggle('active', tab === 'intel');
-      renderMobileTerminal();
-    };
-
-    function renderMobileTerminal() {
-      const state = session.state;
-      const me = getMe();
-      if (!state || !me) return;
-
-      const humans = state.players.filter(p => !p.isAI);
-      const isMulti = humans.length > 1 || state.hostType === 'screen';
-
-      if (state.hostType === 'screen' && state.status === 'lobby') {
-        document.getElementById('mobileWaitingBox').classList.remove('hidden');
-        document.getElementById('mobileHostBar').classList.add('hidden');
-        document.getElementById('mobileTabs').classList.add('hidden');
-        document.getElementById('mobMarketView').classList.add('hidden');
-        document.getElementById('mobIntelView').classList.add('hidden');
-        document.getElementById('mobileBottomDock').classList.add('hidden');
+    async function settleRoundAction() {
+      if (!currentRoom) return;
+      if (currentRoom.round >= currentRoom.maxRounds) {
+        const finished = { ...currentRoom, status: "finished", updatedAt: Date.now() };
+        if (db) await db.collection("rooms").doc(currentRoom.code).set(finished);
+        else { currentRoom = finished; render(); }
         return;
       }
 
-      document.getElementById('mobileWaitingBox').classList.add('hidden');
-      document.getElementById('mobileTabs').classList.remove('hidden');
-      document.getElementById('mobileBottomDock').classList.remove('hidden');
+      const players = JSON.parse(JSON.stringify(currentRoom.players));
+      const stocks = JSON.parse(JSON.stringify(currentRoom.stocks));
 
-      const hostBar = document.getElementById('mobileHostBar');
-      if (session.role === 'mobile_host' && humans.length > 1) {
-        hostBar.classList.remove('hidden');
-        const lockedCnt = humans.filter(p => p.lockedIn).length;
-        document.getElementById('mobHostLocked').textContent = `${lockedCnt}/${humans.length}`;
-      } else {
-        hostBar.classList.add('hidden');
+      // AI trading decisions
+      for (const p of players) {
+        if (!p.isAI) continue;
+        const aiOrders = {};
+        for (const st of stocks) {
+          const r = Math.random();
+          const owned = p.holdings[st.id] || 0;
+          if (r < 0.25 && p.cash >= st.price * 2) {
+            const qty = 1 + Math.floor(Math.random() * 2);
+            p.cash -= qty * st.price;
+            p.holdings[st.id] = owned + qty;
+            aiOrders[st.id] = qty;
+          } else if (r > 0.78 && owned > 0) {
+            const qty = Math.min(owned, 1 + Math.floor(Math.random() * 2));
+            p.holdings[st.id] = owned - qty;
+            p.cash += qty * st.price;
+            aiOrders[st.id] = -qty;
+          } else {
+            aiOrders[st.id] = 0;
+          }
+        }
+        p.lastOrders = aiOrders;
       }
 
-      const ranked = getRankedPlayers(state);
-      const myRank = ranked.findIndex(p => p.id === me.id) + 1;
-      let stockVal = 0;
-      STOCK_BASE.forEach(b => { stockVal += (me.holdings[b.id] || 0) * state.stocks[b.id].price; });
+      const nextRound = currentRoom.round + 1;
+      let upCount = 0;
+      let downCount = 0;
 
-      document.getElementById('termRound').textContent = state.round;
-      document.getElementById('termRank').textContent = `#${myRank}/${ranked.length}`;
-      document.getElementById('termPieces').textContent = me.pieces;
-      document.getElementById('termCash').textContent = `${me.cash.toLocaleString()} ₩`;
-      document.getElementById('termStockVal').textContent = `${stockVal.toLocaleString()} ₩`;
-      document.getElementById('termTotal').textContent = `${(me.cash + stockVal).toLocaleString()} ₩`;
+      for (let i = 0; i < stocks.length; i++) {
+        const st = stocks[i];
+        let bought = 0;
+        let sold = 0;
+        let held = 0;
+        for (const p of players) {
+          const d = Number((p.lastOrders && p.lastOrders[st.id]) || 0);
+          if (d > 0) bought += d;
+          if (d < 0) sold += Math.abs(d);
+          held += Number((p.holdings && p.holdings[st.id]) || 0);
+        }
 
-      const timerPill = document.getElementById('termTimerPill');
-      if (state.hostType === 'screen') {
-        timerPill.classList.remove('hidden');
-        timerPill.textContent = `⏱ ${formatTime(state.timeLeft)}`;
-      } else {
-        timerPill.classList.add('hidden');
-      }
-
-      const secBtn = document.getElementById('mobSecretBtn');
-      if (me.pendingSecret) {
-        const base = STOCK_BASE.find(d => d.id === me.pendingSecret);
-        secBtn.className = 'btn-secret-dock active';
-        secBtn.textContent = `🔮 Secret: ${base.name}`;
-      } else if (me.secretUsed) {
-        secBtn.className = 'btn-secret-dock';
-        secBtn.style.opacity = '0.45';
-        secBtn.textContent = '🔮 Secret (已用)';
-      } else {
-        secBtn.className = 'btn-secret-dock';
-        secBtn.style.opacity = '1';
-        secBtn.textContent = '🔮 Secret (1/1)';
-      }
-
-      const commitBtn = document.getElementById('mobCommitBtn');
-      if (!isMulti) {
-        commitBtn.className = 'btn-commit-dock';
-        commitBtn.textContent = state.round === MAX_ROUNDS ? '進行最終第 24 回合結算 ➔' : `結束第 ${state.round} 回合並結算 ➔`;
-      } else if (me.lockedIn) {
-        commitBtn.className = 'btn-commit-dock locked';
-        commitBtn.textContent = '✓ 已鎖定下單（點擊修改）';
-      } else {
-        commitBtn.className = 'btn-commit-dock';
-        commitBtn.textContent = `確認並鎖定第 ${state.round} 回合下單`;
-      }
-
-      const marketEl = document.getElementById('mobMarketView');
-      const intelEl = document.getElementById('mobIntelView');
-      if (session.mobileTab === 'market') {
-        marketEl.classList.remove('hidden');
-        intelEl.classList.add('hidden');
-      } else {
-        marketEl.classList.add('hidden');
-        intelEl.classList.remove('hidden');
-      }
-
-      marketEl.innerHTML = STOCK_BASE.map(base => {
-        const st = state.stocks[base.id];
-        const isSecret = st.secretRemainingRounds > 0;
-        const owned = me.holdings[base.id] || 0;
-        const clueLvl = Math.max(st.publicClueLevel, me.privateClues[base.id] || 0);
-        const isUp = st.lastDelta >= 0;
-        const sign = st.lastDelta > 0 ? '+' : '';
-        const deltaClass = st.lastDelta > 0 ? 'text-up' : (st.lastDelta < 0 ? 'text-down' : 'text-muted');
-
-        return `
-          <div class="stock-card ${isSecret ? 'secret-active' : ''}">
-            <div class="stock-top">
-              <div>
-                <div class="stock-name-row">
-                  <span class="stock-name">${base.name}</span>
-                  ${clueLvl >= 3 ? `<span class="room-pill" style="font-size:10px;">${st.formulaTag}</span>` : ''}
-                  ${isSecret ? `<span class="tag-secret">🔮 蓋牌剩 ${st.secretRemainingRounds} 回</span>` : ''}
-                </div>
-                <div class="stock-sub">
-                  你持有：<strong style="color:#fff;" class="mono">${owned} 股</strong> •
-                  全場總持有：<strong class="mono">${isSecret ? '???' : st.lastTotalHeld + ' 股'}</strong>
-                </div>
-              </div>
-              <div class="stock-price-box">
-                <div class="stock-price ${isSecret ? 'text-purple' : deltaClass}">
-                  ${isSecret ? '??? ₩' : st.price.toLocaleString() + ' ₩'}
-                </div>
-                <div class="stock-delta ${isSecret ? 'text-purple' : deltaClass}">
-                  ${isSecret ? '資訊隱藏中' : `${sign}${st.lastDelta.toLocaleString()} (${sign}${st.lastDeltaPct}%)`}
-                </div>
-              </div>
-            </div>
-
-            <div class="spark-row">
-              <div style="font-size:11px; color:var(--text-muted);">
-                上回全場買入：<strong class="mono" style="color:#fff;">${isSecret ? '???' : st.lastBuyVolume + ' 股'}</strong>
-              </div>
-              ${isSecret ? '<span class="text-purple" style="font-size:11px; font-weight:800;">走勢隱藏</span>' : renderSparklineSVG(st.history, isUp)}
-            </div>
-
-            <div class="clue-box">${st.clues[clueLvl]}</div>
-
-            <div class="trade-btns">
-              <button class="btn-trade btn-buy" onclick="buyStock('${base.id}', 1)">+買 1</button>
-              <button class="btn-trade btn-buy" onclick="buyStock('${base.id}', 5)">+買 5</button>
-              <button class="btn-trade btn-sell" onclick="sellStock('${base.id}', 1)">賣 1</button>
-              <button class="btn-trade btn-sell" onclick="sellStock('${base.id}', 'ALL')">全賣</button>
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      intelEl.innerHTML = `
-        <div class="panel-box">
-          <div style="font-size:13px; font-weight:900; margin-bottom:6px;">📢 最新盤勢摘要</div>
-          <div style="font-size:12px; color:#cbd5e1;">${state.latestLog}</div>
-        </div>
-        <div class="panel-box">
-          <div style="font-size:13px; font-weight:900; margin-bottom:8px;">🏆 7 人即時資產排名</div>
-          ${ranked.map((p, idx) => `
-            <div class="rank-row" style="${p.id === me.id ? 'border:1px solid var(--gold);' : ''}">
-              <div>
-                <strong>#${idx + 1} ${p.name}</strong>
-                <span class="text-muted" style="font-size:11px; margin-left:6px;">${p.isAI ? 'AI' : (p.lockedIn ? '✓ 已鎖定' : '操盤中')}</span>
-              </div>
-              <div class="text-gold mono font-bold">${p.totalAssets.toLocaleString()} ₩</div>
-            </div>
-          `).join('')}
-        </div>
-      `;
-    }
-
-    function renderHostDashboard() {
-      const state = session.state;
-      if (!state) return;
-
-      document.getElementById('hostRoundLabel').textContent = `${state.round} / ${MAX_ROUNDS}`;
-      const humans = state.players.filter(p => !p.isAI);
-      const lockedHumans = humans.filter(p => p.lockedIn);
-      document.getElementById('hostReadyLabel').textContent = `${lockedHumans.length} / ${humans.length}`;
-
-      if (state.status === 'lobby') {
-        document.getElementById('hostLobbyPanel').classList.remove('hidden');
-        document.getElementById('hostActiveBoard').classList.add('hidden');
-        document.getElementById('hostTimerBox').classList.add('hidden');
-        document.getElementById('hostSettleBtn').classList.add('hidden');
-
-        document.getElementById('lobbyHumanNum').textContent = humans.length;
-        document.getElementById('lobbyAiNum').textContent = state.players.length - humans.length;
-
-        document.getElementById('lobbySeatsGrid').innerHTML = state.players.map(p => `
-          <div class="seat-item ${p.isAI ? '' : 'human'}">
-            <div style="font-size:20px;">${p.isAI ? '🤖' : '📱'}</div>
-            <div style="min-width:0;">
-              <div style="font-size:13px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${p.name}</div>
-              <div style="font-size:11px;" class="${p.isAI ? 'text-muted' : 'text-emerald'}">
-                ${p.isAI ? 'AI 補位中（掃碼即取代）' : '手機已連線'}
-              </div>
-            </div>
-          </div>
-        `).join('');
-        return;
-      }
-
-      document.getElementById('hostLobbyPanel').classList.add('hidden');
-      document.getElementById('hostActiveBoard').classList.remove('hidden');
-      document.getElementById('hostTimerBox').classList.remove('hidden');
-      document.getElementById('hostSettleBtn').classList.remove('hidden');
-      document.getElementById('hostTimerText').textContent = formatTime(state.timeLeft);
-      document.getElementById('hostLogBox').textContent = state.latestLog;
-
-      document.getElementById('hostStocksGrid').innerHTML = STOCK_BASE.map(base => {
-        const st = state.stocks[base.id];
-        const isSecret = st.secretRemainingRounds > 0;
-        const isUp = st.lastDelta >= 0;
-        const sign = st.lastDelta > 0 ? '+' : '';
-        const deltaClass = st.lastDelta > 0 ? 'text-up' : (st.lastDelta < 0 ? 'text-down' : 'text-muted');
-
-        return `
-          <div class="stock-card ${isSecret ? 'secret-active' : ''}">
-            <div class="stock-top">
-              <div>
-                <div class="stock-name-row">
-                  <span class="stock-name">${base.name}</span>
-                  ${isSecret ? `<span class="tag-secret">🔮 蓋牌中 (${st.secretRemainingRounds})</span>` : ''}
-                </div>
-                <div class="stock-sub">全場總持有：<strong>${isSecret ? '???' : st.lastTotalHeld + ' 股'}</strong> • 上回買入：<strong>${isSecret ? '???' : st.lastBuyVolume + ' 股'}</strong></div>
-              </div>
-              <div class="stock-price-box">
-                <div class="stock-price ${isSecret ? 'text-purple' : deltaClass}">
-                  ${isSecret ? '??? ₩' : st.price.toLocaleString() + ' ₩'}
-                </div>
-                <div class="stock-delta ${isSecret ? 'text-purple' : deltaClass}">
-                  ${isSecret ? '資訊隱藏中' : `${sign}${st.lastDelta.toLocaleString()} (${sign}${st.lastDeltaPct}%)`}
-                </div>
-              </div>
-            </div>
-            <div class="spark-row">
-              <span class="text-muted" style="font-size:11px;">公開線索階段 ${st.publicClueLevel}/4</span>
-              ${isSecret ? '<span class="text-purple" style="font-size:11px;">走勢隱藏</span>' : renderSparklineSVG(st.history, isUp)}
-            </div>
-            <div class="clue-box" style="margin-bottom:0;">${st.clues[st.publicClueLevel]}</div>
-          </div>
-        `;
-      }).join('');
-
-      const ranked = getRankedPlayers(state);
-      document.getElementById('hostLeaderboard').innerHTML = ranked.map((p, idx) => `
-        <div class="rank-row">
-          <div>
-            <strong>#${idx + 1} ${p.name}</strong>
-            <span class="text-muted" style="font-size:11px; margin-left:6px;">${p.isAI ? 'AI' : (p.lockedIn ? '✓ 已鎖定' : '思考中')}</span>
-          </div>
-          <div class="text-gold mono font-bold">${p.totalAssets.toLocaleString()} ₩</div>
-        </div>
-      `).join('');
-    }
-
-    window.exitToLanding = () => {
-      if (session.hostTimer) clearInterval(session.hostTimer);
-      if (firebasePollTimer) clearInterval(firebasePollTimer);
-      activeSubRoom = null;
-      activeSubCallback = null;
-      session.role = 'landing';
-      showView('landingView');
-    };
-
-    window.addEventListener('DOMContentLoaded', () => {
-      updateSyncStatusBadge();
-      const params = new URLSearchParams(window.location.search);
-      const roomParam = params.get('room');
-      if (roomParam && roomParam.length === 4) {
-        openJoinModal(roomParam);
-      }
-    });
-  </script>
-</body>
-</html>
+        let pct = 0;
+        if (currentRoom.script === "wallstreet") {
+          if (i === 0) pct = held >= 30 ? 0.22 : -0.14;
+          else if (i === 1) pct = bought >= 8 ? 0.20 : -0.12;
+          else if (i === 2) pct = (held <= 8 ? 0.24 : -0.12) + (st.secretRoundsLeft > 0 ? 0.10 : 0);
+          else if (i === 3) pct = sold > 0 ? -0.15 : 0.1
