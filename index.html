@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <link rel="icon" href="data:," />
   <title>神秘交易所 - 魔鬼的計謀 3（戰情室跨裝置發行版）</title>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -124,6 +125,29 @@
     .chip-warn { border-color: rgba(245, 158, 11, 0.45); color: #fde68a; background: rgba(245, 158, 11, 0.12); }
     .chip-secret { border-color: rgba(168, 85, 247, 0.5); color: #e9d5ff; background: rgba(168, 85, 247, 0.15); }
 
+    .timer-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      background: var(--bg-2);
+      border: 1px solid var(--line);
+      color: var(--accent-2);
+    }
+    .timer-urgent {
+      color: #fca5a5 !important;
+      background: rgba(239, 68, 68, 0.22) !important;
+      border-color: #ef4444 !important;
+      animation: urgentPulse 0.65s infinite alternate;
+    }
+    @keyframes urgentPulse {
+      0% { transform: scale(1); box-shadow: 0 0 0 rgba(239, 68, 68, 0); }
+      100% { transform: scale(1.04); box-shadow: 0 0 12px rgba(239, 68, 68, 0.65); }
+    }
+
     .topbar-left, .topbar-right {
       display: flex;
       align-items: center;
@@ -155,69 +179,83 @@
     }
     .ticker-item { display: inline-flex; align-items: center; gap: 6px; }
 
+    /* Classic-feel Lobby */
     .lobby-wrap {
       min-height: calc(100vh - 46px);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 18px;
+      padding: 20px;
       background: radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.08), transparent 55%), var(--bg-0);
     }
     .lobby-card {
       width: 100%;
-      max-width: 780px;
+      max-width: 720px;
       background: var(--bg-1);
       border: 1px solid var(--line);
       border-radius: 14px;
-      padding: 20px;
+      padding: 22px;
       display: grid;
       gap: 16px;
     }
-    .lobby-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 10px;
+    .lobby-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
     }
-    .option-box {
+    .script-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .script-tab {
+      padding: 10px 12px;
+      border-radius: 9px;
       background: var(--bg-2);
       border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 12px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .script-tab.active {
+      border-color: var(--accent);
+      background: rgba(245, 158, 11, 0.12);
+    }
+    .lobby-form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .field-box {
+      background: var(--bg-2);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 10px 12px;
       display: flex;
       flex-direction: column;
       gap: 6px;
     }
-    .option-box label { font-size: 11px; color: var(--muted); font-weight: 600; }
-    .option-box select, .option-box input {
+    .field-box label { font-size: 11px; color: var(--muted); font-weight: 700; }
+    .field-box input, .field-box select {
       background: var(--bg-0);
       border: 1px solid var(--line);
       border-radius: 7px;
-      padding: 7px 10px;
+      padding: 8px 10px;
       font-size: 13px;
       width: 100%;
     }
-    .script-cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
-      gap: 10px;
-    }
-    .script-card {
-      text-align: left;
-      padding: 11px 12px;
-      border-radius: 10px;
-      background: var(--bg-2);
-      border: 1px solid var(--line);
+    .join-strip {
       display: flex;
-      flex-direction: column;
-      gap: 4px;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
     }
-    .script-card.active {
-      border-color: var(--accent);
-      background: rgba(245, 158, 11, 0.1);
-    }
-    .script-title { font-weight: 700; font-size: 13px; color: var(--accent-2); }
-    .script-desc { font-size: 11px; color: var(--muted); line-height: 1.4; }
 
+    /* War Room */
     .warroom-page {
       min-height: calc(100vh - 74px);
       display: grid;
@@ -238,7 +276,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 4px;
+      gap: 5px;
     }
     .stock-card.is-secret {
       border-color: rgba(168, 85, 247, 0.65);
@@ -253,12 +291,12 @@
     .stock-rule {
       font-size: 10px;
       color: #cbd5e1;
-      background: rgba(15, 23, 42, 0.75);
+      background: rgba(15, 23, 42, 0.8);
       border: 1px solid var(--line-soft);
       border-radius: 6px;
-      padding: 4px 6px;
-      line-height: 1.3;
-      max-height: 44px;
+      padding: 5px 6px;
+      line-height: 1.35;
+      max-height: 52px;
       overflow-y: auto;
     }
 
@@ -266,7 +304,7 @@
       display: grid;
       grid-template-columns: 1.35fr 1fr 0.95fr;
       gap: 8px;
-      min-height: 240px;
+      min-height: 250px;
     }
     .panel {
       background: var(--bg-1);
@@ -283,20 +321,21 @@
       justify-content: space-between;
       gap: 6px;
       margin-bottom: 6px;
+      flex-wrap: wrap;
     }
     .panel-title { font-size: 12px; font-weight: 700; color: var(--text); }
-    .chart-box { flex: 1; min-height: 160px; position: relative; }
+    .chart-box { flex: 1; min-height: 170px; position: relative; }
     .chart-box svg { width: 100%; height: 100%; display: block; }
 
     .legend-pills {
       display: flex;
       flex-wrap: wrap;
       gap: 4px;
-      margin-top: 4px;
+      margin-top: 6px;
     }
     .legend-pill {
       font-size: 10px;
-      padding: 2px 6px;
+      padding: 2px 7px;
       border-radius: 999px;
       border: 1px solid var(--line);
       background: var(--bg-2);
@@ -352,6 +391,7 @@
     }
     .rank-row.human { border: 1px solid rgba(56, 189, 248, 0.45); background: rgba(56, 189, 248, 0.08); }
 
+    /* Mobile Trading Terminal */
     .mobile-page {
       max-width: 640px;
       margin: 0 auto;
@@ -478,7 +518,8 @@
     @media (max-width: 1100px) {
       .stocks-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .bottom-grid { grid-template-columns: 1fr; }
-      .chart-box { height: 220px; }
+      .chart-box { height: 230px; }
+      .script-tabs, .lobby-form-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -494,8 +535,10 @@
       <span id="cloudChip" class="chip chip-warn">雲端連線中...</span>
       <span id="roomChip" class="chip" style="display:none;"></span>
       <span id="roundChip" class="chip" style="display:none;"></span>
+      <span id="timerChip" class="timer-badge mono" style="display:none;">⏱ --:--</span>
     </div>
     <div class="topbar-right">
+      <button id="pauseBtn" class="btn-ghost btn-sm" style="display:none;" onclick="toggleTimerPause()">暫停計時</button>
       <button class="btn-ghost btn-sm" onclick="openModal('rulesModal')">📖 規則說明</button>
       <button class="btn-ghost btn-sm" onclick="openModal('cloudModal')">⚙️ 雲端設定</button>
       <button id="exitBtn" class="btn-ghost btn-sm" style="display:none;" onclick="leaveRoom()">離開</button>
@@ -521,19 +564,20 @@
           <li><strong>初始資源：</strong>每位玩家開局擁有 <strong>100,000 ₩</strong> 現金與 <strong>3 顆皮斯（Piece）</strong>。</li>
           <li><strong>7 人動態補位：</strong>固定以 7 位交易員運作，真人不足時由 AI 自動補位；新玩家加入時會接管場上 AI 席位。</li>
         </ul>
-        <h4>二、 模式與三大劇本</h4>
+        <h4>二、 猜測與線索逐步解鎖機制</h4>
         <ul>
-          <li><strong>盲猜推理模式：</strong>開局隱藏各股規則，於第 <strong>5、10、15、20</strong> 回合逐步解鎖線索，第 20 回合全面公開。</li>
+          <li><strong>逐步解鎖模式（預設）：</strong>從第 1 回合起便提供盤面猜測方向與第 1 階段線索，並於第 <strong>5、10、15、20</strong> 回合逐步揭露完整公式與漲跌幅度。</li>
           <li><strong>明牌策略模式：</strong>開局直接顯示全部漲跌公式，適合測試籌碼控盤與套利。</li>
           <li><strong>三大劇本：</strong>支援「原版經典」、「華爾街暗戰」、「純隨機混洗」，每局公式與連動條件皆可變化。</li>
         </ul>
         <h4>三、 Secret 蓋牌與皮斯（Piece）</h4>
         <ul>
           <li><strong>Secret（每人限用 1 次）：</strong>發動後將指定股票的價格、買賣量與總持有量對其他玩家蓋牌隱藏 <strong>2 回合</strong>。</li>
-          <li><strong>皮斯用途（第 20 回合前）：</strong>可消耗皮斯<strong>提前偷看下一階段規則線索</strong>，或<strong>兌換現金</strong>補強資金。</li>
+          <li><strong>皮斯用途（第 20 回合前）：</strong>可消耗皮斯<strong>提前解鎖下一階段線索</strong>，或<strong>兌換現金</strong>補強資金。</li>
         </ul>
-        <h4>四、 結算與獎金門檻</h4>
+        <h4>四、 倒數警示與結算門檻</h4>
         <ul>
+          <li>每回合倒數剩餘 <strong>20 秒</strong> 時，計時器會轉為<strong>紅字閃爍</strong>提醒加快決策。</li>
           <li>第 24 回合結算後依總資產排名，突破 <strong>10,000,000 ₩</strong> 資產門檻可達成高階獎勵目標。</li>
         </ul>
       </div>
@@ -583,8 +627,15 @@
     const SCRIPTS = {
       classic: {
         id: "classic",
-        name: "劇本 A · 原版經典",
-        desc: "兼顧全場持股門檻、買賣單量差與 Secret 蓋牌連動，節奏穩健。",
+        name: "原版經典",
+        tag: "劇本 A",
+        desc: "觀察全場持股門檻、買賣單差與 Secret 蓋牌連動，隨回合逐步揭露線索。",
+        clues: [
+          "猜測方向：留意「全場持有股數」與「買賣方向」是否出現高門檻或低量反彈。",
+          "線索 2/4：部分股票看重全場持股區間或淨買超（買進減賣出）正負。",
+          "線索 3/4：特定標的受 Secret 蓋牌或上回合漲跌慣性影響。",
+          "完全公開：依各股完整公式結算。"
+        ],
         rules: [
           "全場持有 >= 25 股：+12%，否則 -6%；本回合有買入額外 +4%。",
           "本回合淨買超（買進 - 賣出）> 0：+14%，淨賣超：-10%。",
@@ -597,8 +648,15 @@
       },
       wallstreet: {
         id: "wallstreet",
-        name: "劇本 B · 華爾街暗戰",
-        desc: "高波動對沖與籌碼集中度博弈，適合觀察大戶單向重倉。",
+        name: "華爾街暗戰",
+        tag: "劇本 B",
+        desc: "高波動對沖與籌碼集中度博弈，適合觀察大戶單向重倉與低價反轉。",
+        clues: [
+          "猜測方向：高波動盤面，留意單向重倉門檻、賣出懲罰或低價反彈。",
+          "線索 2/4：大戶買量門檻或股價低於 9,000 ₩ 觸發條件影響漲跌。",
+          "線索 3/4：部分標的對賣出行為或 Secret 蓋牌具高敏感度。",
+          "完全公開：依華爾街暗戰完整公式結算。"
+        ],
         rules: [
           "全場持有 >= 30 股：+22%，否則 -14%。",
           "本回合買進股數 >= 8 股：+20%，否則 -12%。",
@@ -611,10 +669,17 @@
       },
       shuffle: {
         id: "shuffle",
-        name: "劇本 C · 純隨機混洗",
-        desc: "每次開局隨機抽配公式與權重，杜絕背板套利，考驗臨場推理。",
+        name: "純隨機混洗",
+        tag: "劇本 C",
+        desc: "每次開局加入隨機波動與動態條件，靠每回合籌碼與線索解鎖逐步推理。",
+        clues: [
+          "猜測方向：本局含隨機震盪，結合全場持股、成交量與線索解鎖做推測。",
+          "線索 2/4：留意買超／賣超對比與總成交股數是否達標。",
+          "線索 3/4：部分標的受無人買進或 Secret 蓋牌狀態連動。",
+          "完全公開：依本局混洗公式結算。"
+        ],
         rules: [
-          "全場持有 >= 22 股：+15%，否則 -8%。",
+          "全場持有 >= 22 股：+15%（含微幅隨機波動），否則 -8%。",
           "本回合買進股數 > 賣出股數：+13%，否則 -9%。",
           "全場持有 <= 14 股：+16%，被 Secret 蓋牌時 +5%。",
           "本回合總成交股數 >= 5 股：+12%，否則 -7%。",
@@ -631,11 +696,14 @@
     let unsubscribeRoom = null;
     let currentRoom = null;
     let focusedStockIdx = null;
+    let timeLeft = 90;
+    let timerPaused = false;
+    let timerHandle = null;
 
     let lobbyState = {
       mode: "warroom",
       script: "classic",
-      revealMode: "blind",
+      revealMode: "progressive",
       roundSeconds: 90,
       nickname: "鄭兆鈞",
       joinCode: ""
@@ -643,7 +711,7 @@
 
     let mobileDraft = {
       orders: {},
-      secretTarget: "S1",
+      bonusClues: 0,
       ready: false
     };
 
@@ -740,24 +808,73 @@
       return `${Math.round(Number(n) || 0).toLocaleString("en-US")} ₩`;
     }
 
-    function getUnlockedCluesCount(room) {
-      if (room.revealMode === "open") return 4;
-      const r = room.round || 1;
-      if (r >= 20) return 4;
-      if (r >= 15) return 3;
-      if (r >= 10) return 2;
-      if (r >= 5) return 1;
-      return 0;
+    function formatClock(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
     }
 
-    function getStockRuleDisplay(room, stockIdx) {
-      const script = SCRIPTS[room.script] || SCRIPTS.classic;
-      const fullRule = script.rules[stockIdx];
-      const clues = getUnlockedCluesCount(room);
-      if (clues >= 4) return fullRule;
-      const parts = fullRule.split("；");
-      if (clues === 0) return "盲猜階段（第 5/10/15/20 回合逐步解鎖線索）";
-      return `線索 ${clues}/4：${parts.slice(0, Math.min(clues, parts.length)).join("；")}`;
+    function resetRoundTimer(seconds) {
+      timeLeft = Number(seconds) || 90;
+      timerPaused = false;
+      updateTimerDisplay();
+    }
+
+    function toggleTimerPause() {
+      timerPaused = !timerPaused;
+      updateTimerDisplay();
+    }
+
+    function updateTimerDisplay() {
+      const chip = document.getElementById("timerChip");
+      const pauseBtn = document.getElementById("pauseBtn");
+      if (!currentRoom || currentRoom.status !== "playing") {
+        chip.style.display = "none";
+        pauseBtn.style.display = "none";
+        return;
+      }
+      chip.style.display = "inline-flex";
+      pauseBtn.style.display = "inline-flex";
+      pauseBtn.textContent = timerPaused ? "繼續計時" : "暫停計時";
+      const urgent = !timerPaused && timeLeft <= 20;
+      chip.className = `timer-badge mono${urgent ? " timer-urgent" : ""}`;
+      chip.textContent = `⏱ ${formatClock(timeLeft)}${timerPaused ? " (暫停)" : urgent ? " · 最後20秒！" : ""}`;
+    }
+
+    function startTickerLoop() {
+      if (timerHandle) clearInterval(timerHandle);
+      timerHandle = setInterval(() => {
+        if (!currentRoom || currentRoom.status !== "playing" || timerPaused) return;
+        if (timeLeft > 0) {
+          timeLeft -= 1;
+          updateTimerDisplay();
+          if (timeLeft === 20) {
+            showToast("⚠️ 本回合倒數最後 20 秒！");
+          }
+        }
+      }, 1000);
+    }
+
+    function getUnlockedStage(room) {
+      if (room.revealMode === "open") return 4;
+      const r = room.round || 1;
+      let stage = 1;
+      if (r >= 20) stage = 4;
+      else if (r >= 15) stage = 3;
+      else if (r >= 10) stage = 2;
+      else if (r >= 5) stage = 2;
+      return Math.min(4, stage + (mobileDraft.bonusClues || 0));
+    }
+
+    function getStockClueDisplay(room, stockIdx) {
+      const sc = SCRIPTS[room.script] || SCRIPTS.classic;
+      const fullRule = sc.rules[stockIdx];
+      const stage = getUnlockedStage(room);
+      if (stage >= 4) return `【公開】${fullRule}`;
+      if (stage === 1) return `${sc.clues[0]}`;
+      if (stage === 2) return `${sc.clues[1]}｜${fullRule.split("；")[0]}`;
+      return `${sc.clues[2]}｜${fullRule}`;
     }
 
     function createInitialRoom(code, opts) {
@@ -798,7 +915,7 @@
         status: "lobby",
         players,
         stocks,
-        feed: [`交易所開市！劇本：${SCRIPTS[opts.script]?.name || opts.script}，共 24 回合。`],
+        feed: [`交易所開市！劇本：${SCRIPTS[opts.script]?.tag} · ${SCRIPTS[opts.script]?.name}，隨回合逐步解鎖線索。`],
         updatedAt: Date.now()
       };
     }
@@ -826,6 +943,9 @@
           };
         }
       }
+
+      mobileDraft.bonusClues = 0;
+      resetRoundTimer(roundSeconds);
 
       try {
         if (db) {
@@ -879,6 +999,7 @@
         await db.collection("rooms").doc(code).set(room);
         lobbyState.mode = "mobile";
         lobbyState.nickname = nickname;
+        resetRoundTimer(room.roundSeconds || 90);
         subscribeToRoom(code, room);
       } catch (e) {
         console.error(e);
@@ -896,7 +1017,11 @@
       if (!db) return;
       unsubscribeRoom = db.collection("rooms").doc(code).onSnapshot(doc => {
         if (doc.exists) {
+          const prevRound = currentRoom ? currentRoom.round : null;
           currentRoom = doc.data();
+          if (prevRound !== null && currentRoom.round !== prevRound) {
+            resetRoundTimer(currentRoom.roundSeconds || 90);
+          }
           render();
         }
       });
@@ -908,16 +1033,18 @@
         unsubscribeRoom = null;
       }
       currentRoom = null;
-      mobileDraft = { orders: {}, secretTarget: "S1", ready: false };
+      mobileDraft = { orders: {}, bonusClues: 0, ready: false };
+      updateTimerDisplay();
       render();
     }
 
     async function startGameAction() {
       if (!currentRoom) return;
+      resetRoundTimer(currentRoom.roundSeconds || 90);
       const updated = {
         ...currentRoom,
         status: "playing",
-        feed: ["第 1 回合正式開盤！請完成買賣決策。", ...(currentRoom.feed || [])].slice(0, 30),
+        feed: ["第 1 回合正式開盤！觀察籌碼與線索進行猜測下單。", ...(currentRoom.feed || [])].slice(0, 30),
         updatedAt: Date.now()
       };
       if (db) await db.collection("rooms").doc(currentRoom.code).set(updated);
@@ -951,8 +1078,8 @@
         player.cash += 25000;
         note = `${player.name} 消耗 1 顆皮斯兌換 +25,000 ₩ 現金。`;
       } else {
-        const nextClue = Math.min(4, getUnlockedCluesCount(currentRoom) + 1);
-        note = `${player.name} 消耗 1 顆皮斯偷看線索（目前解鎖進度 ${nextClue}/4）。`;
+        mobileDraft.bonusClues = Math.min(3, (mobileDraft.bonusClues || 0) + 1);
+        note = `${player.name} 消耗 1 顆皮斯提前解鎖一階線索（目前階段 ${getUnlockedStage(currentRoom)}/4）。`;
       }
       const nextPlayers = [...currentRoom.players];
       nextPlayers[pIdx] = player;
@@ -1111,8 +1238,12 @@
       }
       mobileDraft.ready = false;
       mobileDraft.orders = {};
+      resetRoundTimer(currentRoom.roundSeconds || 90);
 
-      const summaryMsg = `第 ${currentRoom.round} 回合結算（${upCount} 漲 / ${downCount} 跌），進入第 ${nextRound} 回合。`;
+      const unlockNote = (nextRound === 5 || nextRound === 10 || nextRound === 15 || nextRound === 20)
+        ? `｜第 ${nextRound} 回合新線索已解鎖！`
+        : "";
+      const summaryMsg = `第 ${currentRoom.round} 回合結算（${upCount} 漲 / ${downCount} 跌），進入第 ${nextRound} 回合${unlockNote}`;
       const updated = {
         ...currentRoom,
         round: nextRound,
@@ -1154,32 +1285,42 @@
     }
 
     function buildMultiSeriesSvg(stocks, focusedIdx) {
-      const w = 520;
-      const h = 190;
-      const padL = 44;
-      const padR = 12;
-      const padT = 10;
-      const padB = 20;
+      const w = 560;
+      const h = 196;
+      const padL = 46;
+      const padR = 14;
+      const padT = 12;
+      const padB = 22;
 
       const activeStocks = focusedIdx !== null ? [stocks[focusedIdx]] : stocks;
       let allVals = [10000];
       activeStocks.forEach(s => (s.history || [s.price]).forEach(v => allVals.push(v)));
-      const minV = Math.min(...allVals);
-      const maxV = Math.max(...allVals);
+      const rawMin = Math.min(...allVals);
+      const rawMax = Math.max(...allVals);
+      const step = 500;
+      const minV = Math.floor(rawMin / step) * step;
+      const maxV = Math.max(minV + 1000, Math.ceil(rawMax / step) * step);
       const span = Math.max(500, maxV - minV);
 
-      const xAt = (idx, len) => padL + (len <= 1 ? 0 : (idx / (len - 1)) * (w - padL - padR));
+      const maxLen = Math.max(2, ...stocks.map(s => (s.history ? s.history.length : 1)));
+      const xAt = (idx, len) => {
+        if (len <= 1) return padL + 18;
+        return padL + (idx / Math.max(1, maxLen - 1)) * (w - padL - padR - 18);
+      };
       const yAt = (val) => padT + (1 - (val - minV) / span) * (h - padT - padB);
 
-      const baseY = yAt(10000);
-      let gridLines = "";
-      for (let k = 0; k <= 3; k++) {
-        const v = minV + (span * k) / 3;
-        const y = yAt(v);
-        gridLines += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${w - padR}" y2="${y.toFixed(1)}" stroke="rgba(148,163,184,0.14)" stroke-dasharray="3,3" />`;
-        gridLines += `<text x="${padL - 5}" y="${(y + 3).toFixed(1)}" fill="#94a3b8" font-size="9" text-anchor="end">${Math.round(v / 1000)}k</text>`;
-      }
+      const ticks = [0, 0.5, 1].map(t => Math.round(minV + span * t));
+      const uniqueTicks = [...new Set(ticks)];
 
+      let gridLines = uniqueTicks.map(v => {
+        const y = yAt(v);
+        return `
+          <line x1="${padL}" y1="${y.toFixed(1)}" x2="${w - padR}" y2="${y.toFixed(1)}" stroke="rgba(148,163,184,0.14)" stroke-dasharray="3,3" />
+          <text x="${padL - 6}" y="${(y + 3).toFixed(1)}" fill="#94a3b8" font-size="9" text-anchor="end">${(v / 1000).toFixed(1)}k</text>
+        `;
+      }).join("");
+
+      const baseY = yAt(10000);
       const baseLine = (minV <= 10000 && maxV >= 10000)
         ? `<line x1="${padL}" y1="${baseY.toFixed(1)}" x2="${w - padR}" y2="${baseY.toFixed(1)}" stroke="rgba(251,191,36,0.45)" stroke-dasharray="4,3" />`
         : "";
@@ -1188,10 +1329,16 @@
         const hist = st.history && st.history.length ? st.history : [st.price];
         const isFocus = focusedIdx === null || focusedIdx === idx;
         const pts = hist.map((v, i) => `${xAt(i, hist.length).toFixed(1)},${yAt(v).toFixed(1)}`).join(" ");
-        return `<polyline fill="none" stroke="${st.color}" stroke-width="${focusedIdx === idx ? 2.8 : 1.8}" stroke-opacity="${isFocus ? 0.95 : 0.14}" points="${pts}" />`;
+        const lastX = xAt(hist.length - 1, hist.length).toFixed(1);
+        const lastY = yAt(hist[hist.length - 1]).toFixed(1);
+        const opacity = isFocus ? 0.95 : 0.14;
+        return `
+          <polyline fill="none" stroke="${st.color}" stroke-width="${focusedIdx === idx ? 2.8 : 2}" stroke-opacity="${opacity}" points="${pts}" />
+          <circle cx="${lastX}" cy="${lastY}" r="${focusedIdx === idx ? 3.8 : 2.6}" fill="${st.color}" fill-opacity="${opacity}" />
+        `;
       }).join("");
 
-      return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">${gridLines}${baseLine}${paths}</svg>`;
+      return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid meet">${gridLines}${baseLine}${paths}</svg>`;
     }
 
     function buildSparkSvg(hist, color) {
@@ -1213,47 +1360,53 @@
       const root = document.getElementById("appRoot");
       document.getElementById("roomChip").style.display = "none";
       document.getElementById("roundChip").style.display = "none";
+      document.getElementById("timerChip").style.display = "none";
+      document.getElementById("pauseBtn").style.display = "none";
       document.getElementById("exitBtn").style.display = "none";
       renderTicker(null);
 
-      const scriptCards = Object.values(SCRIPTS).map(sc => `
-        <button class="script-card ${lobbyState.script === sc.id ? "active" : ""}" onclick="lobbyState.script='${sc.id}'; renderLobby();">
-          <span class="script-title">${sc.name}</span>
-          <span class="script-desc">${sc.desc}</span>
+      const scriptTabs = Object.values(SCRIPTS).map(sc => `
+        <button class="script-tab ${lobbyState.script === sc.id ? "active" : ""}" onclick="lobbyState.script='${sc.id}'; renderLobby();">
+          <span style="font-size:11px; color:var(--muted); font-weight:700;">${sc.tag}</span>
+          <strong style="font-size:13px; color:var(--accent-2);">${sc.name}</strong>
+          <span style="font-size:11px; color:var(--muted); line-height:1.35;">${sc.desc}</span>
         </button>
       `).join("");
 
       root.innerHTML = `
         <div class="lobby-wrap">
           <div class="lobby-card">
-            <div>
-              <h2 style="font-size:20px; font-weight:800;">神秘交易所 · 建立或加入賽局</h2>
-              <p class="muted" style="font-size:12px; margin-top:4px;">7 人滿編動態 AI 補位，支援大螢幕戰情室與手機個人操盤雙端同步。</p>
+            <div class="lobby-header">
+              <div>
+                <h2 style="font-size:20px; font-weight:800;">神秘交易所 · 賽局設定與連線</h2>
+                <p class="muted" style="font-size:12px; margin-top:4px;">7 人滿編動態 AI 補位，支援大螢幕戰情室與手機操盤終端跨裝置同步。</p>
+              </div>
+              <span class="chip chip-ok">24 回合 · 7 檔股票</span>
             </div>
 
-            <div class="script-cards">${scriptCards}</div>
+            <div class="script-tabs">${scriptTabs}</div>
 
-            <div class="lobby-grid">
-              <div class="option-box">
-                <label>裝置模式</label>
+            <div class="lobby-form-grid">
+              <div class="field-box">
+                <label>裝置顯示模式</label>
                 <select id="lobbyMode">
                   <option value="warroom" ${lobbyState.mode === "warroom" ? "selected" : ""}>大螢幕戰情室（投影／平板）</option>
                   <option value="mobile" ${lobbyState.mode === "mobile" ? "selected" : ""}>純手機操盤終端</option>
                 </select>
               </div>
-              <div class="option-box">
-                <label>規則公開模式</label>
+              <div class="field-box">
+                <label>線索揭露方式</label>
                 <select id="lobbyReveal">
-                  <option value="blind" ${lobbyState.revealMode === "blind" ? "selected" : ""}>盲猜推理（第 5/10/15/20 回合解鎖）</option>
-                  <option value="open" ${lobbyState.revealMode === "open" ? "selected" : ""}>明牌策略（全程顯示規則）</option>
+                  <option value="progressive" ${lobbyState.revealMode === "progressive" ? "selected" : ""}>逐步解鎖猜測（第 5/10/15/20 回合揭露）</option>
+                  <option value="open" ${lobbyState.revealMode === "open" ? "selected" : ""}>全程明牌公式</option>
                 </select>
               </div>
-              <div class="option-box">
-                <label>你的玩家暱稱</label>
+              <div class="field-box">
+                <label>玩家暱稱</label>
                 <input id="lobbyNick" value="${lobbyState.nickname}" placeholder="輸入暱稱" />
               </div>
-              <div class="option-box">
-                <label>每回合參考秒數</label>
+              <div class="field-box">
+                <label>每回合倒數秒數（剩 20 秒紅字閃爍）</label>
                 <select id="lobbySec">
                   <option value="60" ${lobbyState.roundSeconds === 60 ? "selected" : ""}>60 秒</option>
                   <option value="90" ${lobbyState.roundSeconds === 90 ? "selected" : ""}>90 秒</option>
@@ -1262,11 +1415,9 @@
               </div>
             </div>
 
-            <div style="display:flex; gap:10px; flex-wrap:wrap;">
-              <button class="btn-primary btn-lg" style="flex:1; min-width:200px;" onclick="createRoomAction()">⚡ 建立新房間</button>
-            </div>
+            <button class="btn-primary btn-lg" onclick="createRoomAction()">⚡ 建立新房間</button>
 
-            <div style="border-top:1px solid var(--line); padding-top:14px; display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <div class="join-strip">
               <input id="joinCodeInput" maxlength="4" value="${lobbyState.joinCode}" placeholder="4 碼房號" style="width:110px; background:var(--bg-0); border:1px solid var(--line); border-radius:8px; padding:8px 10px; font-size:14px;" class="mono" />
               <input id="joinNickInput" value="${lobbyState.nickname}" placeholder="你的暱稱" style="flex:1; min-width:140px; background:var(--bg-0); border:1px solid var(--line); border-radius:8px; padding:8px 10px; font-size:14px;" />
               <button class="btn-primary btn-md" onclick="joinRoomAction()">📱 加入現有房間</button>
@@ -1278,6 +1429,7 @@
 
     function renderWarRoom(room) {
       const root = document.getElementById("appRoot");
+      const stage = getUnlockedStage(room);
       const stockCards = room.stocks.map((st, idx) => {
         const diff = st.price - st.prevPrice;
         const pct = st.prevPrice ? ((diff / st.prevPrice) * 100).toFixed(1) : "0.0";
@@ -1302,7 +1454,7 @@
               <span>全場 ${st.totalHeld || 0}股</span>
               <span>買${st.lastBought || 0}/賣${st.lastSold || 0}</span>
             </div>
-            <div class="stock-rule">${getStockRuleDisplay(room, idx)}</div>
+            <div class="stock-rule">${getStockClueDisplay(room, idx)}</div>
           </div>
         `;
       }).join("");
@@ -1357,6 +1509,7 @@
               <div class="panel-hd">
                 <span class="panel-title">📈 7 檔股票歷史走勢疊加圖 ${focusedStockIdx !== null ? `(聚焦：${room.stocks[focusedStockIdx].name})` : ""}</span>
                 <div style="display:flex; gap:6px; align-items:center;">
+                  <span class="chip" style="font-size:10px;">線索階段 ${stage}/4</span>
                   ${actionBtn}
                 </div>
               </div>
@@ -1418,7 +1571,7 @@
               </div>
             </div>
             <div style="font-size:11px; color:#cbd5e1; background:var(--bg-2); padding:6px 8px; border-radius:7px;">
-              ${getStockRuleDisplay(room, idx)}
+              ${getStockClueDisplay(room, idx)}
             </div>
             <div class="trade-controls">
               <input type="number" class="mono" value="${draftVal}" onchange="setDraftQty('${st.id}', this.value)" />
@@ -1448,7 +1601,7 @@
           </div>
 
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn-sm" style="flex:1;" onclick="usePieceAction('clue')">🔍 偷看線索 (-1 皮斯)</button>
+            <button class="btn-sm" style="flex:1;" onclick="usePieceAction('clue')">🔍 解鎖線索 (-1 皮斯)</button>
             <button class="btn-sm" style="flex:1;" onclick="usePieceAction('cash')">💰 換現金 +25k (-1 皮斯)</button>
           </div>
 
@@ -1478,6 +1631,7 @@
       document.getElementById("roundChip").style.display = "inline-flex";
       document.getElementById("roundChip").textContent = `回合 ${currentRoom.round} / ${currentRoom.maxRounds}`;
       document.getElementById("exitBtn").style.display = "inline-flex";
+      updateTimerDisplay();
       renderTicker(currentRoom);
 
       if (lobbyState.mode === "mobile") {
@@ -1488,6 +1642,7 @@
     }
 
     window.addEventListener("DOMContentLoaded", async () => {
+      startTickerLoop();
       const params = new URLSearchParams(location.search);
       const qRoom = params.get("room");
       if (qRoom && /^\d{4}$/.test(qRoom)) {
