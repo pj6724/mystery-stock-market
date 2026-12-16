@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <link rel="icon" href="data:," />
-  <title>神秘交易所 - 魔鬼的計謀 3（戰情室跨裝置發行版）</title>
+  <title>神秘交易所 - 魔鬼的計謀 3</title>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -18,13 +18,11 @@
       --line-soft: rgba(148, 163, 184, 0.14);
       --text: #f1f5f9;
       --muted: #94a3b8;
-      --dim: #64748b;
       --accent: #f59e0b;
       --accent-2: #fbbf24;
       --up: #ef4444;
       --down: #22c55e;
       --secret: #a855f7;
-      --info: #38bdf8;
       --radius: 10px;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
     }
@@ -388,7 +386,6 @@
     }
     .rank-row.human { border: 1px solid rgba(56, 189, 248, 0.45); background: rgba(56, 189, 248, 0.08); }
 
-    /* Final Results Screen */
     .final-wrap {
       max-width: 1080px;
       margin: 0 auto;
@@ -592,9 +589,10 @@
       <span id="cloudChip" class="chip chip-warn">雲端連線中...</span>
       <span id="roomChip" class="chip" style="display:none;"></span>
       <span id="roundChip" class="chip" style="display:none;"></span>
-      <span id="timerChip" class="timer-badge mono" style="display:none;">⏱ --:--</span>
+      <span id="timerChip" class="timer-badge mono" style="display:none;">0s</span>
     </div>
     <div class="topbar-right">
+      <button id="qrBtn" class="btn-ghost btn-sm" style="display:none;" onclick="openQrModal()">📱 QR Code</button>
       <button id="pauseBtn" class="btn-ghost btn-sm" style="display:none;" onclick="toggleTimerPause()">暫停計時</button>
       <button class="btn-ghost btn-sm" onclick="openModal('rulesModal')">📖 規則說明</button>
       <button class="btn-ghost btn-sm" onclick="openModal('cloudModal')">⚙️ 雲端設定</button>
@@ -607,6 +605,21 @@
   </div>
 
   <main id="appRoot"></main>
+
+  <div id="qrModal" class="modal-backdrop" onclick="if(event.target===this)closeModal('qrModal')">
+    <div class="modal-card" style="max-width:380px;">
+      <div class="modal-hd">
+        <span id="qrModalTitle">房號 QR Code</span>
+        <button class="btn-ghost btn-sm" onclick="closeModal('qrModal')">✕</button>
+      </div>
+      <div class="modal-body" style="align-items:center; text-align:center;">
+        <img id="qrImg" alt="QR Code" style="width:220px; height:220px; border-radius:10px; background:#fff; padding:8px;" />
+        <div id="qrCodeText" class="mono" style="font-size:18px; font-weight:900; color:var(--accent-2);"></div>
+        <div id="qrUrlText" class="mono muted" style="font-size:11px; word-break:break-all;"></div>
+        <button class="btn-primary btn-md" style="width:100%;" onclick="copyRoomLink()">複製加入連結</button>
+      </div>
+    </div>
+  </div>
 
   <div id="rulesModal" class="modal-backdrop" onclick="if(event.target===this)closeModal('rulesModal')">
     <div class="modal-card">
@@ -621,15 +634,15 @@
           <li><strong>初始資源：</strong>每位玩家開局擁有 <strong>100,000 ₩</strong> 現金與 <strong>3 顆皮斯（Piece）</strong>。</li>
           <li><strong>開局與席位：</strong>所有真人玩家都在手機按「開始遊戲」後才正式開始（若無真人或全 AI 則可直接開始）。</li>
         </ul>
-        <h4>二、 線索逐步解鎖與委託機制</h4>
+        <h4>二、 提示解鎖與委託機制</h4>
         <ul>
-          <li><strong>線索解鎖：</strong>隨回合推進（第 5、10、15、20 回合）逐步解鎖各股條件與漲跌提示。</li>
+          <li><strong>提示解鎖：</strong>隨回合推進逐步揭露各股條件與漲跌提示。</li>
           <li><strong>確認與取消委託：</strong>按下「確認委託」鎖定決定後，只要尚未進入下一回合，隨時可按「取消委託」再次改變決定。</li>
-          <li><strong>時間上限與提早下回合：</strong>每回合最長 <strong>5 分鐘（300 秒）</strong>，由電腦統一計時，剩餘 20 秒紅字閃爍；每位玩家都確認委託則提早下回合，時間到則強制下回合。</li>
+          <li><strong>時間上限與提早下回合：</strong>每回合可自訂秒數（最長 <strong>300s</strong>），由電腦統一計時，剩餘 <strong>20s</strong> 紅字閃爍；每位玩家都確認委託則提早下回合，時間到則強制下回合。</li>
         </ul>
         <h4>三、 終局結算</h4>
         <ul>
-          <li><strong>第 24 回合結束：</strong>結算全部 24 回合股價與資產，顯示最終排名、全場股票公式揭露與回到首頁選項。</li>
+          <li><strong>第 24 回合結束：</strong>結算全部 24 回合股價與資產，顯示最終排名、全場股票公式與回到首頁選項。</li>
         </ul>
       </div>
     </div>
@@ -664,7 +677,7 @@
     };
 
     const STORAGE_FB_KEY = "msm_firebase_config_v1";
-    const AI_NAMES = ["河錫辰 (AI)", "張東民 (AI)", "朴京林 (AI)", "金東載 (AI)", "軌道 (AI)", "李偲源 (AI)", "徐東珠 (AI)"];
+    const AI_NAMES = ["河錫辰", "張東民", "朴京林", "金東載", "軌道", "李偲源", "徐東珠"];
     const STOCK_DEFS = [
       { id: "S1", name: "味所金融", color: "#38bdf8", base: 10000 },
       { id: "S2", name: "無條件建設", color: "#f59e0b", base: 10000 },
@@ -680,15 +693,15 @@
         id: "classic",
         name: "原版經典",
         tag: "劇本 A",
-        desc: "經典公式與線索逐步解鎖，兼顧全場持股、買賣單差與 Secret 蓋牌。",
+        desc: "經典公式與提示逐步解鎖，兼顧全場持股、買賣單差與 Secret 蓋牌。",
         rules: [
-          "味所金融 全場持有>=25股 則 +12%，否 -6%（買入額外+4%）",
-          "無條件建設 淨買超>0 則 +14%，否 -10%",
-          "防禦製鐵 全場持有<=12股 則 +15%，否 -8%（Secret額外+6%）",
-          "Alt 娛樂 上回合漲 則 +10%，否 -7%",
-          "開放資安 全場持有14~24股 則 +16%，否 -9%",
-          "CoyoTech 本回合買進>=6股 則 +13%，否 -7%",
-          "類比電子 全場持有>=18股且無人賣出 則 +18%，否 -8%"
+          "全場持有>=25股 則 +12%，否 -6%（買入額外+4%）",
+          "淨買超>0 則 +14%，否 -10%",
+          "全場持有<=12股 則 +15%，否 -8%（Secret額外+6%）",
+          "上回合漲 則 +10%，否 -7%",
+          "全場持有14~24股 則 +16%，否 -9%",
+          "本回合買進>=6股 則 +13%，否 -7%",
+          "全場持有>=18股且無人賣出 則 +18%，否 -8%"
         ]
       },
       wallstreet: {
@@ -697,28 +710,28 @@
         tag: "劇本 B",
         desc: "高波動對沖與籌碼門檻，隨回合逐步揭露條件與漲跌幅度。",
         rules: [
-          "味所金融 全場持有>=30股 則 +22%，否 -14%",
-          "無條件建設 本回合買進>=8股 則 +20%，否 -12%",
-          "防禦製鐵 全場持有<=8股 則 +24%，否 -12%（Secret額外+10%）",
-          "Alt 娛樂 本回合有賣出 則 -15%，否 +11%",
-          "開放資安 全場持有>=20股 則 +15%，否 -9%",
-          "CoyoTech 上回合價格<9000₩ 則 +19%，否 -8%",
-          "類比電子 全場持有10~22股 則 +17%，否 -11%"
+          "全場持有>=30股 則 +22%，否 -14%",
+          "本回合買進>=8股 則 +20%，否 -12%",
+          "全場持有<=8股 則 +24%，否 -12%（Secret額外+10%）",
+          "本回合有賣出 則 -15%，否 +11%",
+          "全場持有>=20股 則 +15%，否 -9%",
+          "上回合價格<9000₩ 則 +19%，否 -8%",
+          "全場持有10~22股 則 +17%，否 -11%"
         ]
       },
       shuffle: {
         id: "shuffle",
         name: "純隨機混洗",
         tag: "劇本 C",
-        desc: "含隨機微幅波動與動態條件，每回合依線索逐步推測並調整委託。",
+        desc: "含隨機微幅波動與動態條件，每回合依提示逐步推測並調整委託。",
         rules: [
-          "味所金融 全場持有>=22股 則 +15%，否 -8%",
-          "無條件建設 買進>賣出 則 +13%，否 -9%",
-          "防禦製鐵 全場持有<=14股 則 +16%，否 -10%（Secret+5%）",
-          "Alt 娛樂 總成交>=5股 則 +12%，否 -7%",
-          "開放資安 全場持有>=16股 則 +14%，否 -8%",
-          "CoyoTech 無人買進 則 -12%，否 +10%",
-          "類比電子 全場持有6~18股 則 +15%，否 -9%"
+          "全場持有>=22股 則 +15%，否 -8%",
+          "買進>賣出 則 +13%，否 -9%",
+          "全場持有<=14股 則 +16%，否 -10%（Secret+5%）",
+          "總成交>=5股 則 +12%，否 -7%",
+          "全場持有>=16股 則 +14%，否 -8%",
+          "無人買進 則 -12%，否 +10%",
+          "全場持有6~18股 則 +15%，否 -9%"
         ]
       }
     };
@@ -766,6 +779,32 @@
 
     function closeModal(id) {
       document.getElementById(id).classList.remove("open");
+    }
+
+    function getRoomJoinUrl(code) {
+      const base = `${location.origin}${location.pathname}`;
+      return `${base}?room=${encodeURIComponent(code)}`;
+    }
+
+    function openQrModal() {
+      if (!currentRoom) return;
+      const url = getRoomJoinUrl(currentRoom.code);
+      document.getElementById("qrModalTitle").textContent = `房號 ${currentRoom.code} QR Code`;
+      document.getElementById("qrCodeText").textContent = `房號 ${currentRoom.code}`;
+      document.getElementById("qrUrlText").textContent = url;
+      document.getElementById("qrImg").src = `https://quickchart.io/qr?size=220&text=${encodeURIComponent(url)}`;
+      openModal("qrModal");
+    }
+
+    async function copyRoomLink() {
+      if (!currentRoom) return;
+      const url = getRoomJoinUrl(currentRoom.code);
+      try {
+        await navigator.clipboard.writeText(url);
+        showToast("已複製加入連結");
+      } catch (_) {
+        showToast(url);
+      }
     }
 
     function getActiveFirebaseConfig() {
@@ -842,16 +881,15 @@
       return `${Math.round(Number(n) || 0).toLocaleString("en-US")} ₩`;
     }
 
-    function formatClock(sec) {
-      const s = Math.max(0, Math.floor(sec));
-      const m = Math.floor(s / 60);
-      const r = s % 60;
-      return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+    function clampSeconds(val) {
+      const n = parseInt(val, 10);
+      if (!Number.isFinite(n)) return 90;
+      return Math.min(300, Math.max(10, n));
     }
 
     function syncTimeLeftFromRoom(room) {
       if (!room || room.status !== "playing") {
-        timeLeft = Math.min(300, Math.max(10, Number(room?.roundSeconds) || 90));
+        timeLeft = clampSeconds(room?.roundSeconds);
         return;
       }
       if (room.pausedRemainingSec !== null && room.pausedRemainingSec !== undefined) {
@@ -863,13 +901,13 @@
       if (room.deadlineAt) {
         timeLeft = Math.max(0, Math.ceil((Number(room.deadlineAt) - Date.now()) / 1000));
       } else {
-        timeLeft = Math.min(300, Math.max(10, Number(room.roundSeconds) || 90));
+        timeLeft = clampSeconds(room.roundSeconds);
       }
     }
 
     async function toggleTimerPause() {
       if (!currentRoom || currentRoom.status !== "playing") return;
-      const dur = Math.min(300, Math.max(10, Number(currentRoom.roundSeconds) || 90));
+      const dur = clampSeconds(currentRoom.roundSeconds);
       let updated;
       if (!timerPaused) {
         updated = {
@@ -906,7 +944,7 @@
       pauseBtn.textContent = timerPaused ? "繼續計時" : "暫停計時";
       const urgent = !timerPaused && timeLeft <= 20;
       chip.className = `timer-badge mono${urgent ? " timer-urgent" : ""}`;
-      chip.textContent = `⏱ ${formatClock(timeLeft)}${timerPaused ? " (暫停)" : urgent ? " · 最後20秒！" : ""}`;
+      chip.textContent = `${timeLeft}s${timerPaused ? " 暫停" : ""}`;
     }
 
     function getHumans(room) {
@@ -935,7 +973,7 @@
 
         if (!timerPaused && !settlingInProgress) {
           if (timeLeft === 20) {
-            showToast("⚠️ 本回合倒數最後 20 秒！");
+            showToast("剩餘 20s");
           }
           if (timeLeft <= 0) {
             await settleRoundAction("時間到強制下回合");
@@ -991,7 +1029,7 @@
         secretRoundsLeft: 0
       }));
 
-      const dur = Math.min(300, Math.max(10, Number(opts.roundSeconds) || 90));
+      const dur = clampSeconds(opts.roundSeconds);
 
       return {
         code,
@@ -1007,7 +1045,7 @@
         status: "waiting_start",
         players,
         stocks,
-        feed: [`房間 ${code} 已建立（${SCRIPTS[opts.script]?.tag} · ${SCRIPTS[opts.script]?.name}），等待玩家在手機按開始遊戲。`],
+        feed: [`房號 ${code}（${dur}s）`],
         updatedAt: Date.now()
       };
     }
@@ -1015,7 +1053,7 @@
     async function createRoomAction() {
       const mode = document.getElementById("lobbyMode").value;
       const revealMode = document.getElementById("lobbyReveal").value;
-      const roundSeconds = Math.min(300, Math.max(10, Number(document.getElementById("lobbySec").value) || 90));
+      const roundSeconds = clampSeconds(document.getElementById("lobbySec").value);
       const nickname = (document.getElementById("lobbyNick").value || "玩家").trim();
       lobbyState = { ...lobbyState, mode, revealMode, roundSeconds, nickname };
 
@@ -1047,7 +1085,7 @@
       } catch (e) {
         console.error(e);
         subscribeToRoom(code, room);
-        showToast("已建立本機房間；若需跨裝置請確認 Firestore 規則");
+        showToast("已建立本機房間");
       }
     }
 
@@ -1060,18 +1098,18 @@
       }
       if (!db) await initFirebase();
       if (!db) {
-        showToast("目前未連上雲端資料庫，無法查詢遠端房號");
+        showToast("未連線");
         return;
       }
       try {
         const snap = await db.collection("rooms").doc(code).get();
         if (!snap.exists) {
-          showToast(`找不到房號 ${code}，請確認房號是否正確`);
+          showToast(`找不到房號 ${code}`);
           return;
         }
         const room = snap.data();
         if (room.status === "finished") {
-          showToast(`房號 ${code} 已結束賽局，請建立新房間`);
+          showToast(`房號 ${code} 已結束`);
           return;
         }
         const myId = uid || `p_${Math.random().toString(36).slice(2, 8)}`;
@@ -1096,7 +1134,7 @@
           room.status = "waiting_start";
           room.deadlineAt = null;
         }
-        room.feed = [`${nickname} 加入房間，等待按開始遊戲。`, ...(room.feed || [])].slice(0, 30);
+        room.feed = [`${nickname} 加入`, ...(room.feed || [])].slice(0, 30);
         room.updatedAt = Date.now();
         await db.collection("rooms").doc(code).set(room);
         lobbyState.mode = "mobile";
@@ -1105,7 +1143,7 @@
         subscribeToRoom(code, room);
       } catch (e) {
         console.error(e);
-        showToast("加入房間失敗，請檢查 Firestore 權限");
+        showToast("加入失敗");
       }
     }
 
@@ -1156,7 +1194,7 @@
       if (pIdx >= 0) {
         players[pIdx].gameStarted = true;
       }
-      const dur = Math.min(300, Math.max(10, Number(currentRoom.roundSeconds) || 90));
+      const dur = clampSeconds(currentRoom.roundSeconds);
       const nextRoom = {
         ...currentRoom,
         players,
@@ -1167,10 +1205,10 @@
         nextRoom.status = "playing";
         nextRoom.deadlineAt = Date.now() + dur * 1000;
         nextRoom.pausedRemainingSec = null;
-        nextRoom.feed = [`所有玩家已準備開始！第 1 回合倒數 ${dur} 秒正式啟動。`, ...(nextRoom.feed || [])].slice(0, 30);
+        nextRoom.feed = [`第 1 回合開始（${dur}s）`, ...(nextRoom.feed || [])].slice(0, 30);
       } else {
         const who = pIdx >= 0 ? players[pIdx].name : "玩家";
-        nextRoom.feed = [`${who} 已在手機按下開始遊戲，等待其他玩家確認。`, ...(nextRoom.feed || [])].slice(0, 30);
+        nextRoom.feed = [`${who} 已按開始`, ...(nextRoom.feed || [])].slice(0, 30);
       }
 
       currentRoom = nextRoom;
@@ -1181,7 +1219,7 @@
 
     async function directStartAIOrRoom() {
       if (!currentRoom) return;
-      const dur = Math.min(300, Math.max(10, Number(currentRoom.roundSeconds) || 90));
+      const dur = clampSeconds(currentRoom.roundSeconds);
       const players = currentRoom.players.map(p => ({ ...p, gameStarted: true }));
       const nextRoom = {
         ...currentRoom,
@@ -1189,7 +1227,7 @@
         status: "playing",
         deadlineAt: Date.now() + dur * 1000,
         pausedRemainingSec: null,
-        feed: [`直接開始！第 1 回合統一倒數 ${dur} 秒。`, ...(currentRoom.feed || [])].slice(0, 30),
+        feed: [`第 1 回合開始（${dur}s）`, ...(currentRoom.feed || [])].slice(0, 30),
         updatedAt: Date.now()
       };
       currentRoom = nextRoom;
@@ -1222,10 +1260,10 @@
       let note = "";
       if (kind === "cash") {
         player.cash += 25000;
-        note = `${player.name} 消耗 1 顆皮斯兌換 +25,000 ₩ 現金。`;
+        note = `${player.name} +25,000 ₩`;
       } else {
         mobileDraft.bonusClues = Math.min(5, (mobileDraft.bonusClues || 0) + 1);
-        note = `${player.name} 消耗 1 顆皮斯解鎖更多提示。`;
+        note = `${player.name} 解鎖提示`;
       }
       const nextPlayers = [...currentRoom.players];
       nextPlayers[pIdx] = player;
@@ -1238,7 +1276,6 @@
       currentRoom = updated;
       if (db) await db.collection("rooms").doc(currentRoom.code).set(updated);
       else render();
-      showToast("已使用皮斯");
     }
 
     async function submitMobileOrders() {
@@ -1257,7 +1294,7 @@
         if (delta > 0) {
           const cost = delta * st.price;
           if (basePlayer.cash < cost) {
-            showToast(`${st.name} 現金不足，無法買進 ${delta} 股`);
+            showToast(`${st.name} 現金不足`);
             return;
           }
           basePlayer.cash -= cost;
@@ -1266,7 +1303,7 @@
           const sellQty = Math.abs(delta);
           const owned = basePlayer.holdings[st.id] || 0;
           if (owned < sellQty) {
-            showToast(`${st.name} 持股不足，無法賣出 ${sellQty} 股`);
+            showToast(`${st.name} 持股不足`);
             return;
           }
           basePlayer.holdings[st.id] = owned - sellQty;
@@ -1286,7 +1323,7 @@
       const updated = {
         ...currentRoom,
         players: nextPlayers,
-        feed: [`${basePlayer.name} 已確認第 ${currentRoom.round} 回合委託。`, ...(currentRoom.feed || [])].slice(0, 30),
+        feed: [`${basePlayer.name} 已確認委託`, ...(currentRoom.feed || [])].slice(0, 30),
         updatedAt: Date.now()
       };
 
@@ -1295,9 +1332,9 @@
       else render();
 
       if (allHumansLocked(updated)) {
-        await settleRoundAction("每位玩家皆已確認委託，提早進入下回合");
+        await settleRoundAction("全員確認委託");
       } else {
-        showToast("已確認委託，期間仍可按取消委託修改");
+        showToast("已確認委託");
       }
     }
 
@@ -1319,14 +1356,14 @@
       const updated = {
         ...currentRoom,
         players: nextPlayers,
-        feed: [`${restored.name} 取消本回合委託，可重新調整決定。`, ...(currentRoom.feed || [])].slice(0, 30),
+        feed: [`${restored.name} 取消委託`, ...(currentRoom.feed || [])].slice(0, 30),
         updatedAt: Date.now()
       };
 
       currentRoom = updated;
       if (db) await db.collection("rooms").doc(currentRoom.code).set(updated);
       else render();
-      showToast("已取消委託，可再次改變決定");
+      showToast("已取消委託");
     }
 
     async function settleRoundAction(reasonText) {
@@ -1423,12 +1460,12 @@
         mobileDraft.lockedSnapshot = null;
         mobileDraft.orders = {};
 
-        const dur = Math.min(300, Math.max(10, Number(currentRoom.roundSeconds) || 90));
-        const prefix = reasonText ? `${reasonText}：` : "";
+        const dur = clampSeconds(currentRoom.roundSeconds);
+        const prefix = reasonText ? `${reasonText} · ` : "";
         const nextRound = isFinalRound ? currentRoom.maxRounds : settledRound + 1;
         const summaryMsg = isFinalRound
-          ? `${prefix}第 ${settledRound} 回合最終結算完成（${upCount} 漲 / ${downCount} 跌），全場 24 回合正式結束！`
-          : `${prefix}第 ${settledRound} 回合結算（${upCount} 漲 / ${downCount} 跌），進入第 ${nextRound} 回合。`;
+          ? `${prefix}R${settledRound} 結算（${upCount}漲/${downCount}跌）`
+          : `${prefix}R${settledRound} 結算（${upCount}漲/${downCount}跌）→ R${nextRound}`;
 
         const updated = {
           ...currentRoom,
@@ -1558,6 +1595,7 @@
       document.getElementById("roomChip").style.display = "none";
       document.getElementById("roundChip").style.display = "none";
       document.getElementById("timerChip").style.display = "none";
+      document.getElementById("qrBtn").style.display = "none";
       document.getElementById("pauseBtn").style.display = "none";
       document.getElementById("exitBtn").style.display = "none";
       renderTicker(null);
@@ -1575,27 +1613,27 @@
           <div class="lobby-card">
             <div class="lobby-header">
               <div>
-                <h2 style="font-size:20px; font-weight:800;">神秘交易所 · 賽局設定與連線</h2>
-                <p class="muted" style="font-size:12px; margin-top:4px;">電腦統一倒數（最長 5 分鐘），全體確認或時間到自動下回合；第 24 回合結束結算最終排名。</p>
+                <h2 style="font-size:20px; font-weight:800;">神秘交易所</h2>
+                <p class="muted" style="font-size:12px; margin-top:4px;">24 回合 · 7 檔股票 · 電腦統一秒數倒數</p>
               </div>
-              <span class="chip chip-ok">24 回合 · 7 檔股票</span>
+              <span class="chip chip-ok">上限 300s</span>
             </div>
 
             <div class="script-tabs">${scriptTabs}</div>
 
             <div class="lobby-form-grid">
               <div class="field-box">
-                <label>裝置顯示模式</label>
+                <label>裝置模式</label>
                 <select id="lobbyMode">
-                  <option value="warroom" ${lobbyState.mode === "warroom" ? "selected" : ""}>大螢幕戰情室（投影／平板）</option>
-                  <option value="mobile" ${lobbyState.mode === "mobile" ? "selected" : ""}>純手機操盤終端</option>
+                  <option value="warroom" ${lobbyState.mode === "warroom" ? "selected" : ""}>大螢幕戰情室</option>
+                  <option value="mobile" ${lobbyState.mode === "mobile" ? "selected" : ""}>手機操盤終端</option>
                 </select>
               </div>
               <div class="field-box">
-                <label>線索揭露方式</label>
+                <label>提示揭露</label>
                 <select id="lobbyReveal">
-                  <option value="progressive" ${lobbyState.revealMode === "progressive" ? "selected" : ""}>隨回合逐步解鎖提示</option>
-                  <option value="open" ${lobbyState.revealMode === "open" ? "selected" : ""}>全程顯示完整提示</option>
+                  <option value="progressive" ${lobbyState.revealMode === "progressive" ? "selected" : ""}>逐步解鎖</option>
+                  <option value="open" ${lobbyState.revealMode === "open" ? "selected" : ""}>全程公開</option>
                 </select>
               </div>
               <div class="field-box">
@@ -1603,13 +1641,8 @@
                 <input id="lobbyNick" value="${lobbyState.nickname}" placeholder="輸入暱稱" />
               </div>
               <div class="field-box">
-                <label>每回合時間上限（最長 5 分鐘 / 剩 20 秒紅字閃爍）</label>
-                <select id="lobbySec">
-                  <option value="60" ${lobbyState.roundSeconds === 60 ? "selected" : ""}>60 秒（1 分鐘）</option>
-                  <option value="90" ${lobbyState.roundSeconds === 90 ? "selected" : ""}>90 秒（1.5 分鐘）</option>
-                  <option value="180" ${lobbyState.roundSeconds === 180 ? "selected" : ""}>180 秒（3 分鐘）</option>
-                  <option value="300" ${lobbyState.roundSeconds === 300 ? "selected" : ""}>300 秒（5 分鐘上限）</option>
-                </select>
+                <label>每回合秒數（10s ~ 300s）</label>
+                <input id="lobbySec" type="number" min="10" max="300" value="${lobbyState.roundSeconds}" class="mono" />
               </div>
             </div>
 
@@ -1618,7 +1651,7 @@
             <div class="join-strip">
               <input id="joinCodeInput" maxlength="4" value="${lobbyState.joinCode}" placeholder="4 碼房號" style="width:110px; background:var(--bg-0); border:1px solid var(--line); border-radius:8px; padding:8px 10px; font-size:14px;" class="mono" />
               <input id="joinNickInput" value="${lobbyState.nickname}" placeholder="你的暱稱" style="flex:1; min-width:140px; background:var(--bg-0); border:1px solid var(--line); border-radius:8px; padding:8px 10px; font-size:14px;" />
-              <button class="btn-primary btn-md" onclick="joinRoomAction()">📱 加入現有房間</button>
+              <button class="btn-primary btn-md" onclick="joinRoomAction()">📱 加入房間</button>
             </div>
           </div>
         </div>
@@ -1646,17 +1679,16 @@
               <div style="font-weight:800; font-size:14px;">
                 <span class="mono" style="color:var(--accent-2); margin-right:6px;">#${idx + 1}</span>
                 ${p.name}
-                ${reachedGoal ? `<span class="chip chip-ok" style="margin-left:6px;">突破 1,000萬 ₩</span>` : ""}
+                ${reachedGoal ? `<span class="chip chip-ok" style="margin-left:6px;">10,000,000 ₩</span>` : ""}
               </div>
               <div class="muted mono" style="font-size:11px; margin-top:3px;">
-                現金 ${formatWon(p.cash)} · 股票市值 ${formatWon(p.stockVal)} · 剩餘皮斯 ${p.pieces || 0} 顆
+                現金 ${formatWon(p.cash)} · 持股 ${formatWon(p.stockVal)} · 皮斯 ${p.pieces || 0}
               </div>
             </div>
             <div style="text-align:right;">
               <div class="mono" style="font-weight:900; font-size:16px; color:${isTop1 ? "var(--accent-2)" : "var(--text)"};">
                 ${formatWon(p.netWorth)}
               </div>
-              <div class="muted" style="font-size:10px;">最終總資產</div>
             </div>
           </div>
         `;
@@ -1670,7 +1702,7 @@
         return `
           <div class="final-stock-item">
             <div style="display:flex; justify-content:space-between; align-items:center;">
-              <strong>${st.name} <span class="mono muted">(${st.id})</span></strong>
+              <strong>${st.name}</strong>
               <span class="mono" style="font-weight:800;">
                 ${formatWon(st.price)}
                 <span class="${cls}" style="margin-left:6px;">(${sign}${pct}%)</span>
@@ -1685,10 +1717,10 @@
         <div class="final-wrap">
           <div class="final-hero">
             <div>
-              <div class="chip chip-warn" style="margin-bottom:6px;">第 24 回合結算完成 · 房號 ${room.code}</div>
-              <h2 style="font-size:22px; font-weight:900;">🏆 神秘交易所 · 最終戰果發表</h2>
+              <div class="chip chip-warn" style="margin-bottom:6px;">24/24 · ${room.code}</div>
+              <h2 style="font-size:22px; font-weight:900;">最終結算</h2>
               <p class="muted" style="font-size:13px; margin-top:4px;">
-                本局冠軍：<strong style="color:var(--accent-2);">${champion ? champion.name : "-"}</strong>（最終總資產 <strong class="mono">${champion ? formatWon(champion.netWorth) : "-"}</strong>） · 劇本：${sc.tag} ${sc.name}
+                #${1} <strong style="color:var(--accent-2);">${champion ? champion.name : "-"}</strong>（<strong class="mono">${champion ? formatWon(champion.netWorth) : "-"}</strong>） · ${sc.tag} ${sc.name}
               </p>
             </div>
             <button class="btn-primary btn-lg" onclick="leaveRoom()">🏠 回到首頁</button>
@@ -1696,18 +1728,12 @@
 
           <div class="final-grid">
             <div class="final-card">
-              <div style="display:flex; justify-content:space-between; align-items:center;">
-                <strong style="font-size:15px;">最終 7 人資產排行榜</strong>
-                <span class="muted" style="font-size:11px;">含現金與 24 回合收盤股票市值</span>
-              </div>
+              <strong style="font-size:15px;">最終排名</strong>
               <div style="display:flex; flex-direction:column; gap:8px;">${rankHtml}</div>
             </div>
 
             <div class="final-card">
-              <div style="display:flex; justify-content:space-between; align-items:center;">
-                <strong style="font-size:15px;">7 檔股票最終收盤與公式公開</strong>
-                <span class="muted" style="font-size:11px;">初始基準 10,000 ₩</span>
-              </div>
+              <strong style="font-size:15px;">收盤與公式</strong>
               <div style="display:flex; flex-direction:column; gap:7px;">${stockRevealHtml}</div>
             </div>
           </div>
@@ -1738,7 +1764,7 @@
                 <div class="stock-name">${st.name}</div>
                 <div class="mono" style="font-size:10px; color:${st.color};">${st.id}</div>
               </div>
-              ${isSecret ? `<span class="chip chip-secret">蓋牌 ${st.secretRoundsLeft}T</span>` : ""}
+              ${isSecret ? `<span class="chip chip-secret">${st.secretRoundsLeft}T</span>` : ""}
             </div>
             <div>
               <div class="stock-price mono">${formatWon(st.price)}</div>
@@ -1746,7 +1772,7 @@
             </div>
             ${buildSparkSvg(st.history, st.color)}
             <div class="stock-meta mono">
-              <span>全場 ${st.totalHeld || 0}股</span>
+              <span>${st.totalHeld || 0}股</span>
               <span>買${st.lastBought || 0}/賣${st.lastSold || 0}</span>
             </div>
             <div class="stock-rule">${getStockHintText(room, idx)}</div>
@@ -1762,7 +1788,7 @@
           <div class="flow-row">
             <span style="font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${st.name}</span>
             <div class="bar-track"><div class="bar-fill" style="width:${pct}%;"></div></div>
-            <span class="mono muted" style="text-align:right;">${h} 股</span>
+            <span class="mono muted" style="text-align:right;">${h}股</span>
           </div>
         `;
       }).join("");
@@ -1779,7 +1805,7 @@
         <div class="rank-row ${p.isAI ? "" : "human"}">
           <span>
             <strong class="mono" style="color:var(--accent-2);">#${i + 1}</strong>
-            ${p.name} ${p.isAI ? "" : (p.ready ? '<span class="chip chip-ok" style="padding:1px 6px;">已確認</span>' : (p.gameStarted ? '<span class="chip" style="padding:1px 6px;">已就緒</span>' : '<span class="chip chip-warn" style="padding:1px 6px;">待按開始</span>'))}
+            ${p.name} ${p.isAI ? "" : (p.ready ? '<span class="chip chip-ok" style="padding:1px 6px;">已確認</span>' : (p.gameStarted ? '<span class="chip" style="padding:1px 6px;">就緒</span>' : '<span class="chip chip-warn" style="padding:1px 6px;">待開始</span>'))}
           </span>
           <span class="mono" style="font-weight:700;">${formatWon(p.netWorth)}</span>
         </div>
@@ -1798,12 +1824,12 @@
           controlArea = `<button class="btn-primary btn-sm" onclick="directStartAIOrRoom()">▶ 直接開始</button>`;
         } else {
           controlArea = `
-            <span class="chip chip-warn" style="font-size:10px;">手機開始 ${startedCount}/${humans.length}</span>
+            <span class="chip chip-warn" style="font-size:10px;">開始 ${startedCount}/${humans.length}</span>
             <button class="btn-ghost btn-sm" onclick="directStartAIOrRoom()">直接開始</button>
           `;
         }
       } else {
-        controlArea = `<span class="chip chip-ok" style="font-size:10px;">確認委託 ${lockedCount}/${humans.length} · 電腦統一計時</span>`;
+        controlArea = `<span class="chip chip-ok" style="font-size:10px;">確認 ${lockedCount}/${humans.length}</span>`;
       }
 
       root.innerHTML = `
@@ -1812,8 +1838,9 @@
           <div class="bottom-grid">
             <div class="panel">
               <div class="panel-hd">
-                <span class="panel-title">📈 7 檔股票歷史走勢疊加圖 ${focusedStockIdx !== null ? `(聚焦：${room.stocks[focusedStockIdx].name})` : ""}</span>
+                <span class="panel-title">走勢圖 ${focusedStockIdx !== null ? `· ${room.stocks[focusedStockIdx].name}` : ""}</span>
                 <div style="display:flex; gap:6px; align-items:center;">
+                  <button class="btn-ghost btn-sm" onclick="openQrModal()">QR Code</button>
                   ${controlArea}
                 </div>
               </div>
@@ -1824,14 +1851,14 @@
             <div class="mid-split">
               <div class="panel">
                 <div class="panel-hd">
-                  <span class="panel-title">📊 全場籌碼分布熱度</span>
-                  <span class="mono muted" style="font-size:10px;">房號 ${room.code}</span>
+                  <span class="panel-title">持股分布</span>
+                  <span class="mono muted" style="font-size:10px;">#${room.code}</span>
                 </div>
                 <div class="flow-list">${flowRows}</div>
               </div>
               <div class="panel">
                 <div class="panel-hd">
-                  <span class="panel-title">📡 交易所即時快訊</span>
+                  <span class="panel-title">快訊</span>
                 </div>
                 <div class="feed-list">${feedItems}</div>
               </div>
@@ -1839,7 +1866,7 @@
 
             <div class="panel">
               <div class="panel-hd">
-                <span class="panel-title">🏆 7 人即時資產排行榜</span>
+                <span class="panel-title">資產排行</span>
                 <span class="chip" style="font-size:10px;">${SCRIPTS[room.script]?.name || room.script}</span>
               </div>
               <div class="rank-list">${rankRows}</div>
@@ -1872,7 +1899,7 @@
             <div class="m-stock-head">
               <div>
                 <div style="font-weight:800; font-size:14px;">${st.name} <span class="mono muted" style="font-size:11px;">(${st.id})</span></div>
-                <div class="muted" style="font-size:11px;">持有：<strong>${owned}</strong> 股 · 全場 ${st.totalHeld || 0} 股</div>
+                <div class="muted" style="font-size:11px;">持有 <strong>${owned}</strong> · 全場 ${st.totalHeld || 0}</div>
               </div>
               <div style="text-align:right;">
                 <div class="mono" style="font-weight:800; font-size:15px;">${formatWon(st.price)}</div>
@@ -1895,10 +1922,7 @@
       const waitingBanner = isWaitingStart ? `
         <div class="m-stock-card" style="border-color:rgba(245,158,11,0.55); background:rgba(245,158,11,0.08);">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-            <div>
-              <div style="font-weight:800; font-size:13px; color:var(--accent-2);">等待所有玩家按下開始遊戲（${startedCount}/${humans.length}）</div>
-              <div class="muted" style="font-size:11px;">全員按開始後才正式計時開賽；若無真人或全 AI 也可直接開始。</div>
-            </div>
+            <div style="font-weight:800; font-size:13px; color:var(--accent-2);">開始 ${startedCount}/${humans.length}</div>
             <div style="display:flex; gap:6px;">
               <button class="btn-primary btn-md" ${me.gameStarted ? "disabled" : ""} onclick="playerClickStartGame()">${me.gameStarted ? "已按開始" : "開始遊戲"}</button>
               ${humans.length === 0 ? `<button class="btn-ghost btn-md" onclick="directStartAIOrRoom()">直接開始</button>` : ""}
@@ -1912,22 +1936,22 @@
           ${waitingBanner}
           <div class="wallet-bar">
             <div>
-              <div class="muted" style="font-size:11px;">可用現金</div>
+              <div class="muted" style="font-size:11px;">現金</div>
               <div class="wallet-val mono">${formatWon(me.cash)}</div>
             </div>
             <div>
-              <div class="muted" style="font-size:11px;">預估總資產</div>
+              <div class="muted" style="font-size:11px;">總資產</div>
               <div class="wallet-val mono" style="color:var(--accent-2);">${formatWon(netWorth)}</div>
             </div>
             <div>
-              <div class="muted" style="font-size:11px;">皮斯（Piece）</div>
-              <div class="wallet-val mono">${me.pieces || 0} 顆</div>
+              <div class="muted" style="font-size:11px;">皮斯</div>
+              <div class="wallet-val mono">${me.pieces || 0}</div>
             </div>
           </div>
 
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn-sm" style="flex:1;" onclick="usePieceAction('clue')">🔍 解鎖提示 (-1 皮斯)</button>
-            <button class="btn-sm" style="flex:1;" onclick="usePieceAction('cash')">💰 換現金 +25k (-1 皮斯)</button>
+            <button class="btn-sm" style="flex:1;" onclick="usePieceAction('clue')">提示 (-1 皮斯)</button>
+            <button class="btn-sm" style="flex:1;" onclick="usePieceAction('cash')">+25k ₩ (-1 皮斯)</button>
           </div>
 
           ${stockListHtml}
@@ -1935,7 +1959,7 @@
 
         <div class="sticky-footer">
           <div class="sticky-footer-inner">
-            <span class="chip ${isLocked ? "chip-ok" : ""}">${isWaitingStart ? "尚未開賽" : (isLocked ? "已鎖定委託" : "尚未鎖定委託")}</span>
+            <span class="chip ${isLocked ? "chip-ok" : ""}">${isWaitingStart ? "待開始" : (isLocked ? "已鎖定" : "未鎖定")}</span>
             <div style="display:flex; gap:8px;">
               ${!isLocked
                 ? `<button class="btn-primary btn-md" ${isWaitingStart ? "disabled" : ""} onclick="submitMobileOrders()">確認委託</button>`
@@ -1952,11 +1976,10 @@
         return;
       }
       document.getElementById("roomChip").style.display = "inline-flex";
-      document.getElementById("roomChip").textContent = `房號 ${currentRoom.code}`;
+      document.getElementById("roomChip").textContent = `#${currentRoom.code}`;
       document.getElementById("roundChip").style.display = "inline-flex";
-      document.getElementById("roundChip").textContent = currentRoom.status === "finished"
-        ? `已完賽 (${currentRoom.maxRounds}/${currentRoom.maxRounds})`
-        : `回合 ${currentRoom.round} / ${currentRoom.maxRounds}`;
+      document.getElementById("roundChip").textContent = `${currentRoom.round}/${currentRoom.maxRounds}`;
+      document.getElementById("qrBtn").style.display = "inline-flex";
       document.getElementById("exitBtn").style.display = "inline-flex";
       syncTimeLeftFromRoom(currentRoom);
       updateTimerDisplay();
