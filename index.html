@@ -94,7 +94,6 @@
       100% { transform: scale(1.04); box-shadow: 0 0 12px rgba(239, 68, 68, 0.75); }
     }
 
-    /* ==================== 首頁 Landing View（圖2風格） ==================== */
     .landing-wrap {
       max-width: 980px;
       margin: 0 auto;
@@ -313,11 +312,33 @@
       box-shadow: 0 8px 20px rgba(147, 51, 234, 0.28);
     }
 
+    .btn-primary-emerald {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #042217;
+      font-weight: 900;
+      font-size: 13px;
+      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.24);
+    }
+
     .btn-row-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
       margin-top: 8px;
+    }
+
+    .btn-row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 520px) {
+      .btn-row-3 { grid-template-columns: 1fr; }
     }
 
     .btn-secondary {
@@ -343,7 +364,6 @@
       color: var(--text-muted);
     }
 
-    /* ==================== 大螢幕戰情室（v9 視覺設計） ==================== */
     .warroom-shell {
       min-height: 100vh;
       display: flex;
@@ -597,7 +617,6 @@
       .wr-bottom-grid { grid-template-columns: 1fr; }
     }
 
-    /* ==================== 手機個人終端 Mobile Terminal ==================== */
     .mobile-shell {
       max-width: 480px;
       margin: 0 auto;
@@ -734,6 +753,19 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+
+    .ready-banner {
+      margin: 10px 14px 0;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
     }
 
     .tab-bar {
@@ -995,7 +1027,7 @@
 
     .modal-box {
       width: 100%;
-      max-width: 460px;
+      max-width: 520px;
       max-height: 88vh;
       overflow-y: auto;
       background: var(--bg-card);
@@ -1003,6 +1035,10 @@
       border-radius: var(--radius-lg);
       padding: 20px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+    }
+
+    .modal-box.wide {
+      max-width: 780px;
     }
 
     .modal-header {
@@ -1046,6 +1082,38 @@
       border-color: var(--gold);
     }
 
+    .review-round-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .review-round-hd {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .review-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 6px;
+      font-size: 11.5px;
+    }
+
+    .review-stock-cell {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 8px;
+    }
+
     .toast {
       position: fixed;
       top: 16px;
@@ -1069,9 +1137,6 @@
 
   <div id="toastEl" class="toast hidden"></div>
 
-  <!-- =================================================================== -->
-  <!-- 0. 首頁模式選擇 (Landing View)                                      -->
-  <!-- =================================================================== -->
   <div id="landingView" class="landing-wrap">
     <div class="badge-bar">
       <span>魔鬼的計謀 3 • 多劇本發行版</span>
@@ -1130,7 +1195,7 @@
           </div>
           <h2 class="mode-title">純手機模式</h2>
           <p class="mode-desc">
-            點選開局設定後建立房局，預設配置 <strong>1 玩家 + 6 AI</strong>。朋友掃描 <strong class="text-gold">QR Code</strong> 或輸入房號加入時，會<strong class="text-emerald">直接取代場上 AI</strong> 一起操盤！
+            設定回合秒數與公開模式後建立房局，預設配置 <strong>1 玩家 + 6 AI</strong>。朋友掃描 <strong class="text-gold">QR Code</strong> 或輸入房號加入時，會<strong class="text-emerald">直接取代場上 AI</strong> 一起操盤！
           </p>
         </div>
         <div>
@@ -1170,9 +1235,6 @@
     </div>
   </div>
 
-  <!-- =================================================================== -->
-  <!-- 1. 大螢幕戰情室看板 (v9 視覺設計)                                   -->
-  <!-- =================================================================== -->
   <div id="hostDashboardView" class="warroom-shell hidden">
     <header class="wr-topbar">
       <div class="wr-top-left">
@@ -1188,6 +1250,8 @@
       <div class="wr-top-right">
         <button id="hostStartBtn" class="btn-primary-gold" style="width:auto; padding:5px 10px; font-size:12px;" onclick="hostStartGame()">▶ 開始倒數</button>
         <button id="hostPauseBtn" class="btn-secondary" style="width:auto; padding:5px 10px; font-size:12px;" onclick="toggleHostPause()">暫停計時</button>
+        <button id="hostReviewBtn" class="btn-secondary hidden" style="width:auto; padding:5px 10px; font-size:12px;" onclick="openReviewModal()">📜 逐回合復盤</button>
+        <button id="hostRematchBtn" class="btn-primary-emerald hidden" style="width:auto; padding:5px 10px; font-size:12px;" onclick="rematchWithNewRules()">🔄 再來一次</button>
         <button class="btn-secondary" style="width:auto; padding:5px 10px; font-size:12px;" onclick="openModal('qrModal')">QR Code</button>
         <button class="btn-secondary" style="width:auto; padding:5px 10px; font-size:12px;" onclick="openModal('helpModal')">規則說明</button>
         <button class="btn-secondary" style="width:auto; padding:5px 10px; font-size:12px;" onclick="exitToLanding()">離開</button>
@@ -1238,9 +1302,6 @@
     </div>
   </div>
 
-  <!-- =================================================================== -->
-  <!-- 2. 手機個人終端 (純手機模式 & 大螢幕手機控制器)                     -->
-  <!-- =================================================================== -->
   <div id="mobileTerminalView" class="mobile-shell hidden">
     <header class="hud-header">
       <div class="hud-top">
@@ -1287,6 +1348,14 @@
       </div>
     </header>
 
+    <div id="mobileStartBanner" class="ready-banner hidden">
+      <div>
+        <strong class="text-gold">等待全員按開始</strong>
+        <span id="mobStartProgress" class="mono text-muted" style="margin-left:6px;">0/1</span>
+      </div>
+      <button id="mobStartBtn" class="btn-primary-gold" style="width:auto; padding:6px 12px; font-size:12px;" onclick="playerClickStart()">開始遊戲</button>
+    </div>
+
     <div id="mobileTabs" class="tab-bar">
       <button id="tabMarketBtn" class="tab-btn active" onclick="switchMobileTab('market')">📈 交易所下單 (7檔)</button>
       <button id="tabIntelBtn" class="tab-btn" onclick="switchMobileTab('intel')">🕵️ 戰況排行 & 公式情報</button>
@@ -1300,10 +1369,6 @@
       <button id="mobCommitBtn" class="btn-commit-dock" onclick="handleMobileCommit()">確認委託（第 1 回合）</button>
     </div>
   </div>
-
-  <!-- =================================================================== -->
-  <!-- Modals (彈出視窗)                                                   -->
-  <!-- =================================================================== -->
 
   <div id="createMobileModal" class="modal-backdrop hidden">
     <div class="modal-box">
@@ -1320,7 +1385,7 @@
         <option value="open">明牌策略模式（第 1 回合全公開）</option>
       </select>
 
-      <button class="btn-primary-gold" onclick="confirmStartMobileMode()">建立純手機房局並開始</button>
+      <button class="btn-primary-gold" onclick="confirmStartMobileMode()">建立純手機房局</button>
     </div>
   </div>
 
@@ -1406,6 +1471,7 @@
     </div>
   </div>
 
+  <!-- Modal 6: 盤後結算快報 / 最終結算（含「再來一次（規則隨機洗牌）」「逐回合復盤」「回到首頁」） -->
   <div id="summaryModal" class="modal-backdrop hidden">
     <div class="modal-box">
       <div class="modal-header">
@@ -1413,7 +1479,34 @@
         <button class="btn-icon" onclick="closeModal('summaryModal')">✕</button>
       </div>
       <div id="summaryBody" style="font-size:13px; line-height:1.6;"></div>
-      <button id="summaryActionBtn" class="btn-primary-gold" style="margin-top:14px;" onclick="handleSummaryContinue()">繼續操盤</button>
+      <div id="summarySingleBtnWrap" style="margin-top:14px;">
+        <button id="summaryActionBtn" class="btn-primary-gold" onclick="closeModal('summaryModal')">繼續操盤</button>
+      </div>
+      <div id="summaryFinalBtnWrap" class="btn-row-3 hidden">
+        <button class="btn-primary-emerald" onclick="rematchWithNewRules()">🔄 再來一次（規則重抽）</button>
+        <button class="btn-primary-gold" onclick="openReviewModal()">📜 逐回合復盤</button>
+        <button class="btn-secondary" onclick="closeModal('summaryModal'); exitToLanding(false);">🏠 回到首頁</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 6B: 全場逐回合復盤視窗 -->
+  <div id="reviewModal" class="modal-backdrop hidden">
+    <div class="modal-box wide">
+      <div class="modal-header">
+        <span class="modal-title">📜 24 回合逐回合復盤學習</span>
+        <button class="btn-icon" onclick="closeModal('reviewModal')">✕</button>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+        <button id="revTabRounds" class="btn-pill-sm" style="background:var(--gold); color:#090d16;" onclick="switchReviewTab('rounds')">📅 逐回合事件與股價變化</button>
+        <button id="revTabFormulas" class="btn-pill-sm" onclick="switchReviewTab('formulas')">🧩 本局 7 檔完整公式揭曉</button>
+      </div>
+      <div id="reviewContent" style="font-size:12.5px; line-height:1.55;"></div>
+      <div class="btn-row-3" style="margin-top:14px;">
+        <button class="btn-primary-emerald" onclick="closeModal('reviewModal'); rematchWithNewRules();">🔄 再來一次（規則重抽）</button>
+        <button class="btn-secondary" onclick="closeModal('reviewModal')">關閉復盤</button>
+        <button class="btn-secondary" onclick="closeModal('reviewModal'); exitToLanding(false);">🏠 回到首頁</button>
+      </div>
     </div>
   </div>
 
@@ -1440,9 +1533,8 @@
           <div>• 每人整場限用 <strong>1 次 Secret</strong>：將指定股票的股價、買賣量與總持有量隱藏 2 回合，並可觸發 Secret 連動條件。</div>
         </div>
         <div>
-          <strong class="text-gold">四、 委託、秒數倒數與房主終止</strong>
-          <div>• 每回合自訂秒數（10s～300s）統一倒數，剩餘 <strong>20s</strong> 紅字閃爍；<strong>每位玩家確認委託提早下回合</strong>，<strong>時間到強制下回合</strong>。</div>
-          <div>• 確認委託後、尚未結算前，隨時可按<strong>取消委託</strong>重新調整決定；若<strong>房主離開</strong>，遊戲立即終止並返回首頁。</div>
+          <strong class="text-gold">四、 終局復盤與原班人馬再戰</strong>
+          <div>• 第 24 回合結束後，可點選<strong>「逐回合復盤」</strong>檢視每一回合的買賣量、Secret 發動與股價漲跌原因；也可按<strong>「再來一次」</strong>保留原班人馬，重新隨機洗牌 7 檔股票規則開新局。</div>
         </div>
       </div>
     </div>
@@ -1912,21 +2004,25 @@
       }
     };
 
-    function generateScenarioMapping(scenarioKey) {
-      if (SCENARIO_META[scenarioKey] && SCENARIO_META[scenarioKey].mapping) {
+    function generateScenarioMapping(scenarioKey, prevMapping = null) {
+      if (SCENARIO_META[scenarioKey] && SCENARIO_META[scenarioKey].mapping && !prevMapping) {
         return { ...SCENARIO_META[scenarioKey].mapping };
       }
       const allKeys = Object.keys(FORMULA_POOL);
       const shuffled = [...allKeys].sort(() => Math.random() - 0.5);
       const picked = shuffled.slice(0, 7);
       const stockIds = STOCK_BASE.map(s => s.id);
-      for (let attempt = 0; attempt < 20; attempt++) {
+      for (let attempt = 0; attempt < 25; attempt++) {
         let valid = true;
         stockIds.forEach((sid, idx) => {
           const fid = picked[idx];
           if (sid === 'banger' && fid === 'classic_follow_banger') valid = false;
           if (sid === 'analog' && (fid === 'classic_secret_analog' || fid === 'classic_buy_vs_analog')) valid = false;
         });
+        if (valid && prevMapping) {
+          const identical = stockIds.every((sid, idx) => prevMapping[sid] === picked[idx]);
+          if (identical) valid = false;
+        }
         if (valid) break;
         picked.sort(() => Math.random() - 0.5);
       }
@@ -1983,10 +2079,39 @@
       }
     }
 
+    function normalizeRoster(players) {
+      const list = Array.isArray(players) ? players : [];
+      const seenHumanNames = new Set();
+      const humans = [];
+      for (const p of list) {
+        if (!p || p.isAI) continue;
+        const key = (p.name || '').trim() || p.id;
+        if (seenHumanNames.has(key)) continue;
+        seenHumanNames.add(key);
+        humans.push(p);
+      }
+
+      const result = [];
+      for (let i = 0; i < 7; i++) {
+        if (humans[i]) {
+          result.push(humans[i]);
+        } else {
+          const existingAi = list.find(x => x && x.isAI && x.id === `ai_${i}`) || list.find(x => x && x.isAI && !result.some(r => r.id === x.id));
+          if (existingAi) {
+            result.push({ ...existingAi, id: `ai_${i}`, name: AI_ROSTER[i] || `AI ${i + 1}`, isAI: true, gameStarted: true });
+          } else {
+            result.push(createPlayer(`ai_${i}`, AI_ROSTER[i] || `AI ${i + 1}`, true));
+          }
+        }
+      }
+      return result;
+    }
+
     if (bc) {
       bc.onmessage = (ev) => {
         const { type, roomCode, state } = ev.data || {};
         if (type === 'STATE_UPDATE' && roomCode && state) {
+          state.players = normalizeRoster(state.players);
           localRooms[roomCode] = state;
           try { localStorage.setItem(`msm_room_${roomCode}`, JSON.stringify(state)); } catch (e) {}
           if (activeSubRoom === roomCode && activeSubCallback) {
@@ -1997,6 +2122,7 @@
     }
 
     async function saveRoomState(roomCode, state) {
+      state.players = normalizeRoster(state.players);
       localRooms[roomCode] = JSON.parse(JSON.stringify(state));
       try { localStorage.setItem(`msm_room_${roomCode}`, JSON.stringify(state)); } catch (e) {}
       if (bc) bc.postMessage({ type: 'STATE_UPDATE', roomCode, state });
@@ -2028,6 +2154,7 @@
           if (res.ok) {
             const data = await res.json();
             if (data) {
+              data.players = normalizeRoster(data.players);
               localRooms[roomCode] = data;
               return data;
             }
@@ -2041,6 +2168,7 @@
           const doc = await fsDb.collection('rooms').doc(roomCode).get();
           if (doc.exists) {
             const data = doc.data();
+            data.players = normalizeRoster(data.players);
             localRooms[roomCode] = data;
             return data;
           }
@@ -2050,7 +2178,11 @@
       if (localRooms[roomCode]) return localRooms[roomCode];
       try {
         const raw = localStorage.getItem(`msm_room_${roomCode}`);
-        if (raw) return JSON.parse(raw);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          parsed.players = normalizeRoster(parsed.players);
+          return parsed;
+        }
       } catch (e) {}
       return null;
     }
@@ -2082,6 +2214,7 @@
               }
               return;
             }
+            data.players = normalizeRoster(data.players);
             localRooms[roomCode] = data;
             if (activeSubRoom === roomCode && activeSubCallback) {
               activeSubCallback(data);
@@ -2123,6 +2256,7 @@
 
     let selectedScenario = 'random';
     let focusedTraceStockId = null;
+    let activeReviewTab = 'rounds';
 
     window.selectScenario = (key) => {
       selectedScenario = key;
@@ -2141,7 +2275,8 @@
       hostTimer: null,
       hostPaused: false,
       settling: false,
-      finishedShown: false
+      finishedShown: false,
+      matchNumber: 1
     };
 
     let toastTimeout = null;
@@ -2175,6 +2310,7 @@
         id,
         name,
         isAI,
+        gameStarted: isAI ? true : false,
         cash: INITIAL_CASH,
         pieces: INITIAL_PIECES,
         secretUsed: false,
@@ -2186,11 +2322,8 @@
       };
     }
 
-    function createInitialState({ hostType, ruleMode, scenarioKey, roundDuration = 120 }) {
-      const dur = clampSec(roundDuration);
-      const mapping = generateScenarioMapping(scenarioKey);
+    function buildStocksFromMapping(mapping, ruleMode) {
       const stockNameHelper = (sid) => STOCK_BASE.find(b => b.id === sid)?.name || sid;
-
       const stocks = {};
       STOCK_BASE.forEach(base => {
         const formulaId = mapping[base.id];
@@ -2205,6 +2338,7 @@
           color: base.color,
           formulaId,
           formulaTag: formulaObj.tag,
+          fullRuleText,
           clues,
           price: INITIAL_PRICE,
           prevPrice: INITIAL_PRICE,
@@ -2217,22 +2351,32 @@
           lastDeltaPct: 0
         };
       });
+      return stocks;
+    }
+
+    function createInitialState({ hostType, ruleMode, scenarioKey, roundDuration = 120, matchNumber = 1, prevMapping = null }) {
+      const dur = clampSec(roundDuration);
+      const mapping = generateScenarioMapping(scenarioKey, prevMapping);
+      const stocks = buildStocksFromMapping(mapping, ruleMode);
+      const labelText = matchNumber > 1 ? `第 ${matchNumber} 局・隨機重洗規則` : SCENARIO_META[scenarioKey].short;
 
       return {
         hostType,
         ruleMode,
         scenarioKey,
-        scenarioLabel: SCENARIO_META[scenarioKey].short,
-        status: 'playing',
+        scenarioLabel: labelText,
+        matchNumber,
+        status: 'waiting_start',
         round: 1,
         roundDuration: dur,
         timeLeft: dur,
-        deadlineAt: Date.now() + dur * 1000,
+        deadlineAt: null,
         stocks,
         players: [],
+        roundLogs: [],
         prevRoundUpCount: 0,
         prevRoundDownCount: 0,
-        latestLog: `【${SCENARIO_META[scenarioKey].label}】第 1 回合交易開始（${dur}s）。`
+        latestLog: `【${labelText}】等待所有玩家按開始遊戲（每回合 ${dur}s）。`
       };
     }
 
@@ -2245,7 +2389,8 @@
     }
 
     function getRankedPlayers(state) {
-      return [...state.players]
+      const clean = normalizeRoster(state.players);
+      return [...clean]
         .map(p => ({ ...p, totalAssets: getPlayerTotalAssets(p, state.stocks) }))
         .sort((a, b) => b.totalAssets - a.totalAssets);
     }
@@ -2276,6 +2421,15 @@
       return `<svg width="${w}" height="${h}"><polyline fill="none" stroke="${stroke}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="${pts}"/></svg>`;
     }
 
+    // 修正 Secret 防洩漏：蓋牌期間只畫到蓋牌前的已知歷史，不顯示蓋牌中的價格變動
+    function getVisibleHistory(st) {
+      const full = (st.history && st.history.length) ? st.history : [st.price];
+      const hiddenCount = Math.max(0, Number(st.secretRemainingRounds) || 0);
+      if (hiddenCount <= 0) return { arr: full, masked: false };
+      const cutLen = Math.max(1, full.length - hiddenCount);
+      return { arr: full.slice(0, cutLen), masked: true };
+    }
+
     function renderWarroomMultiChart(stocks, focusedId) {
       const w = 560, h = 196;
       const padL = 46, padR = 14, padT = 12, padB = 22;
@@ -2283,7 +2437,7 @@
       const activeList = focusedId ? list.filter(s => s.id === focusedId) : list;
 
       let allVals = [INITIAL_PRICE];
-      activeList.forEach(s => (s.history || [s.price]).forEach(v => allVals.push(v)));
+      activeList.forEach(s => getVisibleHistory(s).arr.forEach(v => allVals.push(v)));
       const minV = Math.floor(Math.min(...allVals) / 500) * 500;
       const maxV = Math.max(minV + 1000, Math.ceil(Math.max(...allVals) / 500) * 500);
       const span = Math.max(500, maxV - minV);
@@ -2307,14 +2461,20 @@
         : '';
 
       const paths = list.map(st => {
-        const hist = (st.history && st.history.length) ? st.history : [st.price];
+        const vis = getVisibleHistory(st);
+        const hist = vis.arr;
         const isFocus = !focusedId || focusedId === st.id;
-        const pts = hist.map((v, i) => `${xAt(i, hist.length).toFixed(1)},${yAt(v).toFixed(1)}`).join(' ');
-        const lx = xAt(hist.length - 1, hist.length).toFixed(1);
+        const pts = hist.map((v, i) => `${xAt(i, maxLen).toFixed(1)},${yAt(v).toFixed(1)}`).join(' ');
+        const lx = xAt(hist.length - 1, maxLen).toFixed(1);
         const ly = yAt(hist[hist.length - 1]).toFixed(1);
+        const opacity = isFocus ? 0.95 : 0.14;
+        const secretMark = vis.masked
+          ? `<text x="${Number(lx) + 5}" y="${Number(ly) + 3}" fill="#d8b4fe" font-size="10" font-weight="bold">?</text>`
+          : '';
         return `
-          <polyline fill="none" stroke="${st.color}" stroke-width="${focusedId === st.id ? 2.8 : 2}" stroke-opacity="${isFocus ? 0.95 : 0.14}" points="${pts}" />
-          <circle cx="${lx}" cy="${ly}" r="${focusedId === st.id ? 3.8 : 2.6}" fill="${st.color}" fill-opacity="${isFocus ? 0.95 : 0.14}" />
+          <polyline fill="none" stroke="${st.color}" stroke-width="${focusedId === st.id ? 2.8 : 2}" stroke-opacity="${opacity}" points="${pts}" />
+          <circle cx="${lx}" cy="${ly}" r="${focusedId === st.id ? 3.8 : 2.6}" fill="${vis.masked ? '#a855f7' : st.color}" fill-opacity="${opacity}" />
+          ${secretMark}
         `;
       }).join('');
 
@@ -2326,9 +2486,9 @@
       const padL = 36, padR = 12, padT = 10, padB = 18;
       const seriesList = STOCK_BASE.map(b => {
         const st = stocks[b.id];
-        const hist = (st.history && st.history.length) ? st.history : [INITIAL_PRICE];
-        const pctHist = hist.map(v => ((v - INITIAL_PRICE) / INITIAL_PRICE) * 100);
-        return { id: b.id, name: b.name, color: b.color, pctHist, lastPct: pctHist[pctHist.length - 1] || 0 };
+        const vis = getVisibleHistory(st);
+        const pctHist = vis.arr.map(v => ((v - INITIAL_PRICE) / INITIAL_PRICE) * 100);
+        return { id: b.id, name: b.name, color: b.color, pctHist, masked: vis.masked };
       });
 
       const activeList = focusedId ? seriesList.filter(s => s.id === focusedId) : seriesList;
@@ -2339,7 +2499,7 @@
       const minP = Math.min(-5, Math.floor(rawMin / 5) * 5);
       const maxP = Math.max(5, Math.ceil(rawMax / 5) * 5);
       const span = Math.max(10, maxP - minP);
-      const maxLen = Math.max(2, ...seriesList.map(s => s.pctHist.length));
+      const maxLen = Math.max(2, ...STOCK_BASE.map(b => (stocks[b.id].history ? stocks[b.id].history.length : 1)));
 
       const xAt = (i, len) => len <= 1 ? padL + 10 : padL + (i / Math.max(1, maxLen - 1)) * (w - padL - padR - 10);
       const yAt = (v) => padT + (1 - (v - minP) / span) * (h - padT - padB);
@@ -2347,12 +2507,12 @@
 
       const lines = seriesList.map(s => {
         const isFocus = !focusedId || focusedId === s.id;
-        const pts = s.pctHist.map((v, i) => `${xAt(i, s.pctHist.length).toFixed(1)},${yAt(v).toFixed(1)}`).join(' ');
-        const lx = xAt(s.pctHist.length - 1, s.pctHist.length).toFixed(1);
+        const pts = s.pctHist.map((v, i) => `${xAt(i, maxLen).toFixed(1)},${yAt(v).toFixed(1)}`).join(' ');
+        const lx = xAt(s.pctHist.length - 1, maxLen).toFixed(1);
         const ly = yAt(s.pctHist[s.pctHist.length - 1]).toFixed(1);
         return `
           <polyline fill="none" stroke="${s.color}" stroke-width="${focusedId === s.id ? 2.8 : 1.9}" stroke-opacity="${isFocus ? 0.95 : 0.16}" points="${pts}" />
-          <circle cx="${lx}" cy="${ly}" r="${focusedId === s.id ? 3.5 : 2.4}" fill="${s.color}" fill-opacity="${isFocus ? 0.95 : 0.16}" />
+          <circle cx="${lx}" cy="${ly}" r="${focusedId === s.id ? 3.5 : 2.4}" fill="${s.masked ? '#a855f7' : s.color}" fill-opacity="${isFocus ? 0.95 : 0.16}" />
         `;
       }).join('');
 
@@ -2388,7 +2548,8 @@
         hostType: 'mobile',
         ruleMode,
         scenarioKey: selectedScenario,
-        roundDuration: dur
+        roundDuration: dur,
+        matchNumber: 1
       });
       const myId = `host_${Date.now()}`;
 
@@ -2396,6 +2557,7 @@
       for (let i = 0; i < 6; i++) {
         state.players.push(createPlayer(`ai_${i}`, AI_ROSTER[i], true));
       }
+      state.players = normalizeRoster(state.players);
 
       session = {
         role: 'mobile_host',
@@ -2406,7 +2568,8 @@
         hostTimer: null,
         hostPaused: false,
         settling: false,
-        finishedShown: false
+        finishedShown: false,
+        matchNumber: 1
       };
 
       closeModal('createMobileModal');
@@ -2421,8 +2584,14 @@
       startUnifiedClockWatcher();
       subscribeToRoom(roomCode, (latest) => {
         const prevRound = session.state ? session.state.round : 1;
+        const prevMatch = session.state ? (session.state.matchNumber || 1) : 1;
         session.state = latest;
-        if (latest.round > prevRound) {
+        if ((latest.matchNumber || 1) > prevMatch) {
+          session.finishedShown = false;
+          closeModal('summaryModal');
+          closeModal('reviewModal');
+          showToast(`🔄 第 ${latest.matchNumber} 局已開始！規則已重新隨機洗牌！`);
+        } else if (latest.round > prevRound) {
           showToast(`第 ${prevRound} 回合已結算！進入第 ${latest.round} 回合。`);
         }
         if (latest.status === 'finished' && !session.finishedShown) {
@@ -2433,7 +2602,7 @@
       });
 
       renderMobileTerminal();
-      showToast(`【${state.scenarioLabel}】房號 ${roomCode}（${dur}s）已開始！`);
+      showToast(`房號 ${roomCode} 已建立，請按「開始遊戲」準備開賽！`);
     };
 
     window.createScreenRoom = async () => {
@@ -2445,11 +2614,13 @@
         hostType: 'screen',
         ruleMode,
         scenarioKey: selectedScenario,
-        roundDuration: dur
+        roundDuration: dur,
+        matchNumber: 1
       });
       for (let i = 0; i < 7; i++) {
         state.players.push(createPlayer(`ai_${i}`, AI_ROSTER[i], true));
       }
+      state.players = normalizeRoster(state.players);
 
       session = {
         role: 'screen_host',
@@ -2460,7 +2631,8 @@
         hostTimer: null,
         hostPaused: false,
         settling: false,
-        finishedShown: false
+        finishedShown: false,
+        matchNumber: 1
       };
 
       renderRoomQRs(roomCode);
@@ -2475,26 +2647,185 @@
 
       startUnifiedClockWatcher();
       subscribeToRoom(roomCode, (latest) => {
+        const prevMatch = session.state ? (session.state.matchNumber || 1) : 1;
         session.state = latest;
+        if ((latest.matchNumber || 1) > prevMatch) {
+          session.finishedShown = false;
+          closeModal('summaryModal');
+          closeModal('reviewModal');
+          showToast(`🔄 第 ${latest.matchNumber} 局已開啟！規則已重新隨機洗牌！`);
+        }
         renderHostDashboard();
       });
 
       renderHostDashboard();
-      showToast(`大螢幕戰情室 #${roomCode} (${state.scenarioLabel}) 已啟動！`);
+      showToast(`大螢幕戰情室 #${roomCode} (${state.scenarioLabel}) 已建立，等待玩家開始！`);
+    };
+
+    // 原班人馬「再來一次（規則隨機變化）」
+    window.rematchWithNewRules = async () => {
+      const oldState = session.state;
+      if (!oldState || !session.roomCode) return;
+
+      const nextMatch = (oldState.matchNumber || 1) + 1;
+      const prevMapping = {};
+      STOCK_BASE.forEach(b => {
+        if (oldState.stocks && oldState.stocks[b.id]) {
+          prevMapping[b.id] = oldState.stocks[b.id].formulaId;
+        }
+      });
+
+      // 無論原先選擇哪個劇本，再來一次時都重新隨機混洗 7 條不重複規則
+      const newMapping = generateScenarioMapping('random', prevMapping);
+      const newStocks = buildStocksFromMapping(newMapping, oldState.ruleMode);
+      const dur = clampSec(oldState.roundDuration);
+      const labelText = `第 ${nextMatch} 局・隨機新規則`;
+
+      const resetPlayers = normalizeRoster(oldState.players).map(p => ({
+        ...p,
+        gameStarted: p.isAI ? true : false,
+        cash: INITIAL_CASH,
+        pieces: INITIAL_PIECES,
+        secretUsed: false,
+        pendingSecret: null,
+        lockedIn: false,
+        holdings: { notso: 0, mucho: 0, banger: 0, alt: 0, open: 0, coyo: 0, analog: 0 },
+        roundBought: { notso: 0, mucho: 0, banger: 0, alt: 0, open: 0, coyo: 0, analog: 0 },
+        privateClues: { notso: 0, mucho: 0, banger: 0, alt: 0, open: 0, coyo: 0, analog: 0 }
+      }));
+
+      const newState = {
+        ...oldState,
+        scenarioKey: 'random',
+        scenarioLabel: labelText,
+        matchNumber: nextMatch,
+        status: 'waiting_start',
+        round: 1,
+        roundDuration: dur,
+        timeLeft: dur,
+        deadlineAt: null,
+        stocks: newStocks,
+        players: resetPlayers,
+        roundLogs: [],
+        prevRoundUpCount: 0,
+        prevRoundDownCount: 0,
+        latestLog: `🔄 原班人馬第 ${nextMatch} 局開啟！7 檔股票公式已重新隨機洗牌，等待全員按開始！`
+      };
+
+      session.state = newState;
+      session.finishedShown = false;
+      focusedTraceStockId = null;
+
+      closeModal('summaryModal');
+      closeModal('reviewModal');
+
+      await saveRoomState(session.roomCode, newState);
+      startUnifiedClockWatcher();
+
+      if (session.role === 'screen_host') {
+        document.getElementById('hostScenarioBadge').textContent = labelText;
+        renderHostDashboard();
+      } else {
+        document.getElementById('termScenName').textContent = labelText;
+        renderMobileTerminal();
+      }
+
+      showToast(`🔄 已保留原班人馬開啟第 ${nextMatch} 局，7 檔股票規則已重新洗牌！`);
     };
 
     window.hostStartGame = async () => {
       const state = session.state;
+      if (!state || state.status === 'playing' || state.status === 'finished') return;
       const dur = clampSec(state.roundDuration);
       state.status = 'playing';
       state.roundDuration = dur;
       state.timeLeft = dur;
       state.deadlineAt = Date.now() + dur * 1000;
-      state.latestLog = `第 1 回合開始（${dur}s）`;
+      state.latestLog = `第 1 回合開始（${dur}s），AI 陸續確認委託中...`;
       await saveRoomState(session.roomCode, state);
       startUnifiedClockWatcher();
       renderHostDashboard();
     };
+
+    window.playerClickStart = async () => {
+      const state = session.state;
+      const me = getMe();
+      if (!state || !me || me.gameStarted) return;
+      me.gameStarted = true;
+
+      const humans = state.players.filter(p => !p.isAI);
+      const allStarted = humans.length > 0 && humans.every(p => p.gameStarted);
+      const dur = clampSec(state.roundDuration);
+
+      if (allStarted) {
+        state.status = 'playing';
+        state.roundDuration = dur;
+        state.timeLeft = dur;
+        state.deadlineAt = Date.now() + dur * 1000;
+        state.latestLog = `全員已按開始！第 1 回合倒數 ${dur}s 正式開始。`;
+      } else {
+        state.latestLog = `${me.name} 已按開始（${humans.filter(p => p.gameStarted).length}/${humans.length}）。`;
+      }
+
+      await saveRoomState(session.roomCode, state);
+      renderMobileTerminal();
+    };
+
+    function performSingleAITradeAndLock(state, aiPlayer) {
+      if (!aiPlayer || !aiPlayer.isAI || aiPlayer.lockedIn) return false;
+
+      if (!aiPlayer.secretUsed && state.round >= 7 && state.round <= 19 && Math.random() < 0.08) {
+        const randStock = STOCK_BASE[Math.floor(Math.random() * STOCK_BASE.length)].id;
+        aiPlayer.pendingSecret = randStock;
+      }
+
+      STOCK_BASE.forEach(base => {
+        const st = state.stocks[base.id];
+        const held = aiPlayer.holdings[base.id] || 0;
+
+        if (held > 0 && Math.random() < 0.35) {
+          const sellQty = Math.max(1, Math.floor(held * (0.3 + Math.random() * 0.5)));
+          aiPlayer.holdings[base.id] -= sellQty;
+          aiPlayer.cash += sellQty * st.price;
+        }
+
+        let buyWeight = 0.30;
+        if (st.price <= 2500) buyWeight += 0.25;
+
+        if (aiPlayer.cash >= st.price && Math.random() < buyWeight) {
+          const maxCanBuy = Math.floor((aiPlayer.cash * 0.45) / st.price);
+          if (maxCanBuy >= 1) {
+            const buyQty = Math.min(maxCanBuy, 1 + Math.floor(Math.random() * 4));
+            aiPlayer.cash -= buyQty * st.price;
+            aiPlayer.holdings[base.id] += buyQty;
+            aiPlayer.roundBought[base.id] += buyQty;
+          }
+        }
+      });
+
+      aiPlayer.lockedIn = true;
+      return true;
+    }
+
+    async function stepAILockProgress(state) {
+      if (!state || state.status !== 'playing' || session.settling) return;
+      const canDriveAI = session.role === 'screen_host' || session.role === 'mobile_host';
+      if (!canDriveAI) return;
+
+      const unlockedAI = state.players.find(p => p.isAI && !p.lockedIn);
+      if (unlockedAI) {
+        performSingleAITradeAndLock(state, unlockedAI);
+        await saveRoomState(session.roomCode, state);
+        if (session.role === 'screen_host') renderHostDashboard();
+        else renderMobileTerminal();
+      }
+
+      const everyoneLocked = state.players.length > 0 && state.players.every(p => Boolean(p.lockedIn));
+      if (everyoneLocked) {
+        const humans = state.players.filter(p => !p.isAI);
+        await settleCurrentRound(humans.length === 0 ? '全 AI 皆已確認委託，提早下回合' : '全員確認委託');
+      }
+    }
 
     function startUnifiedClockWatcher() {
       if (session.hostTimer) clearInterval(session.hostTimer);
@@ -2502,9 +2833,15 @@
       const pauseBtn = document.getElementById('hostPauseBtn');
       if (pauseBtn) pauseBtn.textContent = '暫停計時';
 
+      let lastAIStepAt = 0;
+
       session.hostTimer = setInterval(async () => {
         const state = session.state;
-        if (!state || state.status !== 'playing' || session.settling) return;
+        if (!state || session.settling) return;
+        if (state.status !== 'playing') {
+          applyTimerUrgencyVisual(clampSec(state.roundDuration));
+          return;
+        }
         if (session.hostPaused && session.role === 'screen_host') return;
 
         if (state.deadlineAt) {
@@ -2515,22 +2852,30 @@
 
         applyTimerUrgencyVisual(state.timeLeft);
 
-        if (state.timeLeft <= 0 && (session.role === 'screen_host' || session.role === 'mobile_host')) {
+        const now = Date.now();
+        if (now - lastAIStepAt >= 900) {
+          lastAIStepAt = now;
+          await stepAILockProgress(state);
+        }
+
+        if (!session.settling && state.timeLeft <= 0 && (session.role === 'screen_host' || session.role === 'mobile_host')) {
           await settleCurrentRound('時間到強制下回合');
         }
       }, 500);
     }
 
     function applyTimerUrgencyVisual(sec) {
-      const urgent = sec <= 20;
+      const state = session.state;
+      const isPlaying = state && state.status === 'playing';
+      const urgent = isPlaying && sec <= 20;
       const hostTxt = document.getElementById('hostTimerText');
       if (hostTxt) {
-        hostTxt.textContent = formatSec(sec);
+        hostTxt.textContent = isPlaying ? formatSec(sec) : `待開賽 ${formatSec(sec)}`;
         hostTxt.classList.toggle('timer-urgent', urgent);
       }
       const termPill = document.getElementById('termTimerPill');
       if (termPill) {
-        termPill.textContent = `⏱ ${formatSec(sec)}`;
+        termPill.textContent = isPlaying ? `⏱ ${formatSec(sec)}` : `待開賽 ${formatSec(sec)}`;
         termPill.classList.toggle('timer-urgent', urgent);
       }
     }
@@ -2554,7 +2899,7 @@
       if (!state || state.status !== 'playing' || session.settling) return;
       session.settling = true;
       try {
-        const { unlocked, settledRound, reportLines } = executeRoundSettlement(state);
+        const { unlocked, settledRound, reportLines } = executeRoundSettlement(state, reasonTag);
         const dur = clampSec(state.roundDuration);
         state.roundDuration = dur;
         state.timeLeft = dur;
@@ -2578,9 +2923,8 @@
               ${unlocked ? '<div style="padding:8px 10px; border-radius:10px; background:var(--gold-bg); color:var(--gold-light); font-weight:800; margin-bottom:10px;">🔓 系統已自動解鎖新一階段股票規則線索！</div>' : ''}
               <div>${reportLines.join('<br>')}</div>
             `;
-            const btn = document.getElementById('summaryActionBtn');
-            btn.textContent = '繼續操盤';
-            btn.dataset.mode = 'continue';
+            document.getElementById('summarySingleBtnWrap').classList.remove('hidden');
+            document.getElementById('summaryFinalBtnWrap').classList.add('hidden');
             openModal('summaryModal');
           } else {
             showToast(reasonTag ? `${reasonTag}，進入第 ${state.round} 回合` : `第 ${settledRound} 回合結算完成`);
@@ -2620,24 +2964,38 @@
         return;
       }
 
-      const aiIdx = state.players.findIndex(p => p.isAI);
-      if (aiIdx === -1) {
-        showToast('該房間 7 個席位已全數為真人玩家！');
-        return;
+      state.players = normalizeRoster(state.players);
+      const existingIdx = state.players.findIndex(p => !p.isAI && p.name === nickname);
+      let myId;
+      let replacedLabel;
+
+      if (existingIdx >= 0) {
+        myId = state.players[existingIdx].id;
+        state.players[existingIdx].gameStarted = false;
+        state.players[existingIdx].lockedIn = false;
+        replacedLabel = `重新連線 ${nickname}`;
+      } else {
+        const aiIdx = state.players.findIndex(p => p.isAI);
+        if (aiIdx === -1) {
+          showToast('該房間 7 個席位已全數為真人玩家！');
+          return;
+        }
+        const replacedAi = state.players[aiIdx];
+        myId = `p_${Date.now()}_${Math.floor(Math.random() * 999)}`;
+        state.players[aiIdx] = {
+          ...replacedAi,
+          id: myId,
+          name: nickname,
+          isAI: false,
+          gameStarted: false,
+          lockedIn: false,
+          pendingSecret: null
+        };
+        replacedLabel = `已接管 ${replacedAi.name}`;
       }
 
-      const replacedAi = state.players[aiIdx];
-      const myId = `p_${Date.now()}_${Math.floor(Math.random() * 999)}`;
-
-      state.players[aiIdx] = {
-        ...replacedAi,
-        id: myId,
-        name: nickname,
-        isAI: false,
-        lockedIn: false,
-        pendingSecret: null
-      };
-
+      state.status = 'waiting_start';
+      state.deadlineAt = null;
       await saveRoomState(code, state);
 
       session = {
@@ -2649,7 +3007,8 @@
         hostTimer: null,
         hostPaused: false,
         settling: false,
-        finishedShown: false
+        finishedShown: false,
+        matchNumber: state.matchNumber || 1
       };
 
       renderRoomQRs(code);
@@ -2662,8 +3021,14 @@
       startUnifiedClockWatcher();
       subscribeToRoom(code, (latest) => {
         const prevRound = session.state ? session.state.round : 1;
+        const prevMatch = session.state ? (session.state.matchNumber || 1) : 1;
         session.state = latest;
-        if (latest.round > prevRound) {
+        if ((latest.matchNumber || 1) > prevMatch) {
+          session.finishedShown = false;
+          closeModal('summaryModal');
+          closeModal('reviewModal');
+          showToast(`🔄 第 ${latest.matchNumber} 局已開啟！規則已重新洗牌，請按開始！`);
+        } else if (latest.round > prevRound) {
           showToast(`第 ${prevRound} 回合已結算！進入第 ${latest.round} 回合。`);
         }
         if (latest.status === 'finished' && !session.finishedShown) {
@@ -2674,7 +3039,7 @@
       });
 
       renderMobileTerminal();
-      showToast(`成功加入房號 ${code}，你已取代「${replacedAi.name}」！`);
+      showToast(`成功加入房號 ${code}（${replacedLabel}），請按「開始遊戲」！`);
     };
 
     function getMe() {
@@ -2854,62 +3219,37 @@
       renderMobileTerminal();
       await saveRoomState(session.roomCode, state);
 
-      const humans = state.players.filter(p => !p.isAI);
-      const allLocked = humans.length > 0 && humans.every(p => p.lockedIn);
-      if (allLocked && (session.role === 'mobile_host' || state.hostType === 'mobile')) {
-        showToast('每位玩家皆已確認委託，提早進入下回合！');
-        setTimeout(() => settleCurrentRound('全員確認委託'), 350);
+      const allLocked = state.players.length > 0 && state.players.every(p => Boolean(p.lockedIn));
+      if (allLocked) {
+        showToast('全員皆已確認委託，提早進入下回合！');
+        setTimeout(() => settleCurrentRound('全員確認委託'), 300);
       } else {
         showToast('✓ 已確認委託！結算前隨時可按取消委託修改。');
       }
     };
 
-    function simulateAITrades(state) {
+    function ensureRemainingAITrades(state) {
       state.players.forEach(p => {
         if (!p.isAI) return;
-
-        if (!p.secretUsed && state.round >= 7 && state.round <= 19 && Math.random() < 0.08) {
-          const randStock = STOCK_BASE[Math.floor(Math.random() * STOCK_BASE.length)].id;
-          p.pendingSecret = randStock;
+        if (!p.lockedIn) {
+          performSingleAITradeAndLock(state, p);
         }
-
-        STOCK_BASE.forEach(base => {
-          const st = state.stocks[base.id];
-          const held = p.holdings[base.id] || 0;
-
-          if (held > 0 && Math.random() < 0.35) {
-            const sellQty = Math.max(1, Math.floor(held * (0.3 + Math.random() * 0.5)));
-            p.holdings[base.id] -= sellQty;
-            p.cash += sellQty * st.price;
-          }
-
-          let buyWeight = 0.30;
-          if (st.price <= 2500) buyWeight += 0.25;
-
-          if (p.cash >= st.price && Math.random() < buyWeight) {
-            const maxCanBuy = Math.floor((p.cash * 0.45) / st.price);
-            if (maxCanBuy >= 1) {
-              const buyQty = Math.min(maxCanBuy, 1 + Math.floor(Math.random() * 4));
-              p.cash -= buyQty * st.price;
-              p.holdings[base.id] += buyQty;
-              p.roundBought[base.id] += buyQty;
-            }
-          }
-        });
       });
     }
 
-    function executeRoundSettlement(state) {
+    function executeRoundSettlement(state, reasonTag = '') {
       const settledRound = state.round;
-      simulateAITrades(state);
+      ensureRemainingAITrades(state);
 
       const roundBuyVol = {};
       const totalHeldNow = {};
       const secretTriggered = {};
+      const secretUsers = {};
       STOCK_BASE.forEach(b => {
         roundBuyVol[b.id] = 0;
         totalHeldNow[b.id] = 0;
         secretTriggered[b.id] = false;
+        secretUsers[b.id] = [];
       });
 
       state.players.forEach(p => {
@@ -2919,6 +3259,7 @@
         });
         if (p.pendingSecret && !p.secretUsed) {
           secretTriggered[p.pendingSecret] = true;
+          secretUsers[p.pendingSecret].push(p.name);
           p.secretUsed = true;
         }
       });
@@ -2972,6 +3313,7 @@
 
       let upCount = 0, downCount = 0;
       const reportLines = [];
+      const roundStockSnapshots = [];
 
       STOCK_BASE.forEach(b => {
         const st = state.stocks[b.id];
@@ -2983,6 +3325,7 @@
         if (delta > 0) upCount++;
         else if (delta < 0) downCount++;
 
+        const prevHeld = st.lastTotalHeld || 0;
         st.prevPrice = oldP;
         st.price = newP;
         st.lastDelta = delta;
@@ -2991,6 +3334,21 @@
         st.lastBuyVolume = roundBuyVol[b.id];
         st.history.push(newP);
 
+        roundStockSnapshots.push({
+          id: b.id,
+          name: b.name,
+          oldPrice: oldP,
+          newPrice: newP,
+          delta,
+          pct,
+          buyVol: roundBuyVol[b.id],
+          prevHeld,
+          heldNow: totalHeldNow[b.id],
+          secretBy: secretUsers[b.id],
+          isMasked: st.secretRemainingRounds > 0,
+          ruleText: st.fullRuleText || st.clues[4]
+        });
+
         if (st.secretRemainingRounds > 0) {
           reportLines.push(`• <strong>${b.name}</strong>：<span class="text-purple">🔮 Secret 蓋牌隱藏中</span>`);
         } else {
@@ -2998,6 +3356,15 @@
           const cls = delta > 0 ? 'text-up' : (delta < 0 ? 'text-down' : 'text-muted');
           reportLines.push(`• <strong>${b.name}</strong>：${newP.toLocaleString()} ₩ (<span class="${cls}">${sign}${delta.toLocaleString()} / ${sign}${pct}%</span>)`);
         }
+      });
+
+      state.roundLogs = state.roundLogs || [];
+      state.roundLogs.push({
+        round: settledRound,
+        reason: reasonTag || '回合結算',
+        upCount,
+        downCount,
+        stocks: roundStockSnapshots
       });
 
       state.prevRoundUpCount = upCount;
@@ -3012,7 +3379,7 @@
       let unlocked = false;
       if (settledRound >= MAX_ROUNDS) {
         state.status = 'finished';
-        state.latestLog = '第 24 回合最終結算完成！最終排名與獎金代幣結算已出爐。';
+        state.latestLog = '第 24 回合最終結算完成！可點選「逐回合復盤」或「再來一次（規則重抽）」。';
       } else {
         state.round = settledRound + 1;
         const targetClueLevel = state.ruleMode === 'open'
@@ -3052,7 +3419,7 @@
         `;
       }).join('');
 
-      document.getElementById('summaryTitle').textContent = '🏆 第 24 回合最終大結算';
+      document.getElementById('summaryTitle').textContent = `🏆 第 ${state.matchNumber || 1} 局 • 最終大結算`;
       document.getElementById('summaryBody').innerHTML = `
         <div style="padding:10px; border-radius:12px; background:${teamBonus ? 'var(--emerald-bg)' : 'var(--bg-input)'}; margin-bottom:12px; font-size:12px;">
           ${teamBonus
@@ -3061,22 +3428,106 @@
         </div>
         ${rowsHtml}
       `;
-      const btn = document.getElementById('summaryActionBtn');
-      btn.textContent = '🏠 回到首頁';
-      btn.dataset.mode = 'home';
+      document.getElementById('summarySingleBtnWrap').classList.add('hidden');
+      document.getElementById('summaryFinalBtnWrap').classList.remove('hidden');
       openModal('summaryModal');
     }
 
-    window.handleSummaryContinue = () => {
-      const btn = document.getElementById('summaryActionBtn');
-      const mode = btn.dataset.mode || 'continue';
-      btn.dataset.mode = 'continue';
-      btn.textContent = '繼續操盤';
-      closeModal('summaryModal');
-      if (mode === 'home') {
-        exitToLanding(false);
-      }
+    // 逐回合復盤學習畫面
+    window.openReviewModal = () => {
+      activeReviewTab = 'rounds';
+      renderReviewContent();
+      openModal('reviewModal');
     };
+
+    window.switchReviewTab = (tab) => {
+      activeReviewTab = tab;
+      renderReviewContent();
+    };
+
+    function renderReviewContent() {
+      const state = session.state;
+      if (!state) return;
+
+      const btnR = document.getElementById('revTabRounds');
+      const btnF = document.getElementById('revTabFormulas');
+      if (activeReviewTab === 'rounds') {
+        btnR.style.background = 'var(--gold)';
+        btnR.style.color = '#090d16';
+        btnF.style.background = 'var(--bg-card-alt)';
+        btnF.style.color = 'var(--text-main)';
+      } else {
+        btnF.style.background = 'var(--gold)';
+        btnF.style.color = '#090d16';
+        btnR.style.background = 'var(--bg-card-alt)';
+        btnR.style.color = 'var(--text-main)';
+      }
+
+      const box = document.getElementById('reviewContent');
+      if (activeReviewTab === 'formulas') {
+        box.innerHTML = STOCK_BASE.map(base => {
+          const st = state.stocks[base.id];
+          const diff = st.price - INITIAL_PRICE;
+          const pct = ((diff / INITIAL_PRICE) * 100).toFixed(1);
+          const sign = diff > 0 ? '+' : '';
+          const cls = diff > 0 ? 'text-up' : (diff < 0 ? 'text-down' : 'text-muted');
+          return `
+            <div class="review-round-card">
+              <div class="review-round-hd">
+                <div>
+                  <strong style="font-size:14px;">${base.name}</strong>
+                  <span class="room-pill" style="margin-left:6px;">${st.formulaTag}</span>
+                </div>
+                <span class="mono ${cls}" style="font-weight:800;">收盤 ${st.price.toLocaleString()} ₩ (${sign}${pct}%)</span>
+              </div>
+              <div style="color:#e2e8f0;">${st.fullRuleText || st.clues[4]}</div>
+            </div>
+          `;
+        }).join('');
+        return;
+      }
+
+      const logs = state.roundLogs || [];
+      if (logs.length === 0) {
+        box.innerHTML = `<div class="text-muted">目前尚無已結算的回合紀錄。</div>`;
+        return;
+      }
+
+      box.innerHTML = logs.map(item => {
+        const cardsHtml = item.stocks.map(s => {
+          const sign = s.delta > 0 ? '+' : '';
+          const cls = s.delta > 0 ? 'text-up' : (s.delta < 0 ? 'text-down' : 'text-muted');
+          const secBadge = (s.secretBy && s.secretBy.length > 0)
+            ? `<div class="text-purple" style="font-size:10px; margin-top:2px;">🔮 ${s.secretBy.join('、')} 發動 Secret</div>`
+            : '';
+          return `
+            <div class="review-stock-cell">
+              <div style="display:flex; justify-content:space-between; font-weight:800;">
+                <span>${s.name}</span>
+                <span class="mono ${cls}">${sign}${s.pct}%</span>
+              </div>
+              <div class="mono text-muted" style="font-size:10.5px;">
+                ${s.oldPrice.toLocaleString()} → <strong style="color:#fff;">${s.newPrice.toLocaleString()} ₩</strong>
+              </div>
+              <div class="mono text-muted" style="font-size:10px;">
+                買入 ${s.buyVol} 股 · 總持有 ${s.prevHeld}→${s.heldNow} 股
+              </div>
+              ${secBadge}
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="review-round-card">
+            <div class="review-round-hd">
+              <strong class="text-gold mono">第 ${item.round} 回合</strong>
+              <span class="text-muted" style="font-size:11px;">${item.reason}（${item.upCount} 漲 / ${item.downCount} 跌）</span>
+            </div>
+            <div class="review-grid">${cardsHtml}</div>
+          </div>
+        `;
+      }).join('');
+    }
 
     window.switchMobileTab = (tab) => {
       session.mobileTab = tab;
@@ -3089,6 +3540,20 @@
       const state = session.state;
       const me = getMe();
       if (!state || !me) return;
+
+      const humans = state.players.filter(p => !p.isAI);
+      const startedCnt = humans.filter(p => p.gameStarted).length;
+      const startBanner = document.getElementById('mobileStartBanner');
+      const startBtn = document.getElementById('mobStartBtn');
+
+      if (state.status !== 'playing' && state.status !== 'finished') {
+        startBanner.classList.remove('hidden');
+        document.getElementById('mobStartProgress').textContent = `${startedCnt}/${humans.length}`;
+        startBtn.disabled = Boolean(me.gameStarted);
+        startBtn.textContent = me.gameStarted ? '已按開始' : '開始遊戲';
+      } else {
+        startBanner.classList.add('hidden');
+      }
 
       const ranked = getRankedPlayers(state);
       const myRank = ranked.findIndex(p => p.id === me.id) + 1;
@@ -3107,31 +3572,49 @@
       applyTimerUrgencyVisual(state.timeLeft);
 
       const secBtn = document.getElementById('mobSecretBtn');
-      if (me.pendingSecret) {
+      if (state.status === 'finished') {
+        secBtn.className = 'btn-secret-dock';
+        secBtn.style.opacity = '1';
+        secBtn.textContent = '📜 復盤學習';
+        secBtn.onclick = () => openReviewModal();
+      } else if (me.pendingSecret) {
         const base = STOCK_BASE.find(d => d.id === me.pendingSecret);
         secBtn.className = 'btn-secret-dock active';
+        secBtn.style.opacity = '1';
         secBtn.textContent = `🔮 Secret: ${base.name}`;
+        secBtn.onclick = () => openSecretModal();
       } else if (me.secretUsed) {
         secBtn.className = 'btn-secret-dock';
         secBtn.style.opacity = '0.45';
         secBtn.textContent = '🔮 Secret (已用)';
+        secBtn.onclick = () => openSecretModal();
       } else {
         secBtn.className = 'btn-secret-dock';
         secBtn.style.opacity = '1';
         secBtn.textContent = '🔮 Secret (1/1)';
+        secBtn.onclick = () => openSecretModal();
       }
 
       const commitBtn = document.getElementById('mobCommitBtn');
+      const notStarted = state.status !== 'playing' && state.status !== 'finished';
       if (state.status === 'finished') {
         commitBtn.className = 'btn-commit-dock locked';
-        commitBtn.textContent = '🏠 回到首頁';
-        commitBtn.onclick = () => exitToLanding(false);
+        commitBtn.disabled = false;
+        commitBtn.textContent = '🔄 再來一次（規則重抽）';
+        commitBtn.onclick = () => rematchWithNewRules();
+      } else if (notStarted) {
+        commitBtn.className = 'btn-commit-dock';
+        commitBtn.disabled = true;
+        commitBtn.textContent = '等待全員按開始';
+        commitBtn.onclick = () => handleMobileCommit();
       } else if (me.lockedIn) {
         commitBtn.className = 'btn-commit-dock locked';
+        commitBtn.disabled = false;
         commitBtn.textContent = '✓ 已確認委託（點擊取消委託）';
         commitBtn.onclick = () => handleMobileCommit();
       } else {
         commitBtn.className = 'btn-commit-dock';
+        commitBtn.disabled = false;
         commitBtn.textContent = `確認委託（第 ${state.round} 回合）`;
         commitBtn.onclick = () => handleMobileCommit();
       }
@@ -3154,6 +3637,7 @@
         const isUp = st.lastDelta >= 0;
         const sign = st.lastDelta > 0 ? '+' : '';
         const deltaClass = st.lastDelta > 0 ? 'text-up' : (st.lastDelta < 0 ? 'text-down' : 'text-muted');
+        const tradeDisabled = notStarted || me.lockedIn || state.status === 'finished';
 
         return `
           <div class="stock-card ${isSecret ? 'secret-active' : ''}">
@@ -3189,10 +3673,10 @@
             <div class="clue-box">${st.clues[clueLvl]}</div>
 
             <div class="trade-btns">
-              <button class="btn-trade btn-buy" onclick="buyStock('${base.id}', 1)">+買 1</button>
-              <button class="btn-trade btn-buy" onclick="buyStock('${base.id}', 5)">+買 5</button>
-              <button class="btn-trade btn-sell" onclick="sellStock('${base.id}', 1)">賣 1</button>
-              <button class="btn-trade btn-sell" onclick="sellStock('${base.id}', 'ALL')">全賣</button>
+              <button class="btn-trade btn-buy" ${tradeDisabled ? 'disabled' : ''} onclick="buyStock('${base.id}', 1)">+買 1</button>
+              <button class="btn-trade btn-buy" ${tradeDisabled ? 'disabled' : ''} onclick="buyStock('${base.id}', 5)">+買 5</button>
+              <button class="btn-trade btn-sell" ${tradeDisabled ? 'disabled' : ''} onclick="sellStock('${base.id}', 1)">賣 1</button>
+              <button class="btn-trade btn-sell" ${tradeDisabled ? 'disabled' : ''} onclick="sellStock('${base.id}', 'ALL')">全賣</button>
             </div>
           </div>
         `;
@@ -3200,14 +3684,17 @@
 
       const legendPills = STOCK_BASE.map(base => {
         const st = state.stocks[base.id];
-        const pct = (((st.price - INITIAL_PRICE) / INITIAL_PRICE) * 100).toFixed(1);
+        const isSecret = st.secretRemainingRounds > 0;
+        const vis = getVisibleHistory(st);
+        const lastKnownPrice = vis.arr[vis.arr.length - 1] || INITIAL_PRICE;
+        const pct = (((lastKnownPrice - INITIAL_PRICE) / INITIAL_PRICE) * 100).toFixed(1);
         const sign = pct > 0 ? '+' : '';
         const dim = focusedTraceStockId && focusedTraceStockId !== base.id ? 'dim' : '';
         return `
           <button class="trace-pill ${dim}" onclick="toggleTraceFocus('${base.id}')">
-            <span class="trace-dot" style="background:${base.color};"></span>
+            <span class="trace-dot" style="background:${isSecret ? '#a855f7' : base.color};"></span>
             <span>${base.name}</span>
-            <span class="mono">${sign}${pct}%</span>
+            <span class="mono">${isSecret ? '???%' : `${sign}${pct}%`}</span>
           </button>
         `;
       }).join('');
@@ -3226,7 +3713,19 @@
         `;
       }).join('');
 
+      const finishedToolsHtml = state.status === 'finished' ? `
+        <div class="panel-box" style="border-color: rgba(16, 185, 129, 0.5);">
+          <div style="font-size:13px; font-weight:900; margin-bottom:8px;">🏁 本局已結束</div>
+          <div class="btn-row-3">
+            <button class="btn-primary-emerald" onclick="rematchWithNewRules()">🔄 再來一次</button>
+            <button class="btn-primary-gold" onclick="openReviewModal()">📜 逐回合復盤</button>
+            <button class="btn-secondary" onclick="exitToLanding(false)">🏠 回到首頁</button>
+          </div>
+        </div>
+      ` : '';
+
       intelEl.innerHTML = `
+        ${finishedToolsHtml}
         <div class="panel-box">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
             <span style="font-size:13px; font-weight:900;">📈 7 檔股票累計漲幅 Trace ${focusedTraceStockId ? `(聚焦 ${state.stocks[focusedTraceStockId].name})` : ''}</span>
@@ -3245,7 +3744,7 @@
             <div class="rank-row" style="${p.id === me.id ? 'border:1px solid var(--gold);' : ''}">
               <div>
                 <strong>#${idx + 1} ${p.name}</strong>
-                <span class="text-muted" style="font-size:11px; margin-left:6px;">${p.isAI ? 'AI' : (p.lockedIn ? '✓ 已確認' : '操盤中')}</span>
+                <span class="text-muted" style="font-size:11px; margin-left:6px;">${p.isAI ? (p.lockedIn ? '✓已確認' : 'AI') : (p.lockedIn ? '✓ 已確認' : '操盤中')}</span>
               </div>
               <div class="text-gold mono font-bold">${p.totalAssets.toLocaleString()} ₩</div>
             </div>
@@ -3265,13 +3764,47 @@
       document.getElementById('hostRoomBadge').textContent = `#${session.roomCode}`;
       document.getElementById('wrFlowRoom').textContent = `#${session.roomCode}`;
       document.getElementById('hostRoundBadge').textContent = `${state.round}/${MAX_ROUNDS}`;
+      document.getElementById('hostScenarioBadge').textContent = state.scenarioLabel;
+
       const humans = state.players.filter(p => !p.isAI);
       const lockedHumans = humans.filter(p => p.lockedIn);
-      document.getElementById('hostReadyLabel').textContent = `確認 ${lockedHumans.length}/${humans.length}`;
+      const startedHumans = humans.filter(p => p.gameStarted);
+      const lockedAI = state.players.filter(p => p.isAI && p.lockedIn).length;
+      const totalAI = state.players.filter(p => p.isAI).length;
+
+      document.getElementById('hostReadyLabel').textContent = state.status === 'playing'
+        ? (humans.length === 0 ? `AI確認 ${lockedAI}/${totalAI}` : `確認 ${lockedHumans.length}/${humans.length}`)
+        : (state.status === 'finished' ? '已完賽' : `開始 ${startedHumans.length}/${humans.length}`);
+
+      const startBtn = document.getElementById('hostStartBtn');
+      const reviewBtn = document.getElementById('hostReviewBtn');
+      const rematchBtn = document.getElementById('hostRematchBtn');
+
+      if (state.status === 'playing') {
+        startBtn.disabled = true;
+        startBtn.textContent = '▶ 倒數中';
+        reviewBtn.classList.add('hidden');
+        rematchBtn.classList.add('hidden');
+      } else if (state.status === 'finished') {
+        startBtn.disabled = true;
+        startBtn.textContent = '已完賽';
+        reviewBtn.classList.remove('hidden');
+        rematchBtn.classList.remove('hidden');
+      } else {
+        startBtn.disabled = false;
+        startBtn.textContent = '▶ 開始倒數';
+        reviewBtn.classList.add('hidden');
+        rematchBtn.classList.add('hidden');
+      }
+
       applyTimerUrgencyVisual(state.timeLeft);
 
       document.getElementById('wrTickerTrack').innerHTML = STOCK_BASE.map(b => {
         const st = state.stocks[b.id];
+        const isSecret = st.secretRemainingRounds > 0;
+        if (isSecret) {
+          return `<span class="mono"><strong>${b.name}</strong> <span class="text-purple">??? ₩ (蓋牌中)</span></span>`;
+        }
         const sign = st.lastDelta >= 0 ? '+' : '';
         const cls = st.lastDelta > 0 ? 'text-up' : (st.lastDelta < 0 ? 'text-down' : 'text-muted');
         return `<span class="mono"><strong>${b.name}</strong> ${st.price.toLocaleString()} ₩ <span class="${cls}">${sign}${st.lastDeltaPct}%</span></span>`;
@@ -3311,24 +3844,28 @@
       document.getElementById('wrFocusLabel').textContent = focusedTraceStockId ? `· ${state.stocks[focusedTraceStockId].name}` : '';
       document.getElementById('wrChartBox').innerHTML = renderWarroomMultiChart(state.stocks, focusedTraceStockId);
       document.getElementById('wrLegendBox').innerHTML = STOCK_BASE.map(b => {
+        const st = state.stocks[b.id];
+        const isSecret = st.secretRemainingRounds > 0;
         const dim = focusedTraceStockId && focusedTraceStockId !== b.id ? 'dim' : '';
         return `
           <button class="wr-pill ${dim}" onclick="toggleTraceFocus('${b.id}')">
-            <span class="wr-dot" style="background:${b.color};"></span>
-            <span>${b.name}</span>
+            <span class="wr-dot" style="background:${isSecret ? '#a855f7' : b.color};"></span>
+            <span>${b.name}${isSecret ? ' (?)' : ''}</span>
           </button>
         `;
       }).join('');
 
-      const maxHeld = Math.max(1, ...STOCK_BASE.map(b => state.stocks[b.id].lastTotalHeld || 0));
+      const maxHeld = Math.max(1, ...STOCK_BASE.map(b => (state.stocks[b.id].secretRemainingRounds > 0 ? 0 : (state.stocks[b.id].lastTotalHeld || 0))));
       document.getElementById('wrFlowList').innerHTML = STOCK_BASE.map(b => {
-        const h = state.stocks[b.id].lastTotalHeld || 0;
+        const st = state.stocks[b.id];
+        const isSecret = st.secretRemainingRounds > 0;
+        const h = isSecret ? 0 : (st.lastTotalHeld || 0);
         const pct = Math.min(100, Math.round((h / maxHeld) * 100));
         return `
           <div class="wr-flow-row">
             <span style="font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${b.name}</span>
             <div class="wr-bar-track"><div class="wr-bar-fill" style="width:${pct}%;"></div></div>
-            <span class="mono text-muted" style="text-align:right;">${h}股</span>
+            <span class="mono text-muted" style="text-align:right;">${isSecret ? '???' : `${h}股`}</span>
           </div>
         `;
       }).join('');
@@ -3336,16 +3873,19 @@
       document.getElementById('hostLogBox').innerHTML = `<div class="wr-feed-item">${state.latestLog}</div>`;
 
       const ranked = getRankedPlayers(state);
-      document.getElementById('hostLeaderboard').innerHTML = ranked.map((p, idx) => `
-        <div class="wr-rank-row ${p.isAI ? '' : 'human'}">
-          <div>
-            <strong class="mono text-gold">#${idx + 1}</strong>
-            <span>${p.name}</span>
-            <span class="text-muted" style="font-size:10px; margin-left:4px;">${p.isAI ? 'AI' : (p.lockedIn ? '✓已確認' : '思考中')}</span>
+      document.getElementById('hostLeaderboard').innerHTML = ranked.map((p, idx) => {
+        const badgeText = p.isAI ? (p.lockedIn ? '✓已確認' : 'AI思考中') : (p.lockedIn ? '✓已確認' : (p.gameStarted ? '已開始' : '待開始'));
+        return `
+          <div class="wr-rank-row ${p.isAI ? '' : 'human'}">
+            <div>
+              <strong class="mono text-gold">#${idx + 1}</strong>
+              <span>${p.name}</span>
+              <span class="text-muted" style="font-size:10px; margin-left:4px;">${badgeText}</span>
+            </div>
+            <div class="mono font-bold">${p.totalAssets.toLocaleString()} ₩</div>
           </div>
-          <div class="mono font-bold">${p.totalAssets.toLocaleString()} ₩</div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
     window.exitToLanding = async (fromRemoteAbort = false) => {
