@@ -4,36 +4,53 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <link rel="icon" href="data:," />
-  <title>神秘交易所 - 魔鬼的計謀 3</title>
+  <title>神秘交易所 - 魔鬼的計謀 3 (多劇本發行版)</title>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
   <style>
     :root {
-      --bg-0: #060911;
-      --bg-1: #0c1220;
-      --bg-2: #121b2e;
-      --bg-3: #18233b;
-      --line: #243352;
-      --line-soft: rgba(148, 163, 184, 0.14);
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --accent: #f59e0b;
-      --accent-2: #fbbf24;
-      --up: #ef4444;
-      --down: #22c55e;
-      --secret: #a855f7;
-      --radius: 10px;
-      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --bg-main: #060911;
+      --bg-card: #0c1220;
+      --bg-card-alt: #121b2e;
+      --bg-input: #080d18;
+      --border: #1e293b;
+      --border-light: #334155;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --red-up: #ef4444;
+      --red-up-bg: rgba(239, 68, 68, 0.14);
+      --blue-down: #3b82f6;
+      --blue-down-bg: rgba(59, 130, 246, 0.14);
+      --gold: #f59e0b;
+      --gold-light: #fbbf24;
+      --gold-bg: rgba(245, 158, 11, 0.15);
+      --emerald: #10b981;
+      --emerald-bg: rgba(16, 185, 129, 0.15);
+      --purple: #a855f7;
+      --purple-bg: rgba(168, 85, 247, 0.16);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body {
-      min-height: 100%;
-      background: var(--bg-0);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", Roboto, sans-serif;
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
       -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      min-height: 100vh;
+      overflow-x: hidden;
     }
 
     button, input, select, textarea {
@@ -43,97 +60,29 @@
 
     button {
       cursor: pointer;
-      border: 1px solid var(--line);
-      background: var(--bg-2);
-      border-radius: 8px;
-      transition: background 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+      border: none;
+      outline: none;
+      transition: transform 0.12s ease, opacity 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
     }
-    button:hover:not(:disabled) {
-      background: var(--bg-3);
-      border-color: #3b5282;
-    }
-    button:active:not(:disabled) { transform: scale(0.98); }
-    button:disabled { opacity: 0.45; cursor: not-allowed; }
 
-    .btn-primary {
-      background: linear-gradient(135deg, #f59e0b, #d97706);
-      border-color: #f59e0b;
-      color: #090d16;
-      font-weight: 700;
+    button:active:not(:disabled) {
+      transform: scale(0.97);
     }
-    .btn-primary:hover:not(:disabled) {
-      background: linear-gradient(135deg, #fbbf24, #f59e0b);
-      border-color: #fbbf24;
-    }
-    .btn-ghost { background: transparent; border-color: var(--line); color: var(--muted); }
-    .btn-sm { padding: 5px 10px; font-size: 12px; }
-    .btn-md { padding: 8px 14px; font-size: 13px; }
-    .btn-lg { padding: 11px 18px; font-size: 14px; font-weight: 700; }
 
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .hidden { display: none !important; }
     .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
-    .up { color: var(--up); }
-    .down { color: var(--down); }
-    .muted { color: var(--muted); }
+    .text-up { color: var(--red-up); }
+    .text-down { color: var(--blue-down); }
+    .text-gold { color: var(--gold-light); }
+    .text-emerald { color: var(--emerald); }
+    .text-purple { color: #d8b4fe; }
+    .text-muted { color: var(--text-muted); }
 
-    .topbar {
-      min-height: 46px;
-      padding: 6px 14px;
-      background: var(--bg-1);
-      border-bottom: 1px solid var(--line);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 800;
-      font-size: 14px;
-      white-space: nowrap;
-    }
-    .brand-badge {
-      width: 24px;
-      height: 24px;
-      border-radius: 6px;
-      background: rgba(245, 158, 11, 0.16);
-      border: 1px solid rgba(245, 158, 11, 0.45);
-      color: var(--accent-2);
-      display: grid;
-      place-items: center;
-      font-size: 13px;
-      font-weight: 900;
-    }
-    .chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 11px;
-      background: var(--bg-2);
-      border: 1px solid var(--line);
-      color: var(--muted);
-      white-space: nowrap;
-    }
-    .chip-ok { border-color: rgba(34, 197, 94, 0.45); color: #86efac; background: rgba(34, 197, 94, 0.1); }
-    .chip-warn { border-color: rgba(245, 158, 11, 0.45); color: #fde68a; background: rgba(245, 158, 11, 0.12); }
-    .chip-secret { border-color: rgba(168, 85, 247, 0.5); color: #e9d5ff; background: rgba(168, 85, 247, 0.15); }
-
-    .timer-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 3px 10px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 800;
-      background: var(--bg-2);
-      border: 1px solid var(--line);
-      color: var(--accent-2);
-    }
     .timer-urgent {
       color: #fca5a5 !important;
       background: rgba(239, 68, 68, 0.24) !important;
@@ -142,152 +91,400 @@
     }
     @keyframes urgentPulse {
       0% { transform: scale(1); box-shadow: 0 0 0 rgba(239, 68, 68, 0); }
-      100% { transform: scale(1.04); box-shadow: 0 0 12px rgba(239, 68, 68, 0.7); }
+      100% { transform: scale(1.04); box-shadow: 0 0 12px rgba(239, 68, 68, 0.75); }
     }
 
-    .topbar-left, .topbar-right {
+    /* ==================== 首頁 Landing View（圖2風格） ==================== */
+    .landing-wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .badge-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--gold-bg);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: var(--gold-light);
+      font-size: 12px;
+      font-weight: 700;
+      margin: 0 auto 14px;
+    }
+
+    .btn-pill-sm {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border-light);
+      color: var(--text-main);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .landing-header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .landing-title {
+      font-size: clamp(28px, 5vw, 44px);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #ffffff 30%, #fbbf24 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+    }
+
+    .landing-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      max-width: 640px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    .scenario-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .scenario-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .scenario-title {
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--gold-light);
+    }
+
+    .room-pill {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--gold-bg);
+      color: var(--gold-light);
+      font-family: var(--font-mono);
+    }
+
+    .scenario-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 740px) {
+      .scenario-grid { grid-template-columns: 1fr; }
+    }
+
+    .scenario-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .scenario-card.active {
+      border-color: var(--gold);
+      background: rgba(245, 158, 11, 0.09);
+      box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.3);
+    }
+
+    .scenario-card-name {
+      font-size: 14px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .scenario-card-desc {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 740px) {
+      .mode-grid { grid-template-columns: 1fr; }
+    }
+
+    .mode-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .mode-card.gold-border { border-color: rgba(245, 158, 11, 0.4); }
+    .mode-card.purple-border { border-color: rgba(168, 85, 247, 0.4); }
+
+    .mode-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .mode-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+
+    .mode-tag {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .mode-title {
+      font-size: 18px;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+
+    .mode-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      line-height: 1.55;
+    }
+
+    .btn-primary-gold {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #090d16;
+      font-weight: 900;
+      font-size: 14px;
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.25);
+    }
+
+    .btn-primary-purple {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #9333ea, #4f46e5);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 14px;
+      box-shadow: 0 8px 20px rgba(147, 51, 234, 0.28);
+    }
+
+    .btn-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .btn-secondary {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border-light);
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    .btn-secondary.mt-8 { margin-top: 8px; }
+
+    .rules-strip {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 11px 16px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* ==================== 大螢幕戰情室（v9 視覺設計） ==================== */
+    .warroom-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-main);
+    }
+
+    .wr-topbar {
+      min-height: 46px;
+      padding: 6px 14px;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .wr-top-left, .wr-top-right {
       display: flex;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
     }
 
-    .ticker-wrap {
+    .wr-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .wr-logo {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--gold-bg);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: var(--gold-light);
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .wr-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .wr-chip-ok {
+      border-color: rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+      background: var(--emerald-bg);
+    }
+
+    .wr-timer {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border);
+      color: var(--gold-light);
+    }
+
+    .wr-ticker {
       height: 28px;
-      background: #080d18;
-      border-bottom: 1px solid var(--line);
+      background: var(--bg-input);
+      border-bottom: 1px solid var(--border);
       overflow: hidden;
       display: flex;
       align-items: center;
     }
-    .ticker-track {
+
+    .wr-ticker-track {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 20px;
       white-space: nowrap;
       padding-left: 100%;
-      animation: marquee 36s linear infinite;
+      animation: wrMarquee 36s linear infinite;
       font-size: 12px;
     }
-    .ticker-wrap:hover .ticker-track { animation-play-state: paused; }
-    @keyframes marquee {
+
+    @keyframes wrMarquee {
       0% { transform: translateX(0); }
       100% { transform: translateX(-100%); }
     }
-    .ticker-item { display: inline-flex; align-items: center; gap: 6px; }
 
-    .lobby-wrap {
-      min-height: calc(100vh - 46px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background: radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.08), transparent 55%), var(--bg-0);
-    }
-    .lobby-card {
-      width: 100%;
-      max-width: 720px;
-      background: var(--bg-1);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 22px;
-      display: grid;
-      gap: 16px;
-    }
-    .lobby-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .script-tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-    .script-tab {
-      padding: 10px 12px;
-      border-radius: 9px;
-      background: var(--bg-2);
-      border: 1px solid var(--line);
-      text-align: left;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-    .script-tab.active {
-      border-color: var(--accent);
-      background: rgba(245, 158, 11, 0.12);
-    }
-    .lobby-form-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-    .field-box {
-      background: var(--bg-2);
-      border: 1px solid var(--line);
-      border-radius: 9px;
-      padding: 10px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .field-box label { font-size: 11px; color: var(--muted); font-weight: 700; }
-    .field-box input, .field-box select {
-      background: var(--bg-0);
-      border: 1px solid var(--line);
-      border-radius: 7px;
-      padding: 8px 10px;
-      font-size: 13px;
-      width: 100%;
-    }
-    .join-strip {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      padding-top: 14px;
-      border-top: 1px solid var(--line);
-    }
-
-    .warroom-page {
-      min-height: calc(100vh - 74px);
+    .wr-body {
+      flex: 1;
+      padding: 8px;
       display: grid;
       grid-template-rows: auto 1fr;
       gap: 8px;
-      padding: 8px;
     }
-    .stocks-row {
+
+    .wr-stocks-row {
       display: grid;
       grid-template-columns: repeat(7, minmax(0, 1fr));
       gap: 7px;
     }
-    .stock-card {
-      background: var(--bg-1);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
+
+    .wr-stock-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
       padding: 8px 9px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 5px;
     }
-    .stock-card.is-secret {
-      border-color: rgba(168, 85, 247, 0.65);
-      background: linear-gradient(180deg, rgba(168, 85, 247, 0.12), var(--bg-1) 55%);
+
+    .wr-stock-card.secret-active {
+      border-color: rgba(168, 85, 247, 0.7);
+      background: linear-gradient(180deg, rgba(168, 85, 247, 0.14), var(--bg-card) 55%);
     }
-    .stock-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 4px; }
-    .stock-name { font-weight: 800; font-size: 13px; line-height: 1.2; }
-    .stock-price { font-size: 15px; font-weight: 800; line-height: 1.2; }
-    .stock-chg { font-size: 11px; font-weight: 700; }
-    .stock-meta { font-size: 10px; color: var(--muted); display: flex; justify-content: space-between; gap: 4px; }
-    .stock-spark { width: 100%; height: 28px; }
-    .stock-rule {
+
+    .wr-stock-name { font-weight: 800; font-size: 13px; line-height: 1.2; }
+    .wr-stock-price { font-size: 15px; font-weight: 800; line-height: 1.2; }
+    .wr-stock-chg { font-size: 11px; font-weight: 700; }
+    .wr-stock-meta { font-size: 10px; color: var(--text-muted); display: flex; justify-content: space-between; gap: 4px; }
+    .wr-stock-rule {
       font-size: 10px;
-      color: #cbd5e1;
-      background: rgba(15, 23, 42, 0.8);
-      border: 1px solid var(--line-soft);
+      color: #e2e8f0;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border);
       border-radius: 6px;
       padding: 5px 6px;
       line-height: 1.35;
@@ -295,372 +492,975 @@
       overflow-y: auto;
     }
 
-    .bottom-grid {
+    .wr-bottom-grid {
       display: grid;
       grid-template-columns: 1.35fr 1fr 0.95fr;
       gap: 8px;
       min-height: 250px;
     }
-    .panel {
-      background: var(--bg-1);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
+
+    .wr-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
       padding: 8px 10px;
       display: flex;
       flex-direction: column;
       overflow: hidden;
     }
-    .panel-hd {
+
+    .wr-panel-hd {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 6px;
       margin-bottom: 6px;
-      flex-wrap: wrap;
     }
-    .panel-title { font-size: 12px; font-weight: 700; color: var(--text); }
-    .chart-box { flex: 1; min-height: 170px; position: relative; }
-    .chart-box svg { width: 100%; height: 100%; display: block; }
 
-    .legend-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px;
-      margin-top: 6px;
-    }
-    .legend-pill {
+    .wr-chart-box { flex: 1; min-height: 170px; position: relative; }
+    .wr-chart-box svg { width: 100%; height: 100%; display: block; }
+
+    .wr-legend { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+    .wr-pill {
       font-size: 10px;
       padding: 2px 7px;
       border-radius: 999px;
-      border: 1px solid var(--line);
-      background: var(--bg-2);
+      border: 1px solid var(--border);
+      background: var(--bg-card-alt);
       display: inline-flex;
       align-items: center;
       gap: 4px;
     }
-    .legend-pill.dimmed { opacity: 0.35; }
-    .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+    .wr-pill.dim { opacity: 0.35; }
+    .wr-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
 
-    .mid-split {
+    .wr-mid-split {
       display: grid;
       grid-template-rows: 1fr 1fr;
       gap: 8px;
     }
-    .flow-list, .feed-list, .rank-list {
+
+    .wr-flow-list, .wr-feed-list, .wr-rank-list {
       flex: 1;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
       gap: 4px;
     }
-    .flow-row {
+
+    .wr-flow-row {
       display: grid;
-      grid-template-columns: 64px 1fr 56px;
+      grid-template-columns: 64px 1fr 52px;
       align-items: center;
       gap: 6px;
       font-size: 11px;
     }
-    .bar-track {
+
+    .wr-bar-track {
       height: 8px;
-      background: var(--bg-0);
+      background: var(--bg-input);
       border-radius: 4px;
       overflow: hidden;
     }
-    .bar-fill { height: 100%; background: linear-gradient(90deg, #38bdf8, #f59e0b); }
-    .feed-item {
+
+    .wr-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #38bdf8, #f59e0b);
+    }
+
+    .wr-feed-item {
       font-size: 11px;
-      padding: 4px 6px;
+      padding: 5px 7px;
       border-radius: 6px;
-      background: var(--bg-2);
-      border-left: 2px solid var(--accent);
+      background: var(--bg-card-alt);
+      border-left: 2px solid var(--gold);
       line-height: 1.35;
     }
-    .rank-row {
+
+    .wr-rank-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 5px 7px;
       border-radius: 7px;
-      background: var(--bg-2);
+      background: var(--bg-card-alt);
       font-size: 11px;
     }
-    .rank-row.human { border: 1px solid rgba(56, 189, 248, 0.45); background: rgba(56, 189, 248, 0.08); }
 
-    .final-wrap {
-      max-width: 1080px;
+    .wr-rank-row.human {
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    @media (max-width: 1100px) {
+      .wr-stocks-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .wr-bottom-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ==================== 手機個人終端 Mobile Terminal ==================== */
+    .mobile-shell {
+      max-width: 480px;
       margin: 0 auto;
-      padding: 18px 14px 40px;
+      min-height: 100vh;
+      background: var(--bg-main);
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      padding-bottom: 84px;
     }
-    .final-hero {
-      background: radial-gradient(circle at 20% 0%, rgba(245, 158, 11, 0.18), transparent 60%), var(--bg-1);
-      border: 1px solid rgba(245, 158, 11, 0.45);
-      border-radius: 14px;
-      padding: 18px 20px;
+
+    .hud-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(12, 18, 32, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+    }
+
+    .hud-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .hud-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .btn-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      font-weight: 800;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .hud-title-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hud-player-name {
+      font-weight: 900;
+      font-size: 14px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .hud-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
       flex-wrap: wrap;
     }
-    .final-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 1fr;
-      gap: 14px;
-    }
-    .final-card {
-      background: var(--bg-1);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 14px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .final-rank-item {
+
+    .hud-actions {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 12px;
-      border-radius: 9px;
-      background: var(--bg-2);
-      border: 1px solid var(--line-soft);
-    }
-    .final-rank-item.top1 {
-      border-color: rgba(245, 158, 11, 0.65);
-      background: rgba(245, 158, 11, 0.12);
-    }
-    .final-rank-item.human {
-      border-color: rgba(56, 189, 248, 0.55);
-    }
-    .final-stock-item {
-      padding: 8px 10px;
-      border-radius: 8px;
-      background: var(--bg-2);
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      font-size: 12px;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
-    .mobile-page {
-      max-width: 640px;
-      margin: 0 auto;
-      padding: 10px 10px 84px;
+    .btn-qr-mini {
+      padding: 6px 9px;
+      border-radius: 9px;
+      background: var(--emerald-bg);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .btn-piece {
+      padding: 6px 10px;
+      border-radius: 9px;
+      background: var(--gold-bg);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: var(--gold-light);
+      font-size: 12px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .asset-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 10px;
+    }
+
+    .asset-cell:nth-child(2) {
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      padding: 0 8px;
+    }
+
+    .asset-cell:nth-child(3) {
+      padding-left: 8px;
+    }
+
+    .asset-label {
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    .asset-val {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tab-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 12px 14px 4px;
+    }
+
+    .tab-btn {
+      padding: 9px;
+      border-radius: 11px;
+      font-size: 12px;
+      font-weight: 800;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .tab-btn.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #090d16;
+    }
+
+    .section-pad {
+      padding: 10px 14px;
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
-    .wallet-bar {
-      background: var(--bg-1);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 10px 12px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      text-align: center;
+
+    .stock-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
     }
-    .wallet-val { font-size: 14px; font-weight: 800; margin-top: 2px; }
-    .m-stock-card {
-      background: var(--bg-1);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 10px 12px;
+
+    .stock-card.secret-active {
+      border-color: rgba(168, 85, 247, 0.65);
+      box-shadow: 0 0 0 1px rgba(168, 85, 247, 0.25);
+    }
+
+    .stock-top {
       display: flex;
-      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
       gap: 8px;
+      margin-bottom: 8px;
     }
-    .m-stock-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .trade-controls {
-      display: grid;
-      grid-template-columns: 84px 1fr 1fr 1fr;
-      gap: 6px;
+
+    .stock-name-row {
+      display: flex;
       align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
     }
-    .trade-controls input {
-      background: var(--bg-0);
-      border: 1px solid var(--line);
-      border-radius: 7px;
-      padding: 6px 8px;
-      font-size: 13px;
-      text-align: center;
-      width: 100%;
+
+    .stock-name {
+      font-size: 15px;
+      font-weight: 900;
     }
-    .sticky-footer {
-      position: fixed;
-      left: 0; right: 0; bottom: 0;
-      background: rgba(12, 18, 32, 0.96);
-      backdrop-filter: blur(8px);
-      border-top: 1px solid var(--line);
-      padding: 8px 12px;
+
+    .tag-secret {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--purple-bg);
+      color: #e9d5ff;
+      border: 1px solid rgba(168, 85, 247, 0.45);
+    }
+
+    .stock-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .stock-price-box {
+      text-align: right;
+    }
+
+    .stock-price {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 900;
+    }
+
+    .stock-delta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .spark-row {
       display: flex;
-      justify-content: center;
-      z-index: 20;
-    }
-    .sticky-footer-inner {
-      width: 100%;
-      max-width: 640px;
-      display: flex;
-      gap: 8px;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 10px;
+      margin-bottom: 8px;
+    }
+
+    .clue-box {
+      font-size: 11.5px;
+      color: #e2e8f0;
+      background: rgba(30, 41, 59, 0.6);
+      border-radius: 8px;
+      padding: 7px 9px;
+      margin-bottom: 9px;
+      line-height: 1.48;
+      letter-spacing: 0.01em;
+    }
+
+    .trade-btns {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .btn-trade {
+      padding: 8px 4px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .btn-buy {
+      background: var(--red-up-bg);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+    }
+
+    .btn-sell {
+      background: var(--blue-down-bg);
+      border: 1px solid rgba(59, 130, 246, 0.4);
+      color: #93c5fd;
+    }
+
+    .bottom-dock {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background: rgba(12, 18, 32, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      gap: 8px;
+      z-index: 35;
+    }
+
+    .btn-secret-dock {
+      padding: 12px 12px;
+      border-radius: 12px;
+      background: var(--purple-bg);
+      border: 1px solid rgba(168, 85, 247, 0.5);
+      color: #e9d5ff;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .btn-secret-dock.active {
+      background: #9333ea;
+      color: #fff;
+    }
+
+    .btn-commit-dock {
+      flex: 1;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #090d16;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .btn-commit-dock.locked {
+      background: var(--emerald);
+      color: #042217;
+    }
+
+    .panel-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .rank-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--bg-input);
+      margin-bottom: 6px;
+      font-size: 13px;
+    }
+
+    .trace-svg-wrap {
+      width: 100%;
+      height: 170px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px;
+    }
+    .trace-svg-wrap svg { width: 100%; height: 100%; display: block; }
+    .trace-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 8px;
+    }
+    .trace-pill {
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      background: var(--bg-input);
+      border: 1px solid var(--border-light);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .trace-pill.dim { opacity: 0.35; }
+    .trace-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+
+    .qr-frame {
+      background: #ffffff;
+      padding: 12px;
+      border-radius: 16px;
+      display: inline-flex;
+      margin: 10px auto 14px;
     }
 
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 15, 0.78);
-      display: none;
+      z-index: 60;
+      background: rgba(4, 7, 13, 0.84);
+      backdrop-filter: blur(6px);
+      display: flex;
       align-items: center;
       justify-content: center;
-      padding: 14px;
-      z-index: 50;
+      padding: 16px;
     }
-    .modal-backdrop.open { display: flex; }
-    .modal-card {
+
+    .modal-box {
       width: 100%;
-      max-width: 620px;
-      max-height: 86vh;
-      background: var(--bg-1);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-    .modal-hd {
-      padding: 12px 16px;
-      border-bottom: 1px solid var(--line);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-weight: 800;
-    }
-    .modal-body {
-      padding: 14px 16px;
+      max-width: 460px;
+      max-height: 88vh;
       overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      font-size: 13px;
-      line-height: 1.55;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
     }
-    .modal-body h4 { color: var(--accent-2); margin-top: 4px; font-size: 14px; }
-    .modal-body ul { padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      font-size: 17px;
+      font-weight: 900;
+    }
+
+    .input-field {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-light);
+      border-radius: 11px;
+      padding: 11px 12px;
+      font-size: 14px;
+      margin-top: 5px;
+      margin-bottom: 12px;
+    }
+
+    .list-btn {
+      width: 100%;
+      text-align: left;
+      padding: 11px 12px;
+      border-radius: 11px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+    }
+
+    .list-btn:hover:not(:disabled) {
+      border-color: var(--gold);
+    }
+
     .toast {
       position: fixed;
-      top: 56px;
+      top: 16px;
       left: 50%;
       transform: translateX(-50%);
-      background: var(--bg-3);
-      border: 1px solid var(--accent);
-      color: var(--text);
-      padding: 8px 14px;
+      z-index: 90;
+      background: #1e293b;
+      border: 1px solid var(--gold);
+      color: #fff;
+      padding: 10px 18px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 700;
-      z-index: 60;
-      display: none;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
-    }
-    .toast.show { display: block; }
-
-    @media (max-width: 1100px) {
-      .stocks-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .bottom-grid, .final-grid { grid-template-columns: 1fr; }
-      .chart-box { height: 230px; }
-      .script-tabs, .lobby-form-grid { grid-template-columns: 1fr; }
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+      max-width: 92vw;
+      text-align: center;
     }
   </style>
 </head>
 <body>
-  <div id="toast" class="toast"></div>
 
-  <header class="topbar">
-    <div class="topbar-left">
-      <div class="brand">
-        <span class="brand-badge">₩</span>
-        <span>神秘交易所</span>
-      </div>
-      <span id="cloudChip" class="chip chip-warn">雲端連線中...</span>
-      <span id="roomChip" class="chip" style="display:none;"></span>
-      <span id="roundChip" class="chip" style="display:none;"></span>
-      <span id="timerChip" class="timer-badge mono" style="display:none;">0s</span>
+  <div id="toastEl" class="toast hidden"></div>
+
+  <!-- =================================================================== -->
+  <!-- 0. 首頁模式選擇 (Landing View)                                      -->
+  <!-- =================================================================== -->
+  <div id="landingView" class="landing-wrap">
+    <div class="badge-bar">
+      <span>魔鬼的計謀 3 • 多劇本發行版</span>
+      <span>|</span>
+      <span id="syncStatusText" class="text-emerald">雲端即時同步就緒</span>
+      <button class="btn-pill-sm" onclick="openModal('helpModal')">📖 遊戲說明</button>
+      <button class="btn-pill-sm" onclick="openModal('firebaseModal')">☁️ 雲端連線設定</button>
     </div>
-    <div class="topbar-right">
-      <button id="qrBtn" class="btn-ghost btn-sm" style="display:none;" onclick="openQrModal()">📱 QR Code</button>
-      <button id="pauseBtn" class="btn-ghost btn-sm" style="display:none;" onclick="toggleTimerPause()">暫停計時</button>
-      <button class="btn-ghost btn-sm" onclick="openModal('rulesModal')">📖 規則說明</button>
-      <button class="btn-ghost btn-sm" onclick="openModal('cloudModal')">⚙️ 雲端設定</button>
-      <button id="exitBtn" class="btn-ghost btn-sm" style="display:none;" onclick="leaveRoom()">離開</button>
+
+    <div class="landing-header">
+      <h1 class="landing-title">神秘交易所</h1>
+      <p class="landing-sub">
+        7 人滿編心理與數據股市博弈。支援「原版經典 / 華爾街暗戰 / 純隨機混洗」三大劇本，朋友掃 QR Code<br>
+        加入即自動接管取代 AI！
+      </p>
     </div>
-  </header>
 
-  <div id="tickerBar" class="ticker-wrap" style="display:none;">
-    <div id="tickerTrack" class="ticker-track"></div>
-  </div>
-
-  <main id="appRoot"></main>
-
-  <div id="qrModal" class="modal-backdrop" onclick="if(event.target===this)closeModal('qrModal')">
-    <div class="modal-card" style="max-width:380px;">
-      <div class="modal-hd">
-        <span id="qrModalTitle">房號 QR Code</span>
-        <button class="btn-ghost btn-sm" onclick="closeModal('qrModal')">✕</button>
+    <div class="scenario-box">
+      <div class="scenario-header">
+        <span class="scenario-title">🎭 選擇本局股票公式劇本（決定 7 檔股票漲跌法則）</span>
+        <span id="activeScenarioBadge" class="room-pill">目前選擇：劇本 C（純隨機混洗）</span>
       </div>
-      <div class="modal-body" style="align-items:center; text-align:center;">
-        <img id="qrImg" alt="QR Code" style="width:220px; height:220px; border-radius:10px; background:#fff; padding:8px;" />
-        <div id="qrCodeText" class="mono" style="font-size:18px; font-weight:900; color:var(--accent-2);"></div>
-        <div id="qrUrlText" class="mono muted" style="font-size:11px; word-break:break-all;"></div>
-        <button class="btn-primary btn-md" style="width:100%;" onclick="copyRoomLink()">複製加入連結</button>
-      </div>
-    </div>
-  </div>
+      <div class="scenario-grid">
+        <button id="scenBtn_classic" class="scenario-card" onclick="selectScenario('classic')">
+          <div class="scenario-card-name">
+            <span>📺 劇本 A：原版經典</span>
+            <span class="text-muted" style="font-size:11px;">節目還原</span>
+          </div>
+          <div class="scenario-card-desc">完整還原《魔鬼的計謀 3》第 2 日主賽原版 7 檔公式與 Logo 走勢彩蛋。</div>
+        </button>
 
-  <div id="rulesModal" class="modal-backdrop" onclick="if(event.target===this)closeModal('rulesModal')">
-    <div class="modal-card">
-      <div class="modal-hd">
-        <span>📖 神秘交易所 — 完整規則手冊</span>
-        <button class="btn-ghost btn-sm" onclick="closeModal('rulesModal')">✕</button>
-      </div>
-      <div class="modal-body">
-        <h4>一、 基本賽制與席位</h4>
-        <ul>
-          <li><strong>回合與股票：</strong>共進行 <strong>24 回合</strong>，場上共有 <strong>7 檔股票</strong>，股價最低跌至 <strong>100 ₩</strong> 不歸零。</li>
-          <li><strong>初始資源：</strong>每位玩家開局擁有 <strong>100,000 ₩</strong> 現金與 <strong>3 顆皮斯（Piece）</strong>。</li>
-          <li><strong>開局與席位：</strong>所有真人玩家都在手機按「開始遊戲」後才正式開始（若無真人或全 AI 則可直接開始）。</li>
-        </ul>
-        <h4>二、 提示解鎖與委託機制</h4>
-        <ul>
-          <li><strong>提示解鎖：</strong>隨回合推進逐步揭露各股條件與漲跌提示。</li>
-          <li><strong>確認與取消委託：</strong>按下「確認委託」鎖定決定後，只要尚未進入下一回合，隨時可按「取消委託」再次改變決定。</li>
-          <li><strong>時間上限與提早下回合：</strong>每回合可自訂秒數（最長 <strong>300s</strong>），由電腦統一計時，剩餘 <strong>20s</strong> 紅字閃爍；每位玩家都確認委託則提早下回合，時間到則強制下回合。</li>
-        </ul>
-        <h4>三、 終局結算</h4>
-        <ul>
-          <li><strong>第 24 回合結束：</strong>結算全部 24 回合股價與資產，顯示最終排名、全場股票公式與回到首頁選項。</li>
-        </ul>
+        <button id="scenBtn_wallstreet" class="scenario-card" onclick="selectScenario('wallstreet')">
+          <div class="scenario-card-name">
+            <span>🐺 劇本 B：華爾街暗戰</span>
+            <span class="text-purple" style="font-size:11px;">全新變體</span>
+          </div>
+          <div class="scenario-card-desc">7 條全新設計的籌碼博弈公式（成交量反轉、冷門股暴衝、奇偶回合反轉等）。</div>
+        </button>
+
+        <button id="scenBtn_random" class="scenario-card active" onclick="selectScenario('random')">
+          <div class="scenario-card-name">
+            <span>🎲 劇本 C：純隨機混洗</span>
+            <span class="text-gold" style="font-size:11px;">推薦高重玩</span>
+          </div>
+          <div class="scenario-card-desc">每次開局從 16+ 題庫隨機抽取 7 條規則重新洗牌配對，連房主也得靠推理破局！</div>
+        </button>
       </div>
     </div>
-  </div>
 
-  <div id="cloudModal" class="modal-backdrop" onclick="if(event.target===this)closeModal('cloudModal')">
-    <div class="modal-card">
-      <div class="modal-hd">
-        <span>⚙️ Firebase 雲端連線設定</span>
-        <button class="btn-ghost btn-sm" onclick="closeModal('cloudModal')">✕</button>
-      </div>
-      <div class="modal-body">
-        <p class="muted">目前專案已內建 <code>mystery-stock-market-ac96c</code> 設定；如需替換其他 Firebase 專案，可貼上新的 <code>firebaseConfig</code> 物件或 JSON。</p>
-        <textarea id="firebaseInput" rows="8" style="width:100%; background:var(--bg-0); border:1px solid var(--line); border-radius:8px; padding:8px; font-family:var(--font-mono); font-size:12px;"></textarea>
-        <div style="display:flex; gap:8px; justify-content:flex-end;">
-          <button class="btn-ghost btn-md" onclick="resetFirebaseConfig()">還原內建設定</button>
-          <button class="btn-primary btn-md" onclick="saveFirebaseConfig()">儲存並重新連線</button>
+    <div class="mode-grid">
+      <div class="mode-card gold-border">
+        <div>
+          <div class="mode-card-top">
+            <div class="mode-icon" style="background: var(--gold-bg); border: 1px solid rgba(245,158,11,0.35);">📱</div>
+            <span class="mode-tag" style="background: var(--gold-bg); color: var(--gold-light);">免大螢幕 • 單人/聚會通用</span>
+          </div>
+          <h2 class="mode-title">純手機模式</h2>
+          <p class="mode-desc">
+            點選開局設定後建立房局，預設配置 <strong>1 玩家 + 6 AI</strong>。朋友掃描 <strong class="text-gold">QR Code</strong> 或輸入房號加入時，會<strong class="text-emerald">直接取代場上 AI</strong> 一起操盤！
+          </p>
         </div>
+        <div>
+          <button class="btn-primary-gold" onclick="openMobileSetupModal('mystery')">
+            📱 設定並建立純手機房局
+          </button>
+          <button class="btn-secondary mt-8" onclick="openJoinModal()">
+            🔑 手機掃碼 / 輸入房號加入
+          </button>
+        </div>
+      </div>
+
+      <div class="mode-card purple-border">
+        <div>
+          <div class="mode-card-top">
+            <div class="mode-icon" style="background: var(--purple-bg); border: 1px solid rgba(168,85,247,0.35);">🖥️</div>
+            <span class="mode-tag" style="background: var(--purple-bg); color: #e9d5ff;">投影看板 + 手機控制器</span>
+          </div>
+          <h2 class="mode-title">大螢幕派對模式</h2>
+          <p class="mode-desc">
+            電腦投影 7 檔股票即時大盤與倒數計時。預設 <strong>7 席 AI 滿編</strong>，每位朋友用手機掃描大螢幕 <strong class="text-purple">QR Code</strong> 加入時，都會自動接管並取代一席 AI！
+          </p>
+        </div>
+        <div>
+          <button class="btn-primary-purple" onclick="openModal('createScreenModal')">
+            📺 建立大螢幕行情看板
+          </button>
+          <button class="btn-secondary mt-8" onclick="openJoinModal()">
+            📲 手機掃碼 / 輸入房號當終端
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="rules-strip">
+      初始資金 <strong class="text-emerald mono">100,000 ₩</strong> • 初始皮斯 <strong class="text-gold">3 顆 (◆)</strong> • 韓股慣例 <strong class="text-up">紅漲</strong><strong class="text-down">藍跌</strong> • 最低股價 <strong class="mono">100 ₩</strong>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- 1. 大螢幕戰情室看板 (v9 視覺設計)                                   -->
+  <!-- =================================================================== -->
+  <div id="hostDashboardView" class="warroom-shell hidden">
+    <header class="wr-topbar">
+      <div class="wr-top-left">
+        <div class="wr-brand">
+          <span class="wr-logo">₩</span>
+          <span>神秘交易所</span>
+        </div>
+        <span class="wr-chip wr-chip-ok">雲端已連線</span>
+        <span id="hostRoomBadge" class="wr-chip mono">#----</span>
+        <span id="hostRoundBadge" class="wr-chip mono">1/24</span>
+        <span id="hostTimerText" class="wr-timer mono">120s</span>
+      </div>
+      <div class="wr-top-right">
+        <button id="hostStartBtn" class="btn-primary-gold" style="width:auto; padding:5px 10px; font-size:12px;" onclick="hostStartGame()">▶ 開始倒數</button>
+        <button id="hostPauseBtn" class="btn-secondary" style="width:auto; padding:5px 10px; font-size:12px;" onclick="toggleHostPause()">暫停計時</button>
+        <button class="btn-secondary" style="width:auto; padding:5px 10px; font-size:12px;" onclick="openModal('qrModal')">QR Code</button>
+        <button class="btn-secondary" style="width:auto; padding:5px 10px; font-size:12px;" onclick="openModal('helpModal')">規則說明</button>
+        <button class="btn-secondary" style="width:auto; padding:5px 10px; font-size:12px;" onclick="exitToLanding()">離開</button>
+      </div>
+    </header>
+
+    <div class="wr-ticker">
+      <div id="wrTickerTrack" class="wr-ticker-track"></div>
+    </div>
+
+    <div class="wr-body">
+      <div id="hostStocksGrid" class="wr-stocks-row"></div>
+
+      <div class="wr-bottom-grid">
+        <div class="wr-panel">
+          <div class="wr-panel-hd">
+            <span style="font-size:12px; font-weight:700;">走勢圖 <span id="wrFocusLabel" class="text-gold"></span></span>
+            <span id="hostReadyLabel" class="wr-chip mono">確認 0/0</span>
+          </div>
+          <div id="wrChartBox" class="wr-chart-box"></div>
+          <div id="wrLegendBox" class="wr-legend"></div>
+        </div>
+
+        <div class="wr-mid-split">
+          <div class="wr-panel">
+            <div class="wr-panel-hd">
+              <span style="font-size:12px; font-weight:700;">持股分布</span>
+              <span id="wrFlowRoom" class="mono text-muted" style="font-size:10px;">#----</span>
+            </div>
+            <div id="wrFlowList" class="wr-flow-list"></div>
+          </div>
+          <div class="wr-panel">
+            <div class="wr-panel-hd">
+              <span style="font-size:12px; font-weight:700;">快訊</span>
+            </div>
+            <div id="hostLogBox" class="wr-feed-list"></div>
+          </div>
+        </div>
+
+        <div class="wr-panel">
+          <div class="wr-panel-hd">
+            <span style="font-size:12px; font-weight:700;">資產排行</span>
+            <span id="hostScenarioBadge" class="wr-chip">純隨機混洗</span>
+          </div>
+          <div id="hostLeaderboard" class="wr-rank-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- 2. 手機個人終端 (純手機模式 & 大螢幕手機控制器)                     -->
+  <!-- =================================================================== -->
+  <div id="mobileTerminalView" class="mobile-shell hidden">
+    <header class="hud-header">
+      <div class="hud-top">
+        <div class="hud-left">
+          <button class="btn-icon" onclick="exitToLanding()" title="返回首頁">←</button>
+          <div style="min-width:0;">
+            <div class="hud-title-row">
+              <span id="termPlayerName" class="hud-player-name">玩家 1</span>
+              <span id="termRoomTag" class="room-pill">房號 ----</span>
+            </div>
+            <div class="hud-meta">
+              <span>第 <strong id="termRound" class="text-gold mono">1</strong>/24 回合</span>
+              <span>•</span>
+              <span>排名 <strong id="termRank" class="mono" style="color:#fff;">#1</strong></span>
+              <span>•</span>
+              <span id="termScenName" class="text-purple">純隨機混洗</span>
+              <span id="termTimerPill" class="timer-badge mono">120s</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hud-actions">
+          <button class="btn-qr-mini" onclick="openModal('qrModal')">📲 邀請/QR</button>
+          <button class="btn-piece" onclick="openPieceModal()">
+            <span>◆</span><span id="termPieces" class="mono">3</span>
+          </button>
+          <button class="btn-icon" onclick="openModal('helpModal')">?</button>
+        </div>
+      </div>
+
+      <div class="asset-grid">
+        <div class="asset-cell">
+          <div class="asset-label">可用現金</div>
+          <div id="termCash" class="asset-val text-emerald">100,000 ₩</div>
+        </div>
+        <div class="asset-cell">
+          <div class="asset-label">持股市值</div>
+          <div id="termStockVal" class="asset-val">0 ₩</div>
+        </div>
+        <div class="asset-cell">
+          <div class="asset-label">總資產</div>
+          <div id="termTotal" class="asset-val text-gold">100,000 ₩</div>
+        </div>
+      </div>
+    </header>
+
+    <div id="mobileTabs" class="tab-bar">
+      <button id="tabMarketBtn" class="tab-btn active" onclick="switchMobileTab('market')">📈 交易所下單 (7檔)</button>
+      <button id="tabIntelBtn" class="tab-btn" onclick="switchMobileTab('intel')">🕵️ 戰況排行 & 公式情報</button>
+    </div>
+
+    <div id="mobMarketView" class="section-pad"></div>
+    <div id="mobIntelView" class="section-pad hidden"></div>
+
+    <div id="mobileBottomDock" class="bottom-dock">
+      <button id="mobSecretBtn" class="btn-secret-dock" onclick="openSecretModal()">🔮 Secret (1/1)</button>
+      <button id="mobCommitBtn" class="btn-commit-dock" onclick="handleMobileCommit()">確認委託（第 1 回合）</button>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- Modals (彈出視窗)                                                   -->
+  <!-- =================================================================== -->
+
+  <div id="createMobileModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span class="modal-title">📱 設定純手機房局</span>
+        <button class="btn-icon" onclick="closeModal('createMobileModal')">✕</button>
+      </div>
+      <label class="text-muted" style="font-size:12px;">每回合下單倒數時間（10s ~ 300s）</label>
+      <input id="mobileDurInput" type="number" min="10" max="300" value="120" class="input-field mono" />
+
+      <label class="text-muted" style="font-size:12px;">公式公開模式</label>
+      <select id="mobileModeSelect" class="input-field">
+        <option value="mystery" selected>盲猜推理模式（R5/10/15/20 逐步解鎖）</option>
+        <option value="open">明牌策略模式（第 1 回合全公開）</option>
+      </select>
+
+      <button class="btn-primary-gold" onclick="confirmStartMobileMode()">建立純手機房局並開始</button>
+    </div>
+  </div>
+
+  <div id="createScreenModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span class="modal-title">📺 建立大螢幕派對看板</span>
+        <button class="btn-icon" onclick="closeModal('createScreenModal')">✕</button>
+      </div>
+      <label class="text-muted" style="font-size:12px;">每回合下單倒數時間（10s ~ 300s）</label>
+      <input id="screenDurInput" type="number" min="10" max="300" value="120" class="input-field mono" />
+
+      <label class="text-muted" style="font-size:12px;">公式公開模式</label>
+      <select id="screenModeSelect" class="input-field">
+        <option value="mystery" selected>盲猜推理模式（R5/10/15/20 逐步解鎖）</option>
+        <option value="open">明牌策略模式（第 1 回合全公開）</option>
+      </select>
+
+      <button class="btn-primary-purple" onclick="createScreenRoom()">產生大螢幕看板與 QR Code</button>
+    </div>
+  </div>
+
+  <div id="joinRoomModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span class="modal-title">📲 加入房間（接管 AI 席位）</span>
+        <button class="btn-icon" onclick="closeModal('joinRoomModal')">✕</button>
+      </div>
+      <label class="text-muted" style="font-size:12px;">4 碼房間代碼</label>
+      <input id="joinCodeInput" class="input-field mono" maxlength="4" placeholder="例如：4829" style="font-size:20px; text-align:center; letter-spacing:0.2em; font-weight:900;" />
+
+      <label class="text-muted" style="font-size:12px;">輸入你的玩家名稱</label>
+      <input id="joinNameInput" class="input-field" maxlength="12" placeholder="輸入玩家名稱" />
+
+      <button class="btn-primary-gold" onclick="confirmJoinRoom()">進入交易所並取代 AI</button>
+    </div>
+  </div>
+
+  <div id="qrModal" class="modal-backdrop hidden">
+    <div class="modal-box" style="text-align:center;">
+      <div class="modal-header">
+        <span class="modal-title">📲 掃描 QR Code 加入對局</span>
+        <button class="btn-icon" onclick="closeModal('qrModal')">✕</button>
+      </div>
+      <p class="text-muted" style="font-size:12px; margin-bottom:8px;">
+        朋友掃描後會自動帶入房號並<strong>取代場上一位 AI 席位</strong>！
+      </p>
+      <div id="modalQrBox" class="qr-frame"></div>
+      <div id="modalRoomCodeText" class="text-gold mono" style="font-size:30px; font-weight:900; letter-spacing:0.2em; margin-bottom:10px;">----</div>
+      <div id="modalShareUrl" class="text-muted" style="font-size:11px; word-break:break-all; margin-bottom:14px;"></div>
+      <button class="btn-secondary" onclick="closeModal('qrModal')">關閉</button>
+    </div>
+  </div>
+
+  <div id="pieceModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span class="modal-title">◆ 消耗皮斯（目前持有：<span id="pieceModalCount" class="text-gold mono">3</span> 顆）</span>
+        <button class="btn-icon" onclick="closeModal('pieceModal')">✕</button>
+      </div>
+      <p class="text-muted" style="font-size:12px; margin-bottom:12px;">
+        限第 20 回合前使用。你偷看的線索只會顯示在<strong>你自己的手機上</strong>，不會公開給其他玩家或大螢幕！
+      </p>
+      <button class="list-btn" onclick="usePieceForCash()">
+        <span>💰 兌換 <strong>+10,000 ₩</strong> 虛擬現金</span>
+        <span class="text-gold font-bold">-1 ◆</span>
+      </button>
+      <div style="font-size:12px; font-weight:800; margin:12px 0 8px;">🔍 私下偷看下一階段股票公式（-1 ◆）：</div>
+      <div id="piecePeekList"></div>
+    </div>
+  </div>
+
+  <div id="secretModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span class="modal-title">🔮 發動特殊道具「Secret」</span>
+        <button class="btn-icon" onclick="closeModal('secretModal')">✕</button>
+      </div>
+      <p class="text-muted" style="font-size:12px; margin-bottom:12px;">
+        整場限用 1 次！結算後該股票的<strong>股價、買賣量與總持有量</strong>將對全場隱藏 2 回合（並可能觸發特定股票的 Secret 連動規則）。
+      </p>
+      <div id="secretStockList"></div>
+    </div>
+  </div>
+
+  <div id="summaryModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span id="summaryTitle" class="modal-title">📊 回合結算快報</span>
+        <button class="btn-icon" onclick="closeModal('summaryModal')">✕</button>
+      </div>
+      <div id="summaryBody" style="font-size:13px; line-height:1.6;"></div>
+      <button id="summaryActionBtn" class="btn-primary-gold" style="margin-top:14px;" onclick="handleSummaryContinue()">繼續操盤</button>
+    </div>
+  </div>
+
+  <div id="helpModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span class="modal-title">📖 神秘交易所 — 完整遊戲說明</span>
+        <button class="btn-icon" onclick="closeModal('helpModal')">✕</button>
+      </div>
+      <div style="font-size:12.5px; color:#cbd5e1; line-height:1.68; display:flex; flex-direction:column; gap:10px;">
+        <div>
+          <strong class="text-gold">一、 基本賽制與資金</strong>
+          <div>• 共進行 <strong>24 回合</strong>，場上共有 <strong>7 檔股票</strong>，初始資金 <strong>100,000 ₩</strong>，每檔起跳價 <strong>10,000 ₩</strong>（最低跌至 <strong>100 ₩</strong>）。</div>
+          <div>• 採韓股慣例：<strong class="text-up">紅漲</strong>、<strong class="text-down">藍跌</strong>。</div>
+        </div>
+        <div>
+          <strong class="text-gold">二、 三大劇本與線索解鎖</strong>
+          <div>• 支援<strong>劇本 A（原版經典）</strong>、<strong>劇本 B（華爾街暗戰）</strong>與<strong>劇本 C（純隨機混洗）</strong>。</div>
+          <div>• 盲猜推理模式下，隨回合推進逐步揭露方框線索，第 20 回合全面公開；明牌策略模式則開局全公開。</div>
+        </div>
+        <div>
+          <strong class="text-gold">三、 皮斯（Piece）與 Secret 蓋牌</strong>
+          <div>• 開局每人 <strong>3 顆皮斯 (◆)</strong>：可消耗皮斯私下偷看下一階段股票公式，或兌換現金補強資金。</div>
+          <div>• 每人整場限用 <strong>1 次 Secret</strong>：將指定股票的股價、買賣量與總持有量隱藏 2 回合，並可觸發 Secret 連動條件。</div>
+        </div>
+        <div>
+          <strong class="text-gold">四、 委託、秒數倒數與房主終止</strong>
+          <div>• 每回合自訂秒數（10s～300s）統一倒數，剩餘 <strong>20s</strong> 紅字閃爍；<strong>每位玩家確認委託提早下回合</strong>，<strong>時間到強制下回合</strong>。</div>
+          <div>• 確認委託後、尚未結算前，隨時可按<strong>取消委託</strong>重新調整決定；若<strong>房主離開</strong>，遊戲立即終止並返回首頁。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="firebaseModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span class="modal-title">☁️ 跨手機雲端連線設定</span>
+        <button class="btn-icon" onclick="closeModal('firebaseModal')">✕</button>
+      </div>
+      <p class="text-muted" style="font-size:12px; margin-bottom:10px;">
+        已內建 <code>mystery-stock-market-ac96c</code> 專案設定；如需替換，可輸入新的專案 ID 或 Realtime Database 網址：
+      </p>
+      <input id="firebaseUrlInput" class="input-field mono" placeholder="mystery-stock-market-ac96c 或 https://xxx.firebaseio.com" />
+      <div class="btn-row-2">
+        <button class="btn-secondary" onclick="clearFirebaseConfig()">還原預設專案</button>
+        <button class="btn-primary-gold" onclick="saveFirebaseConfig()">儲存並啟用</button>
       </div>
     </div>
   </div>
@@ -676,1337 +1476,1912 @@
       measurementId: "G-Z9J0VLLZP9"
     };
 
-    const STORAGE_FB_KEY = "msm_firebase_config_v1";
-    const AI_NAMES = ["河錫辰", "張東民", "朴京林", "金東載", "軌道", "李偲源", "徐東珠"];
-    const STOCK_DEFS = [
-      { id: "S1", name: "味所金融", color: "#38bdf8", base: 10000 },
-      { id: "S2", name: "無條件建設", color: "#f59e0b", base: 10000 },
-      { id: "S3", name: "防禦製鐵", color: "#22c55e", base: 10000 },
-      { id: "S4", name: "Alt 娛樂", color: "#f472b6", base: 10000 },
-      { id: "S5", name: "開放資安", color: "#a78bfa", base: 10000 },
-      { id: "S6", name: "CoyoTech", color: "#fb7185", base: 10000 },
-      { id: "S7", name: "類比電子", color: "#34d399", base: 10000 }
+    const MiniQR = (function () {
+      const EXP = new Array(256), LOG = new Array(256);
+      for (let i = 0; i < 8; i++) EXP[i] = 1 << i;
+      for (let i = 8; i < 256; i++) EXP[i] = EXP[i - 4] ^ EXP[i - 5] ^ EXP[i - 6] ^ EXP[i - 8];
+      for (let i = 0; i < 255; i++) LOG[EXP[i]] = i;
+
+      function gfMul(a, b) {
+        if (a === 0 || b === 0) return 0;
+        return EXP[(LOG[a] + LOG[b]) % 255];
+      }
+
+      function rsGenPoly(ecLen) {
+        let poly = [1];
+        for (let i = 0; i < ecLen; i++) {
+          const next = new Array(poly.length + 1).fill(0);
+          for (let j = 0; j < poly.length; j++) {
+            next[j] ^= poly[j];
+            next[j + 1] ^= gfMul(poly[j], EXP[i]);
+          }
+          poly = next;
+        }
+        return poly;
+      }
+
+      function rsEncode(data, ecLen) {
+        const gen = rsGenPoly(ecLen);
+        const res = data.concat(new Array(ecLen).fill(0));
+        for (let i = 0; i < data.length; i++) {
+          const coef = res[i];
+          if (coef !== 0) {
+            for (let j = 0; j < gen.length; j++) {
+              res[i + j] ^= gfMul(gen[j], coef);
+            }
+          }
+        }
+        return res.slice(data.length);
+      }
+
+      const VERSIONS = [
+        null,
+        { size: 21, dataBytes: 19, ecBytes: 7, align: [] },
+        { size: 25, dataBytes: 34, ecBytes: 10, align: [6, 18] },
+        { size: 29, dataBytes: 55, ecBytes: 15, align: [6, 22] },
+        { size: 33, dataBytes: 80, ecBytes: 20, align: [6, 26] },
+        { size: 37, dataBytes: 108, ecBytes: 26, align: [6, 30] },
+        { size: 41, dataBytes: 136, ecBytes: 18, align: [6, 34] }
+      ];
+
+      function encodeBytes(text) {
+        const bytes = Array.from(new TextEncoder().encode(text));
+        let ver = 1;
+        while (ver < VERSIONS.length && bytes.length + 2 > VERSIONS[ver].dataBytes) ver++;
+        if (ver >= VERSIONS.length) ver = VERSIONS.length - 1;
+        const spec = VERSIONS[ver];
+        const maxPayload = spec.dataBytes - 2;
+        const payload = bytes.slice(0, maxPayload);
+
+        const bits = [];
+        const pushBits = (val, len) => {
+          for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
+        };
+
+        pushBits(0b0100, 4);
+        pushBits(payload.length, 8);
+        payload.forEach(b => pushBits(b, 8));
+        pushBits(0, 4);
+        while (bits.length % 8 !== 0) bits.push(0);
+
+        const codewords = [];
+        for (let i = 0; i < bits.length; i += 8) {
+          let b = 0;
+          for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
+          codewords.push(b);
+        }
+        const pads = [0xec, 0x11];
+        let pIdx = 0;
+        while (codewords.length < spec.dataBytes) {
+          codewords.push(pads[pIdx % 2]);
+          pIdx++;
+        }
+
+        const ec = rsEncode(codewords, spec.ecBytes);
+        return { ver, spec, fullCodewords: codewords.concat(ec) };
+      }
+
+      function buildMatrix(text) {
+        const { spec, fullCodewords } = encodeBytes(text);
+        const N = spec.size;
+        const mat = Array.from({ length: N }, () => new Array(N).fill(null));
+        const isFunc = Array.from({ length: N }, () => new Array(N).fill(false));
+
+        const setFunc = (r, c, val) => {
+          if (r >= 0 && r < N && c >= 0 && c < N) {
+            mat[r][c] = val ? 1 : 0;
+            isFunc[r][c] = true;
+          }
+        };
+
+        const placeFinder = (r0, c0) => {
+          for (let dr = -1; dr <= 7; dr++) {
+            for (let dc = -1; dc <= 7; dc++) {
+              const inOuter = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+              const onBorder = dr === 0 || dr === 6 || dc === 0 || dc === 6;
+              const inInner = dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4;
+              setFunc(r0 + dr, c0 + dc, inOuter && (onBorder || inInner));
+            }
+          }
+        };
+        placeFinder(0, 0);
+        placeFinder(0, N - 7);
+        placeFinder(N - 7, 0);
+
+        if (spec.align.length > 0) {
+          const ar = spec.align[1], ac = spec.align[1];
+          for (let dr = -2; dr <= 2; dr++) {
+            for (let dc = -2; dc <= 2; dc++) {
+              const v = Math.abs(dr) === 2 || Math.abs(dc) === 2 || (dr === 0 && dc === 0);
+              setFunc(ar + dr, ac + dc, v);
+            }
+          }
+        }
+
+        for (let i = 8; i < N - 8; i++) {
+          setFunc(6, i, i % 2 === 0);
+          setFunc(i, 6, i % 2 === 0);
+        }
+
+        setFunc(N - 8, 8, 1);
+        for (let i = 0; i < 9; i++) {
+          if (!isFunc[8][i]) setFunc(8, i, 0);
+          if (!isFunc[i][8]) setFunc(i, 8, 0);
+        }
+        for (let i = 0; i < 8; i++) {
+          setFunc(8, N - 1 - i, 0);
+          setFunc(N - 1 - i, 8, 0);
+        }
+
+        const bitStream = [];
+        fullCodewords.forEach(cw => {
+          for (let b = 7; b >= 0; b--) bitStream.push((cw >> b) & 1);
+        });
+
+        let bitIdx = 0;
+        let up = true;
+        for (let col = N - 1; col >= 1; col -= 2) {
+          if (col === 6) col--;
+          for (let i = 0; i < N; i++) {
+            const row = up ? N - 1 - i : i;
+            for (let dx = 0; dx < 2; dx++) {
+              const c = col - dx;
+              if (!isFunc[row][c]) {
+                const rawBit = bitIdx < bitStream.length ? bitStream[bitIdx++] : 0;
+                const masked = ((row + c) % 2 === 0) ? (rawBit ^ 1) : rawBit;
+                mat[row][c] = masked;
+              }
+            }
+          }
+          up = !up;
+        }
+
+        const fmt = [1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1, 0, 0];
+        const coords1 = [
+          [8, 0], [8, 1], [8, 2], [8, 3], [8, 4], [8, 5], [8, 7], [8, 8],
+          [7, 8], [5, 8], [4, 8], [3, 8], [2, 8], [1, 8], [0, 8]
+        ];
+        const coords2 = [
+          [N - 1, 8], [N - 2, 8], [N - 3, 8], [N - 4, 8], [N - 5, 8], [N - 6, 8], [N - 7, 8],
+          [8, N - 8], [8, N - 7], [8, N - 6], [8, N - 5], [8, N - 4], [8, N - 3], [8, N - 2], [8, N - 1]
+        ];
+        for (let i = 0; i < 15; i++) {
+          mat[coords1[i][0]][coords1[i][1]] = fmt[i];
+          mat[coords2[i][0]][coords2[i][1]] = fmt[i];
+        }
+
+        return mat;
+      }
+
+      function renderToElement(el, text, pixelSize = 180) {
+        if (!el) return;
+        const mat = buildMatrix(text);
+        const N = mat.length;
+        const cell = Math.floor(pixelSize / (N + 2));
+        const dim = cell * (N + 2);
+        let rects = '';
+        for (let r = 0; r < N; r++) {
+          for (let c = 0; c < N; c++) {
+            if (mat[r][c] === 1) {
+              rects += `<rect x="${(c + 1) * cell}" y="${(r + 1) * cell}" width="${cell}" height="${cell}" fill="#0b0f17"/>`;
+            }
+          }
+        }
+        el.innerHTML = `<svg width="${dim}" height="${dim}" viewBox="0 0 ${dim} ${dim}" xmlns="http://www.w3.org/2000/svg"><rect width="${dim}" height="${dim}" fill="#ffffff"/>${rects}</svg>`;
+      }
+
+      return { renderToElement };
+    })();
+
+    const MAX_ROUNDS = 24;
+    const INITIAL_CASH = 100000;
+    const INITIAL_PIECES = 3;
+    const INITIAL_PRICE = 10000;
+    const MIN_PRICE = 100;
+    const AI_ROSTER = ['張東民 (AI)', '軌道 (AI)', '河錫辰 (AI)', '李偲源 (AI)', '朴京林 (AI)', '金東載 (AI)', '徐東珠 (AI)'];
+
+    const STOCK_BASE = [
+      { id: 'notso', name: '味所金融', en: 'NotSoGood Capital', color: '#38bdf8' },
+      { id: 'mucho', name: '無條件建設', en: 'Mucho Construction', color: '#f59e0b' },
+      { id: 'banger', name: '防禦製鐵', en: 'Banger Steel', color: '#34d399' },
+      { id: 'alt', name: 'Alt 娛樂', en: 'Alt Entertainment', color: '#f472b6' },
+      { id: 'open', name: '開放資安', en: 'Open Security', color: '#a78bfa' },
+      { id: 'coyo', name: 'CoyoTech', en: 'CoyoTech Corp', color: '#fb7185' },
+      { id: 'analog', name: '類比電子', en: 'Analog Electronics', color: '#22d3ee' }
     ];
 
-    const SCRIPTS = {
+    const ALT_ENT_PRICES = [
+      10000, 11200, 12800, 11000, 8800, 7200, 9500, 12400,
+      14600, 13200, 10500, 8200, 6500, 9200, 13500, 16200,
+      14800, 11600, 9400, 12000, 15200, 17800, 14500, 16800
+    ];
+
+    function buildProgressiveClues(fullRuleText, hintSummary) {
+      const chars = Array.from(fullRuleText);
+      const maskWithRatio = (revealProb, seedOffset) => {
+        return chars.map((ch, idx) => {
+          if (' ，。；：！？（）「」＋－＋%＋₩／><＝=+-'.includes(ch)) return ch;
+          if (/[0-9]/.test(ch) && revealProb < 0.55) return '■';
+          const pseudo = ((idx * 17 + seedOffset * 31) % 100) / 100;
+          return pseudo < revealProb ? ch : '□';
+        }).join('');
+      };
+
+      return [
+        `🔒 [階段 0] ${maskWithRatio(0.18, 1)}`,
+        `🔍 [階段 1] ${maskWithRatio(0.45, 2)}`,
+        `🔍 [階段 2] ${maskWithRatio(0.75, 3)}`,
+        `💡 [階段 3] ${hintSummary}`,
+        `✅ [完整規則] ${fullRuleText}`
+      ];
+    }
+
+    const FORMULA_POOL = {
+      classic_market_breadth: {
+        id: 'classic_market_breadth',
+        tag: '景氣循環',
+        getRuleText: () => '若上一回合有 4 檔以上股票上漲 ➔ 本回合 +20%；若有 4 檔以上下跌 ➔ -10%（其餘 0%）',
+        hint: '與前一回合全體 7 檔股票「上漲／下跌檔數」連動的景氣指數股',
+        evalPrice: (ctx) => {
+          if (ctx.state.prevRoundUpCount >= 4) return Math.round(ctx.stock.price * 1.20);
+          if (ctx.state.prevRoundDownCount >= 4) return Math.round(ctx.stock.price * 0.90);
+          return ctx.stock.price;
+        }
+      },
+      classic_follow_banger: {
+        id: 'classic_follow_banger',
+        tag: '連動跟隨',
+        getRuleText: (ctx) => `若「${ctx.stockName('banger')}」本回合股價上漲 ➔ +10%；否則 ➔ -10%`,
+        hint: '同回合漲跌方向完全跟隨另一檔指定股票的連動股',
+        evalPrice: (ctx) => {
+          const rose = ctx.nextPrices.banger > ctx.state.stocks.banger.price;
+          return Math.round(ctx.stock.price * (rose ? 1.10 : 0.90));
+        }
+      },
+      classic_inverse_held: {
+        id: 'classic_inverse_held',
+        tag: '反向籌碼',
+        getRuleText: () => '本回合全體總持有股數相比上回合每 +1 股 ➔ -200 ₩；每 -1 股 ➔ +200 ₩',
+        hint: '反向操作抗跌股：大家越買進它越跌、大家越拋售它越漲',
+        evalPrice: (ctx) => {
+          const diff = ctx.heldNow - (ctx.stock.lastTotalHeld || 0);
+          return ctx.stock.price - (200 * diff);
+        }
+      },
+      classic_logo_wave: {
+        id: 'classic_logo_wave',
+        tag: '固定劇本',
+        getRuleText: () => '完全不受任何玩家買賣影響，24 回合走勢圖即為《神秘交易所》Logo 折線',
+        hint: '完全獨立於全場買賣之外的固定波段股，逢低買進即可獲利',
+        evalPrice: (ctx) => ALT_ENT_PRICES[Math.min(ctx.settledRound, ALT_ENT_PRICES.length - 1)]
+      },
+      classic_secret_analog: {
+        id: 'classic_secret_analog',
+        tag: 'Secret連動',
+        getRuleText: (ctx) => `若「${ctx.stockName('analog')}」本回合被任一玩家發動 Secret ➔ +13%；否則 ➔ -1,000 ₩`,
+        hint: '需要玩家對指定核心股發動 Secret 蓋牌才能引爆上漲的特殊股',
+        evalPrice: (ctx) => ctx.secretTriggered.analog
+          ? Math.round(ctx.stock.price * 1.13)
+          : ctx.stock.price - 1000
+      },
+      classic_buy_vs_analog: {
+        id: 'classic_buy_vs_analog',
+        tag: '買量對決',
+        getRuleText: (ctx) => `若本回合本股全體買入量 > 「${ctx.stockName('analog')}」買入量 ➔ +1,400 ₩；否則 ➔ -700 ₩`,
+        hint: '單回合全體買入股數必須壓過另一檔指定股票才會上漲',
+        evalPrice: (ctx) => (ctx.buyVol > ctx.roundBuyVol.analog)
+          ? ctx.stock.price + 1400
+          : ctx.stock.price - 700
+      },
+      classic_held_band: {
+        id: 'classic_held_band',
+        tag: '區間控盤',
+        getRuleText: () => '若回合結束時全體 7 人總持有股數介於 10～30 股（含）➔ +1,500 ₩；否則 ➔ -1,000 ₩',
+        hint: '全場總持有股數必須精準控制在特定區間內才會上漲的控盤股',
+        evalPrice: (ctx) => (ctx.heldNow >= 10 && ctx.heldNow <= 30)
+          ? ctx.stock.price + 1500
+          : ctx.stock.price - 1000
+      },
+      contrarian_least_held: {
+        id: 'contrarian_least_held',
+        tag: '冷門暴衝',
+        getRuleText: () => '若本股是全場 7 檔中「總持有股數最少（可並列）」的股票 ➔ +1,600 ₩；否則 ➔ -600 ₩',
+        hint: '逆向冷門股：只要全場持有它的人最少，就會大幅上漲',
+        evalPrice: (ctx) => {
+          const minHeld = Math.min(...Object.values(ctx.totalHeldNow));
+          return ctx.heldNow <= minHeld ? ctx.stock.price + 1600 : ctx.stock.price - 600;
+        }
+      },
+      overheat_most_bought: {
+        id: 'overheat_most_bought',
+        tag: '過熱反轉',
+        getRuleText: () => '若本回合全體買入量為全場最高（大於 0 且第一）➔ -15%；否則 ➔ +800 ₩',
+        hint: '人多的地方不要去：單回合買氣最旺時反而會過熱暴跌',
+        evalPrice: (ctx) => {
+          const maxBuy = Math.max(...Object.values(ctx.roundBuyVol));
+          if (maxBuy > 0 && ctx.buyVol === maxBuy) return Math.round(ctx.stock.price * 0.85);
+          return ctx.stock.price + 800;
+        }
+      },
+      parity_round_rule: {
+        id: 'parity_round_rule',
+        tag: '奇偶節奏',
+        getRuleText: () => '偶數回合且全體總持有股數為「偶數」➔ +1,300 ₩；奇數回合且總持有為「奇數」➔ +1,300 ₩；其餘 -700 ₩',
+        hint: '與「當前回合數」及「全場總持有股數」奇偶性一致時上漲',
+        evalPrice: (ctx) => {
+          const sameParity = (ctx.settledRound % 2) === (ctx.heldNow % 2);
+          return sameParity ? ctx.stock.price + 1300 : ctx.stock.price - 700;
+        }
+      },
+      any_secret_boost: {
+        id: 'any_secret_boost',
+        tag: '暗盤效應',
+        getRuleText: () => '若本回合場上「有任何 1 檔股票」被發動 Secret ➔ +12%；若無人發動 Secret ➔ -800 ₩',
+        hint: '只要本回合有玩家交出 Secret 蓋牌，本股就會跟著受惠上漲',
+        evalPrice: (ctx) => {
+          const anySec = Object.values(ctx.secretTriggered).some(Boolean);
+          return anySec ? Math.round(ctx.stock.price * 1.12) : ctx.stock.price - 800;
+        }
+      },
+      self_secret_surge: {
+        id: 'self_secret_surge',
+        tag: '自體引爆',
+        getRuleText: () => '若「本股自己」本回合被發動 Secret ➔ +25%；否則每次被動下跌 -500 ₩',
+        hint: '直接對這檔股票自己施放 Secret 蓋牌就能讓它單回合暴漲 +25%',
+        evalPrice: (ctx) => ctx.secretTriggered[ctx.stock.id]
+          ? Math.round(ctx.stock.price * 1.25)
+          : ctx.stock.price - 500
+      },
+      cash_king_favorite: {
+        id: 'cash_king_favorite',
+        tag: '首富風向',
+        getRuleText: () => '若目前「現金最多」的玩家持有本股 >= 1 股 ➔ +1,200 ₩；否則 ➔ -700 ₩',
+        hint: '跟著場上現金最充裕的「現金王」持股走就會上漲',
+        evalPrice: (ctx) => {
+          let richest = ctx.state.players[0];
+          ctx.state.players.forEach(p => { if (p.cash > richest.cash) richest = p; });
+          return (richest && (richest.holdings[ctx.stock.id] || 0) >= 1)
+            ? ctx.stock.price + 1200
+            : ctx.stock.price - 700;
+        }
+      },
+      underdog_shield: {
+        id: 'underdog_shield',
+        tag: '弱勢扶植',
+        getRuleText: () => '若目前「總資產最後一名」的玩家持有本股 >= 2 股 ➔ +1,500 ₩；否則 ➔ -600 ₩',
+        hint: '專屬於墊底玩家的逆轉救命股，最後一名買滿 2 股以上即觸發大漲',
+        evalPrice: (ctx) => {
+          const ranked = getRankedPlayers(ctx.state);
+          const lastPlayer = ranked[ranked.length - 1];
+          return (lastPlayer && (lastPlayer.holdings[ctx.stock.id] || 0) >= 2)
+            ? ctx.stock.price + 1500
+            : ctx.stock.price - 600;
+        }
+      },
+      zero_buy_sprint: {
+        id: 'zero_buy_sprint',
+        tag: '無人問津',
+        getRuleText: () => '若本回合全體玩家「完全沒有買入本股（買入量 = 0）」➔ +1,100 ₩；有人買入則 -800 ₩',
+        hint: '只要這回合全場沒人買進它，下回合結算就會自動跳漲',
+        evalPrice: (ctx) => ctx.buyVol === 0 ? ctx.stock.price + 1100 : ctx.stock.price - 800
+      },
+      step_momentum: {
+        id: 'step_momentum',
+        tag: '慣性動能',
+        getRuleText: () => '若上一回合本股股價上漲 ➔ 本回合繼續 +10%；若上一回合下跌 ➔ 觸底反彈 +600 ₩；持平則 -900 ₩',
+        hint: '強者恆強、跌深反彈的動能股，唯獨盤整持平時會下跌',
+        evalPrice: (ctx) => {
+          if (ctx.stock.lastDelta > 0) return Math.round(ctx.stock.price * 1.10);
+          if (ctx.stock.lastDelta < 0) return ctx.stock.price + 600;
+          return ctx.stock.price - 900;
+        }
+      }
+    };
+
+    const SCENARIO_META = {
       classic: {
-        id: "classic",
-        name: "原版經典",
-        tag: "劇本 A",
-        desc: "經典公式與提示逐步解鎖，兼顧全場持股、買賣單差與 Secret 蓋牌。",
-        rules: [
-          "全場持有>=25股 則 +12%，否 -6%（買入額外+4%）",
-          "淨買超>0 則 +14%，否 -10%",
-          "全場持有<=12股 則 +15%，否 -8%（Secret額外+6%）",
-          "上回合漲 則 +10%，否 -7%",
-          "全場持有14~24股 則 +16%，否 -9%",
-          "本回合買進>=6股 則 +13%，否 -7%",
-          "全場持有>=18股且無人賣出 則 +18%，否 -8%"
-        ]
+        label: '劇本 A（原版經典）',
+        short: '原版經典',
+        mapping: {
+          notso: 'classic_market_breadth',
+          mucho: 'classic_follow_banger',
+          banger: 'classic_inverse_held',
+          alt: 'classic_logo_wave',
+          open: 'classic_secret_analog',
+          coyo: 'classic_buy_vs_analog',
+          analog: 'classic_held_band'
+        }
       },
       wallstreet: {
-        id: "wallstreet",
-        name: "華爾街暗戰",
-        tag: "劇本 B",
-        desc: "高波動對沖與籌碼門檻，隨回合逐步揭露條件與漲跌幅度。",
-        rules: [
-          "全場持有>=30股 則 +22%，否 -14%",
-          "本回合買進>=8股 則 +20%，否 -12%",
-          "全場持有<=8股 則 +24%，否 -12%（Secret額外+10%）",
-          "本回合有賣出 則 -15%，否 +11%",
-          "全場持有>=20股 則 +15%，否 -9%",
-          "上回合價格<9000₩ 則 +19%，否 -8%",
-          "全場持有10~22股 則 +17%，否 -11%"
-        ]
+        label: '劇本 B（華爾街暗戰）',
+        short: '華爾街暗戰',
+        mapping: {
+          notso: 'cash_king_favorite',
+          mucho: 'overheat_most_bought',
+          banger: 'contrarian_least_held',
+          alt: 'parity_round_rule',
+          open: 'any_secret_boost',
+          coyo: 'step_momentum',
+          analog: 'underdog_shield'
+        }
       },
-      shuffle: {
-        id: "shuffle",
-        name: "純隨機混洗",
-        tag: "劇本 C",
-        desc: "含隨機微幅波動與動態條件，每回合依提示逐步推測並調整委託。",
-        rules: [
-          "全場持有>=22股 則 +15%，否 -8%",
-          "買進>賣出 則 +13%，否 -9%",
-          "全場持有<=14股 則 +16%，否 -10%（Secret+5%）",
-          "總成交>=5股 則 +12%，否 -7%",
-          "全場持有>=16股 則 +14%，否 -8%",
-          "無人買進 則 -12%，否 +10%",
-          "全場持有6~18股 則 +15%，否 -9%"
-        ]
+      random: {
+        label: '劇本 C（純隨機混洗）',
+        short: '純隨機混洗',
+        mapping: null
       }
     };
 
-    let db = null;
-    let auth = null;
-    let uid = null;
-    let unsubscribeRoom = null;
-    let currentRoom = null;
-    let focusedStockIdx = null;
-    let timeLeft = 90;
-    let timerPaused = false;
-    let timerHandle = null;
-    let settlingInProgress = false;
+    function generateScenarioMapping(scenarioKey) {
+      if (SCENARIO_META[scenarioKey] && SCENARIO_META[scenarioKey].mapping) {
+        return { ...SCENARIO_META[scenarioKey].mapping };
+      }
+      const allKeys = Object.keys(FORMULA_POOL);
+      const shuffled = [...allKeys].sort(() => Math.random() - 0.5);
+      const picked = shuffled.slice(0, 7);
+      const stockIds = STOCK_BASE.map(s => s.id);
+      for (let attempt = 0; attempt < 20; attempt++) {
+        let valid = true;
+        stockIds.forEach((sid, idx) => {
+          const fid = picked[idx];
+          if (sid === 'banger' && fid === 'classic_follow_banger') valid = false;
+          if (sid === 'analog' && (fid === 'classic_secret_analog' || fid === 'classic_buy_vs_analog')) valid = false;
+        });
+        if (valid) break;
+        picked.sort(() => Math.random() - 0.5);
+      }
+      const result = {};
+      stockIds.forEach((sid, idx) => { result[sid] = picked[idx]; });
+      return result;
+    }
 
-    let lobbyState = {
-      mode: "warroom",
-      script: "classic",
-      revealMode: "progressive",
-      roundSeconds: 90,
-      nickname: "鄭兆鈞",
-      joinCode: ""
+    const bc = ('BroadcastChannel' in window) ? new BroadcastChannel('mystery_stock_s3_v9') : null;
+    const localRooms = {};
+    let activeSubCallback = null;
+    let activeSubRoom = null;
+    let fsDb = null;
+    let fsUnsub = null;
+
+    function getCustomProjectId() {
+      const saved = localStorage.getItem('msm_custom_project');
+      if (saved && !saved.startsWith('http')) return saved.trim();
+      return DEFAULT_FIREBASE_CONFIG.projectId;
+    }
+
+    function getCustomRtdbUrl() {
+      const saved = localStorage.getItem('msm_custom_project');
+      if (saved && saved.startsWith('http')) return saved.replace(/\/+$/, '');
+      return '';
+    }
+
+    function ensureFirestore() {
+      try {
+        if (!window.firebase) return null;
+        const projId = getCustomProjectId();
+        const cfg = { ...DEFAULT_FIREBASE_CONFIG, projectId: projId };
+        const appName = `msm_${projId}`;
+        const app = firebase.apps.find(a => a.name === appName) || firebase.initializeApp(cfg, appName);
+        if (app.auth && !app.auth().currentUser) {
+          app.auth().signInAnonymously().catch(() => {});
+        }
+        return app.firestore();
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function updateSyncStatusBadge() {
+      const el = document.getElementById('syncStatusText');
+      if (!el) return;
+      const rtdb = getCustomRtdbUrl();
+      if (rtdb) {
+        el.textContent = '☁️ 雲端 RTDB 已啟用';
+        el.className = 'text-gold';
+      } else {
+        el.textContent = '☁️ 雲端同步就緒';
+        el.className = 'text-emerald';
+      }
+    }
+
+    if (bc) {
+      bc.onmessage = (ev) => {
+        const { type, roomCode, state } = ev.data || {};
+        if (type === 'STATE_UPDATE' && roomCode && state) {
+          localRooms[roomCode] = state;
+          try { localStorage.setItem(`msm_room_${roomCode}`, JSON.stringify(state)); } catch (e) {}
+          if (activeSubRoom === roomCode && activeSubCallback) {
+            activeSubCallback(state);
+          }
+        }
+      };
+    }
+
+    async function saveRoomState(roomCode, state) {
+      localRooms[roomCode] = JSON.parse(JSON.stringify(state));
+      try { localStorage.setItem(`msm_room_${roomCode}`, JSON.stringify(state)); } catch (e) {}
+      if (bc) bc.postMessage({ type: 'STATE_UPDATE', roomCode, state });
+
+      const rtdb = getCustomRtdbUrl();
+      if (rtdb) {
+        try {
+          await fetch(`${rtdb}/rooms/${roomCode}.json`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(state)
+          });
+        } catch (err) {}
+      }
+
+      try {
+        fsDb = fsDb || ensureFirestore();
+        if (fsDb) {
+          await fsDb.collection('rooms').doc(roomCode).set(state);
+        }
+      } catch (err) {}
+    }
+
+    async function fetchRoomState(roomCode) {
+      const rtdb = getCustomRtdbUrl();
+      if (rtdb) {
+        try {
+          const res = await fetch(`${rtdb}/rooms/${roomCode}.json`);
+          if (res.ok) {
+            const data = await res.json();
+            if (data) {
+              localRooms[roomCode] = data;
+              return data;
+            }
+          }
+        } catch (err) {}
+      }
+
+      try {
+        fsDb = fsDb || ensureFirestore();
+        if (fsDb) {
+          const doc = await fsDb.collection('rooms').doc(roomCode).get();
+          if (doc.exists) {
+            const data = doc.data();
+            localRooms[roomCode] = data;
+            return data;
+          }
+        }
+      } catch (err) {}
+
+      if (localRooms[roomCode]) return localRooms[roomCode];
+      try {
+        const raw = localStorage.getItem(`msm_room_${roomCode}`);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return null;
+    }
+
+    function subscribeToRoom(roomCode, callback) {
+      if (fsUnsub) {
+        fsUnsub();
+        fsUnsub = null;
+      }
+      activeSubRoom = roomCode;
+      activeSubCallback = callback;
+
+      try {
+        fsDb = fsDb || ensureFirestore();
+        if (fsDb) {
+          fsUnsub = fsDb.collection('rooms').doc(roomCode).onSnapshot(doc => {
+            if (!doc.exists) {
+              if (activeSubRoom === roomCode) {
+                showToast('房主已離開，遊戲終止');
+                exitToLanding(true);
+              }
+              return;
+            }
+            const data = doc.data();
+            if (data.status === 'aborted') {
+              if (activeSubRoom === roomCode) {
+                showToast('房主已離開，遊戲終止');
+                exitToLanding(true);
+              }
+              return;
+            }
+            localRooms[roomCode] = data;
+            if (activeSubRoom === roomCode && activeSubCallback) {
+              activeSubCallback(data);
+            }
+          });
+        }
+      } catch (e) {}
+    }
+
+    window.openModal = (id) => {
+      if (id === 'firebaseModal') {
+        document.getElementById('firebaseUrlInput').value = localStorage.getItem('msm_custom_project') || DEFAULT_FIREBASE_CONFIG.projectId;
+      }
+      document.getElementById(id).classList.remove('hidden');
     };
 
-    let mobileDraft = {
-      orders: {},
-      bonusClues: 0,
-      lockedSnapshot: null
+    window.closeModal = (id) => {
+      document.getElementById(id).classList.add('hidden');
     };
 
+    window.saveFirebaseConfig = () => {
+      const val = document.getElementById('firebaseUrlInput').value.trim();
+      localStorage.setItem('msm_custom_project', val);
+      fsDb = null;
+      ensureFirestore();
+      updateSyncStatusBadge();
+      closeModal('firebaseModal');
+      showToast('☁️ 已更新雲端連線設定！');
+    };
+
+    window.clearFirebaseConfig = () => {
+      localStorage.removeItem('msm_custom_project');
+      fsDb = null;
+      ensureFirestore();
+      updateSyncStatusBadge();
+      closeModal('firebaseModal');
+      showToast('已還原預設專案設定。');
+    };
+
+    let selectedScenario = 'random';
+    let focusedTraceStockId = null;
+
+    window.selectScenario = (key) => {
+      selectedScenario = key;
+      ['classic', 'wallstreet', 'random'].forEach(k => {
+        document.getElementById(`scenBtn_${k}`).classList.toggle('active', k === key);
+      });
+      document.getElementById('activeScenarioBadge').textContent = `目前選擇：${SCENARIO_META[key].label}`;
+    };
+
+    let session = {
+      role: 'landing',
+      roomCode: null,
+      myPlayerId: null,
+      state: null,
+      mobileTab: 'market',
+      hostTimer: null,
+      hostPaused: false,
+      settling: false,
+      finishedShown: false
+    };
+
+    let toastTimeout = null;
     function showToast(msg) {
-      const el = document.getElementById("toast");
+      const el = document.getElementById('toastEl');
       el.textContent = msg;
-      el.classList.add("show");
-      clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => el.classList.remove("show"), 2400);
+      el.classList.remove('hidden');
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => el.classList.add('hidden'), 3200);
     }
 
-    function openModal(id) {
-      if (id === "cloudModal") {
-        document.getElementById("firebaseInput").value = JSON.stringify(getActiveFirebaseConfig(), null, 2);
-      }
-      document.getElementById(id).classList.add("open");
+    function showView(viewId) {
+      ['landingView', 'hostDashboardView', 'mobileTerminalView'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      document.getElementById(viewId).classList.remove('hidden');
     }
 
-    function closeModal(id) {
-      document.getElementById(id).classList.remove("open");
-    }
-
-    function getRoomJoinUrl(code) {
-      const base = `${location.origin}${location.pathname}`;
-      return `${base}?room=${encodeURIComponent(code)}`;
-    }
-
-    function openQrModal() {
-      if (!currentRoom) return;
-      const url = getRoomJoinUrl(currentRoom.code);
-      document.getElementById("qrModalTitle").textContent = `房號 ${currentRoom.code} QR Code`;
-      document.getElementById("qrCodeText").textContent = `房號 ${currentRoom.code}`;
-      document.getElementById("qrUrlText").textContent = url;
-      document.getElementById("qrImg").src = `https://quickchart.io/qr?size=220&text=${encodeURIComponent(url)}`;
-      openModal("qrModal");
-    }
-
-    async function copyRoomLink() {
-      if (!currentRoom) return;
-      const url = getRoomJoinUrl(currentRoom.code);
-      try {
-        await navigator.clipboard.writeText(url);
-        showToast("已複製加入連結");
-      } catch (_) {
-        showToast(url);
-      }
-    }
-
-    function getActiveFirebaseConfig() {
-      try {
-        const raw = localStorage.getItem(STORAGE_FB_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && parsed.projectId && parsed.apiKey) return parsed;
-        }
-      } catch (_) {}
-      return DEFAULT_FIREBASE_CONFIG;
-    }
-
-    function parseConfigText(text) {
-      const trimmed = text.trim();
-      const match = trimmed.match(/\{[\s\S]*\}/);
-      if (!match) throw new Error("找不到設定物件");
-      const jsonLike = match[0]
-        .replace(/\/\/[^\n]*/g, "")
-        .replace(/([a-zA-Z0-9_]+)\s*:/g, '"$1":')
-        .replace(/'/g, '"')
-        .replace(/,\s*([}\]])/g, "$1");
-      return JSON.parse(jsonLike);
-    }
-
-    function saveFirebaseConfig() {
-      try {
-        const cfg = parseConfigText(document.getElementById("firebaseInput").value);
-        localStorage.setItem(STORAGE_FB_KEY, JSON.stringify(cfg));
-        closeModal("cloudModal");
-        initFirebase();
-        showToast("已更新 Firebase 連線設定");
-      } catch (_) {
-        showToast("設定格式有誤，請檢查大括號內容");
-      }
-    }
-
-    function resetFirebaseConfig() {
-      localStorage.removeItem(STORAGE_FB_KEY);
-      document.getElementById("firebaseInput").value = JSON.stringify(DEFAULT_FIREBASE_CONFIG, null, 2);
-      initFirebase();
-      showToast("已還原內建專案設定");
-    }
-
-    async function initFirebase() {
-      const chip = document.getElementById("cloudChip");
-      const cfg = getActiveFirebaseConfig();
-      try {
-        if (!window.firebase) {
-          chip.textContent = "SDK 載入失敗";
-          chip.className = "chip chip-warn";
-          return;
-        }
-        let app = firebase.apps.find(a => a.name === "msmApp");
-        if (!app) {
-          app = firebase.initializeApp(cfg, "msmApp");
-        }
-        auth = app.auth();
-        db = app.firestore();
-        if (!auth.currentUser) {
-          await auth.signInAnonymously();
-        }
-        uid = auth.currentUser ? auth.currentUser.uid : null;
-        chip.textContent = "雲端已連線";
-        chip.className = "chip chip-ok";
-      } catch (err) {
-        console.error(err);
-        chip.textContent = "本機／離線模式";
-        chip.className = "chip chip-warn";
-      }
-    }
-
-    function formatWon(n) {
-      return `${Math.round(Number(n) || 0).toLocaleString("en-US")} ₩`;
-    }
-
-    function clampSeconds(val) {
-      const n = parseInt(val, 10);
-      if (!Number.isFinite(n)) return 90;
+    function clampSec(v) {
+      const n = parseInt(v, 10);
+      if (!Number.isFinite(n)) return 120;
       return Math.min(300, Math.max(10, n));
     }
 
-    function syncTimeLeftFromRoom(room) {
-      if (!room || room.status !== "playing") {
-        timeLeft = clampSeconds(room?.roundSeconds);
-        return;
-      }
-      if (room.pausedRemainingSec !== null && room.pausedRemainingSec !== undefined) {
-        timeLeft = Math.max(0, Math.floor(room.pausedRemainingSec));
-        timerPaused = true;
-        return;
-      }
-      timerPaused = false;
-      if (room.deadlineAt) {
-        timeLeft = Math.max(0, Math.ceil((Number(room.deadlineAt) - Date.now()) / 1000));
-      } else {
-        timeLeft = clampSeconds(room.roundSeconds);
-      }
+    function formatSec(sec) {
+      return `${Math.max(0, Math.floor(sec))}s`;
     }
 
-    async function toggleTimerPause() {
-      if (!currentRoom || currentRoom.status !== "playing") return;
-      const dur = clampSeconds(currentRoom.roundSeconds);
-      let updated;
-      if (!timerPaused) {
-        updated = {
-          ...currentRoom,
-          pausedRemainingSec: Math.max(0, timeLeft),
-          deadlineAt: null,
-          updatedAt: Date.now()
-        };
-      } else {
-        const rem = Math.max(1, Number(currentRoom.pausedRemainingSec) || dur);
-        updated = {
-          ...currentRoom,
-          pausedRemainingSec: null,
-          deadlineAt: Date.now() + rem * 1000,
-          updatedAt: Date.now()
-        };
-      }
-      currentRoom = updated;
-      syncTimeLeftFromRoom(currentRoom);
-      updateTimerDisplay();
-      if (db) await db.collection("rooms").doc(currentRoom.code).set(updated);
-    }
-
-    function updateTimerDisplay() {
-      const chip = document.getElementById("timerChip");
-      const pauseBtn = document.getElementById("pauseBtn");
-      if (!currentRoom || currentRoom.status !== "playing") {
-        chip.style.display = "none";
-        pauseBtn.style.display = "none";
-        return;
-      }
-      chip.style.display = "inline-flex";
-      pauseBtn.style.display = "inline-flex";
-      pauseBtn.textContent = timerPaused ? "繼續計時" : "暫停計時";
-      const urgent = !timerPaused && timeLeft <= 20;
-      chip.className = `timer-badge mono${urgent ? " timer-urgent" : ""}`;
-      chip.textContent = `${timeLeft}s${timerPaused ? " 暫停" : ""}`;
-    }
-
-    function getHumans(room) {
-      if (!room || !Array.isArray(room.players)) return [];
-      return room.players.filter(p => !p.isAI);
-    }
-
-    function allHumansLocked(room) {
-      const humans = getHumans(room);
-      if (humans.length === 0) return false;
-      return humans.every(p => Boolean(p.ready));
-    }
-
-    function allHumansStarted(room) {
-      const humans = getHumans(room);
-      if (humans.length === 0) return true;
-      return humans.every(p => Boolean(p.gameStarted));
-    }
-
-    function startTickerLoop() {
-      if (timerHandle) clearInterval(timerHandle);
-      timerHandle = setInterval(async () => {
-        if (!currentRoom || currentRoom.status !== "playing") return;
-        syncTimeLeftFromRoom(currentRoom);
-        updateTimerDisplay();
-
-        if (!timerPaused && !settlingInProgress) {
-          if (timeLeft === 20) {
-            showToast("剩餘 20s");
-          }
-          if (timeLeft <= 0) {
-            await settleRoundAction("時間到強制下回合");
-          }
-        }
-      }, 500);
-    }
-
-    function getUnlockedClueLength(room) {
-      if (room.revealMode === "open" || room.status === "finished") return 999;
-      const r = room.round || 1;
-      let baseRatio = 0.35;
-      if (r >= 20) baseRatio = 1;
-      else if (r >= 15) baseRatio = 0.8;
-      else if (r >= 10) baseRatio = 0.65;
-      else if (r >= 5) baseRatio = 0.5;
-      return Math.min(1, baseRatio + (mobileDraft.bonusClues || 0) * 0.2);
-    }
-
-    function getStockHintText(room, stockIdx) {
-      const sc = SCRIPTS[room.script] || SCRIPTS.classic;
-      const fullText = sc.rules[stockIdx] || "";
-      const ratio = getUnlockedClueLength(room);
-      if (ratio >= 1) return fullText;
-      const cut = Math.max(8, Math.floor(fullText.length * ratio));
-      return `${fullText.slice(0, cut)}...`;
-    }
-
-    function createInitialRoom(code, opts) {
-      const players = AI_NAMES.map((name, idx) => ({
-        id: `ai_${idx}`,
+    function createPlayer(id, name, isAI) {
+      return {
+        id,
         name,
-        isAI: true,
-        gameStarted: true,
-        cash: 100000,
-        pieces: 3,
+        isAI,
+        cash: INITIAL_CASH,
+        pieces: INITIAL_PIECES,
         secretUsed: false,
-        ready: true,
-        holdings: { S1: 0, S2: 0, S3: 0, S4: 0, S5: 0, S6: 0, S7: 0 },
-        lastOrders: {}
-      }));
+        pendingSecret: null,
+        lockedIn: false,
+        holdings: { notso: 0, mucho: 0, banger: 0, alt: 0, open: 0, coyo: 0, analog: 0 },
+        roundBought: { notso: 0, mucho: 0, banger: 0, alt: 0, open: 0, coyo: 0, analog: 0 },
+        privateClues: { notso: 0, mucho: 0, banger: 0, alt: 0, open: 0, coyo: 0, analog: 0 }
+      };
+    }
 
-      const stocks = STOCK_DEFS.map(s => ({
-        id: s.id,
-        name: s.name,
-        color: s.color,
-        price: s.base,
-        prevPrice: s.base,
-        history: [s.base],
-        totalHeld: 0,
-        lastBought: 0,
-        lastSold: 0,
-        secretRoundsLeft: 0
-      }));
+    function createInitialState({ hostType, ruleMode, scenarioKey, roundDuration = 120 }) {
+      const dur = clampSec(roundDuration);
+      const mapping = generateScenarioMapping(scenarioKey);
+      const stockNameHelper = (sid) => STOCK_BASE.find(b => b.id === sid)?.name || sid;
 
-      const dur = clampSeconds(opts.roundSeconds);
+      const stocks = {};
+      STOCK_BASE.forEach(base => {
+        const formulaId = mapping[base.id];
+        const formulaObj = FORMULA_POOL[formulaId];
+        const fullRuleText = formulaObj.getRuleText({ stockName: stockNameHelper });
+        const clues = buildProgressiveClues(fullRuleText, formulaObj.hint);
+
+        stocks[base.id] = {
+          id: base.id,
+          name: base.name,
+          en: base.en,
+          color: base.color,
+          formulaId,
+          formulaTag: formulaObj.tag,
+          clues,
+          price: INITIAL_PRICE,
+          prevPrice: INITIAL_PRICE,
+          history: [INITIAL_PRICE],
+          publicClueLevel: ruleMode === 'open' ? 4 : 0,
+          secretRemainingRounds: 0,
+          lastTotalHeld: 0,
+          lastBuyVolume: 0,
+          lastDelta: 0,
+          lastDeltaPct: 0
+        };
+      });
 
       return {
-        code,
-        hostId: uid || "local_host",
-        mode: opts.mode,
-        script: opts.script,
-        revealMode: opts.revealMode,
-        roundSeconds: dur,
-        deadlineAt: null,
-        pausedRemainingSec: null,
+        hostType,
+        ruleMode,
+        scenarioKey,
+        scenarioLabel: SCENARIO_META[scenarioKey].short,
+        status: 'playing',
         round: 1,
-        maxRounds: 24,
-        status: "waiting_start",
-        players,
-        stocks,
-        feed: [`房號 ${code}（${dur}s）`],
-        updatedAt: Date.now()
-      };
-    }
-
-    async function createRoomAction() {
-      const mode = document.getElementById("lobbyMode").value;
-      const revealMode = document.getElementById("lobbyReveal").value;
-      const roundSeconds = clampSeconds(document.getElementById("lobbySec").value);
-      const nickname = (document.getElementById("lobbyNick").value || "玩家").trim();
-      lobbyState = { ...lobbyState, mode, revealMode, roundSeconds, nickname };
-
-      if (!db) await initFirebase();
-      const code = String(Math.floor(1000 + Math.random() * 9000));
-      const room = createInitialRoom(code, lobbyState);
-
-      if (mode === "mobile") {
-        const aiIdx = room.players.findIndex(p => p.isAI);
-        if (aiIdx >= 0) {
-          room.players[aiIdx] = {
-            ...room.players[aiIdx],
-            id: uid || `p_${Date.now()}`,
-            name: nickname,
-            isAI: false,
-            gameStarted: false,
-            ready: false
-          };
-        }
-      }
-
-      mobileDraft = { orders: {}, bonusClues: 0, lockedSnapshot: null };
-
-      try {
-        if (db) {
-          await db.collection("rooms").doc(code).set(room);
-        }
-        subscribeToRoom(code, room);
-      } catch (e) {
-        console.error(e);
-        subscribeToRoom(code, room);
-        showToast("已建立本機房間");
-      }
-    }
-
-    async function joinRoomAction() {
-      const code = (document.getElementById("joinCodeInput").value || "").trim();
-      const nickname = (document.getElementById("joinNickInput").value || "玩家").trim();
-      if (!/^\d{4}$/.test(code)) {
-        showToast("請輸入 4 碼數字房號");
-        return;
-      }
-      if (!db) await initFirebase();
-      if (!db) {
-        showToast("未連線");
-        return;
-      }
-      try {
-        const snap = await db.collection("rooms").doc(code).get();
-        if (!snap.exists) {
-          showToast(`找不到房號 ${code}`);
-          return;
-        }
-        const room = snap.data();
-        if (room.status === "finished") {
-          showToast(`房號 ${code} 已結束`);
-          return;
-        }
-        const myId = uid || `p_${Math.random().toString(36).slice(2, 8)}`;
-        const existingIdx = room.players.findIndex(p => p.id === myId);
-        if (existingIdx >= 0) {
-          room.players[existingIdx].name = nickname;
-          room.players[existingIdx].isAI = false;
-          room.players[existingIdx].gameStarted = false;
-        } else {
-          const aiIdx = room.players.findIndex(p => p.isAI);
-          const targetIdx = aiIdx >= 0 ? aiIdx : 0;
-          room.players[targetIdx] = {
-            ...room.players[targetIdx],
-            id: myId,
-            name: nickname,
-            isAI: false,
-            gameStarted: false,
-            ready: false
-          };
-        }
-        if (room.status === "playing") {
-          room.status = "waiting_start";
-          room.deadlineAt = null;
-        }
-        room.feed = [`${nickname} 加入`, ...(room.feed || [])].slice(0, 30);
-        room.updatedAt = Date.now();
-        await db.collection("rooms").doc(code).set(room);
-        lobbyState.mode = "mobile";
-        lobbyState.nickname = nickname;
-        mobileDraft.lockedSnapshot = null;
-        subscribeToRoom(code, room);
-      } catch (e) {
-        console.error(e);
-        showToast("加入失敗");
-      }
-    }
-
-    function subscribeToRoom(code, initialData) {
-      if (unsubscribeRoom) {
-        unsubscribeRoom();
-        unsubscribeRoom = null;
-      }
-      currentRoom = initialData;
-      syncTimeLeftFromRoom(currentRoom);
-      render();
-      if (!db) return;
-      unsubscribeRoom = db.collection("rooms").doc(code).onSnapshot(doc => {
-        if (doc.exists) {
-          const prevRound = currentRoom ? currentRoom.round : null;
-          currentRoom = doc.data();
-          if (prevRound !== null && currentRoom.round !== prevRound) {
-            mobileDraft.lockedSnapshot = null;
-            mobileDraft.orders = {};
-          }
-          syncTimeLeftFromRoom(currentRoom);
-          render();
-        }
-      });
-    }
-
-    function leaveRoom() {
-      if (unsubscribeRoom) {
-        unsubscribeRoom();
-        unsubscribeRoom = null;
-      }
-      currentRoom = null;
-      focusedStockIdx = null;
-      mobileDraft = { orders: {}, bonusClues: 0, lockedSnapshot: null };
-      updateTimerDisplay();
-      render();
-    }
-
-    function findMyPlayerIndex(room) {
-      const myId = uid || "";
-      return room.players.findIndex(p => p.id === myId || (!p.isAI && p.name === lobbyState.nickname));
-    }
-
-    async function playerClickStartGame() {
-      if (!currentRoom) return;
-      const pIdx = findMyPlayerIndex(currentRoom);
-      const players = JSON.parse(JSON.stringify(currentRoom.players));
-      if (pIdx >= 0) {
-        players[pIdx].gameStarted = true;
-      }
-      const dur = clampSeconds(currentRoom.roundSeconds);
-      const nextRoom = {
-        ...currentRoom,
-        players,
-        updatedAt: Date.now()
-      };
-
-      if (allHumansStarted(nextRoom)) {
-        nextRoom.status = "playing";
-        nextRoom.deadlineAt = Date.now() + dur * 1000;
-        nextRoom.pausedRemainingSec = null;
-        nextRoom.feed = [`第 1 回合開始（${dur}s）`, ...(nextRoom.feed || [])].slice(0, 30);
-      } else {
-        const who = pIdx >= 0 ? players[pIdx].name : "玩家";
-        nextRoom.feed = [`${who} 已按開始`, ...(nextRoom.feed || [])].slice(0, 30);
-      }
-
-      currentRoom = nextRoom;
-      syncTimeLeftFromRoom(currentRoom);
-      if (db) await db.collection("rooms").doc(currentRoom.code).set(nextRoom);
-      else render();
-    }
-
-    async function directStartAIOrRoom() {
-      if (!currentRoom) return;
-      const dur = clampSeconds(currentRoom.roundSeconds);
-      const players = currentRoom.players.map(p => ({ ...p, gameStarted: true }));
-      const nextRoom = {
-        ...currentRoom,
-        players,
-        status: "playing",
+        roundDuration: dur,
+        timeLeft: dur,
         deadlineAt: Date.now() + dur * 1000,
-        pausedRemainingSec: null,
-        feed: [`第 1 回合開始（${dur}s）`, ...(currentRoom.feed || [])].slice(0, 30),
-        updatedAt: Date.now()
+        stocks,
+        players: [],
+        prevRoundUpCount: 0,
+        prevRoundDownCount: 0,
+        latestLog: `【${SCENARIO_META[scenarioKey].label}】第 1 回合交易開始（${dur}s）。`
       };
-      currentRoom = nextRoom;
-      syncTimeLeftFromRoom(currentRoom);
-      if (db) await db.collection("rooms").doc(currentRoom.code).set(nextRoom);
-      else render();
     }
 
-    function adjustDraftQty(stockId, delta) {
-      const cur = Number(mobileDraft.orders[stockId] || 0);
-      mobileDraft.orders[stockId] = cur + delta;
-      render();
-    }
-
-    function setDraftQty(stockId, val) {
-      const n = parseInt(val, 10);
-      mobileDraft.orders[stockId] = Number.isFinite(n) ? n : 0;
-    }
-
-    async function usePieceAction(kind) {
-      if (!currentRoom || currentRoom.status !== "playing") return;
-      const pIdx = findMyPlayerIndex(currentRoom);
-      if (pIdx < 0) return;
-      const player = { ...currentRoom.players[pIdx] };
-      if ((player.pieces || 0) <= 0) {
-        showToast("皮斯不足");
-        return;
-      }
-      player.pieces -= 1;
-      let note = "";
-      if (kind === "cash") {
-        player.cash += 25000;
-        note = `${player.name} +25,000 ₩`;
-      } else {
-        mobileDraft.bonusClues = Math.min(5, (mobileDraft.bonusClues || 0) + 1);
-        note = `${player.name} 解鎖提示`;
-      }
-      const nextPlayers = [...currentRoom.players];
-      nextPlayers[pIdx] = player;
-      const updated = {
-        ...currentRoom,
-        players: nextPlayers,
-        feed: [note, ...(currentRoom.feed || [])].slice(0, 30),
-        updatedAt: Date.now()
-      };
-      currentRoom = updated;
-      if (db) await db.collection("rooms").doc(currentRoom.code).set(updated);
-      else render();
-    }
-
-    async function submitMobileOrders() {
-      if (!currentRoom || currentRoom.status !== "playing") return;
-      const pIdx = findMyPlayerIndex(currentRoom);
-      if (pIdx < 0) return;
-
-      const basePlayer = mobileDraft.lockedSnapshot
-        ? JSON.parse(JSON.stringify(mobileDraft.lockedSnapshot))
-        : JSON.parse(JSON.stringify(currentRoom.players[pIdx]));
-
-      const orders = { ...mobileDraft.orders };
-
-      for (const st of currentRoom.stocks) {
-        const delta = Number(orders[st.id] || 0);
-        if (delta > 0) {
-          const cost = delta * st.price;
-          if (basePlayer.cash < cost) {
-            showToast(`${st.name} 現金不足`);
-            return;
-          }
-          basePlayer.cash -= cost;
-          basePlayer.holdings[st.id] = (basePlayer.holdings[st.id] || 0) + delta;
-        } else if (delta < 0) {
-          const sellQty = Math.abs(delta);
-          const owned = basePlayer.holdings[st.id] || 0;
-          if (owned < sellQty) {
-            showToast(`${st.name} 持股不足`);
-            return;
-          }
-          basePlayer.holdings[st.id] = owned - sellQty;
-          basePlayer.cash += sellQty * st.price;
-        }
-      }
-
-      if (!mobileDraft.lockedSnapshot) {
-        mobileDraft.lockedSnapshot = JSON.parse(JSON.stringify(currentRoom.players[pIdx]));
-      }
-
-      basePlayer.lastOrders = orders;
-      basePlayer.ready = true;
-
-      const nextPlayers = [...currentRoom.players];
-      nextPlayers[pIdx] = basePlayer;
-      const updated = {
-        ...currentRoom,
-        players: nextPlayers,
-        feed: [`${basePlayer.name} 已確認委託`, ...(currentRoom.feed || [])].slice(0, 30),
-        updatedAt: Date.now()
-      };
-
-      currentRoom = updated;
-      if (db) await db.collection("rooms").doc(currentRoom.code).set(updated);
-      else render();
-
-      if (allHumansLocked(updated)) {
-        await settleRoundAction("全員確認委託");
-      } else {
-        showToast("已確認委託");
-      }
-    }
-
-    async function cancelMobileOrders() {
-      if (!currentRoom || currentRoom.status !== "playing") return;
-      const pIdx = findMyPlayerIndex(currentRoom);
-      if (pIdx < 0) return;
-
-      const restored = mobileDraft.lockedSnapshot
-        ? JSON.parse(JSON.stringify(mobileDraft.lockedSnapshot))
-        : JSON.parse(JSON.stringify(currentRoom.players[pIdx]));
-
-      restored.ready = false;
-      restored.lastOrders = {};
-      mobileDraft.lockedSnapshot = null;
-
-      const nextPlayers = [...currentRoom.players];
-      nextPlayers[pIdx] = restored;
-      const updated = {
-        ...currentRoom,
-        players: nextPlayers,
-        feed: [`${restored.name} 取消委託`, ...(currentRoom.feed || [])].slice(0, 30),
-        updatedAt: Date.now()
-      };
-
-      currentRoom = updated;
-      if (db) await db.collection("rooms").doc(currentRoom.code).set(updated);
-      else render();
-      showToast("已取消委託");
-    }
-
-    async function settleRoundAction(reasonText) {
-      if (!currentRoom || settlingInProgress) return;
-      settlingInProgress = true;
-      try {
-        const players = JSON.parse(JSON.stringify(currentRoom.players));
-        const stocks = JSON.parse(JSON.stringify(currentRoom.stocks));
-
-        for (const p of players) {
-          if (!p.isAI) continue;
-          const aiOrders = {};
-          for (const st of stocks) {
-            const r = Math.random();
-            const owned = p.holdings[st.id] || 0;
-            if (r < 0.25 && p.cash >= st.price * 2) {
-              const qty = 1 + Math.floor(Math.random() * 2);
-              p.cash -= qty * st.price;
-              p.holdings[st.id] = owned + qty;
-              aiOrders[st.id] = qty;
-            } else if (r > 0.78 && owned > 0) {
-              const qty = Math.min(owned, 1 + Math.floor(Math.random() * 2));
-              p.holdings[st.id] = owned - qty;
-              p.cash += qty * st.price;
-              aiOrders[st.id] = -qty;
-            } else {
-              aiOrders[st.id] = 0;
-            }
-          }
-          p.lastOrders = aiOrders;
-        }
-
-        const settledRound = currentRoom.round;
-        const isFinalRound = settledRound >= currentRoom.maxRounds;
-        let upCount = 0;
-        let downCount = 0;
-
-        for (let i = 0; i < stocks.length; i++) {
-          const st = stocks[i];
-          let bought = 0;
-          let sold = 0;
-          let held = 0;
-          for (const p of players) {
-            const d = Number((p.lastOrders && p.lastOrders[st.id]) || 0);
-            if (d > 0) bought += d;
-            if (d < 0) sold += Math.abs(d);
-            held += Number((p.holdings && p.holdings[st.id]) || 0);
-          }
-
-          let pct = 0;
-          if (currentRoom.script === "wallstreet") {
-            if (i === 0) pct = held >= 30 ? 0.22 : -0.14;
-            else if (i === 1) pct = bought >= 8 ? 0.20 : -0.12;
-            else if (i === 2) pct = (held <= 8 ? 0.24 : -0.12) + (st.secretRoundsLeft > 0 ? 0.10 : 0);
-            else if (i === 3) pct = sold > 0 ? -0.15 : 0.11;
-            else if (i === 4) pct = held >= 20 ? 0.15 : -0.09;
-            else if (i === 5) pct = st.price < 9000 ? 0.19 : -0.08;
-            else pct = (held >= 10 && held <= 22) ? 0.17 : -0.11;
-          } else if (currentRoom.script === "shuffle") {
-            const jitter = (Math.random() - 0.5) * 0.08;
-            if (i === 0) pct = (held >= 22 ? 0.15 : -0.08) + jitter;
-            else if (i === 1) pct = (bought > sold ? 0.13 : -0.09) + jitter;
-            else if (i === 2) pct = ((held <= 14 ? 0.16 : -0.10) + (st.secretRoundsLeft > 0 ? 0.05 : 0)) + jitter;
-            else if (i === 3) pct = ((bought + sold) >= 5 ? 0.12 : -0.07) + jitter;
-            else if (i === 4) pct = (held >= 16 ? 0.14 : -0.08) + jitter;
-            else if (i === 5) pct = (bought === 0 ? -0.12 : 0.10) + jitter;
-            else pct = ((held >= 6 && held <= 18) ? 0.15 : -0.09) + jitter;
-          } else {
-            if (i === 0) pct = (held >= 25 ? 0.12 : -0.06) + (bought > 0 ? 0.04 : 0);
-            else if (i === 1) pct = (bought - sold) > 0 ? 0.14 : ((bought - sold) < 0 ? -0.10 : 0.02);
-            else if (i === 2) pct = (held <= 12 ? 0.15 : -0.08) + (st.secretRoundsLeft > 0 ? 0.06 : 0);
-            else if (i === 3) pct = st.price >= st.prevPrice ? 0.10 : -0.07;
-            else if (i === 4) pct = (held >= 14 && held <= 24) ? 0.16 : -0.09;
-            else if (i === 5) pct = bought >= 6 ? 0.13 : -0.07;
-            else pct = (held >= 18 && sold === 0) ? 0.18 : -0.08;
-          }
-
-          const newPrice = Math.max(100, Math.round((st.price * (1 + pct)) / 100) * 100);
-          if (newPrice >= st.price) upCount++;
-          else downCount++;
-
-          st.prevPrice = st.price;
-          st.price = newPrice;
-          st.totalHeld = held;
-          st.lastBought = bought;
-          st.lastSold = sold;
-          st.secretRoundsLeft = Math.max(0, (st.secretRoundsLeft || 0) - 1);
-          st.history = [...(st.history || [10000]), newPrice].slice(-30);
-        }
-
-        for (const p of players) {
-          p.ready = p.isAI;
-        }
-        mobileDraft.lockedSnapshot = null;
-        mobileDraft.orders = {};
-
-        const dur = clampSeconds(currentRoom.roundSeconds);
-        const prefix = reasonText ? `${reasonText} · ` : "";
-        const nextRound = isFinalRound ? currentRoom.maxRounds : settledRound + 1;
-        const summaryMsg = isFinalRound
-          ? `${prefix}R${settledRound} 結算（${upCount}漲/${downCount}跌）`
-          : `${prefix}R${settledRound} 結算（${upCount}漲/${downCount}跌）→ R${nextRound}`;
-
-        const updated = {
-          ...currentRoom,
-          round: nextRound,
-          status: isFinalRound ? "finished" : "playing",
-          deadlineAt: isFinalRound ? null : (Date.now() + dur * 1000),
-          pausedRemainingSec: null,
-          players,
-          stocks,
-          feed: [summaryMsg, ...(currentRoom.feed || [])].slice(0, 30),
-          updatedAt: Date.now()
-        };
-
-        currentRoom = updated;
-        syncTimeLeftFromRoom(currentRoom);
-        if (db) await db.collection("rooms").doc(currentRoom.code).set(updated);
-        else render();
-      } finally {
-        settlingInProgress = false;
-      }
-    }
-
-    function computeStockValue(player, stocks) {
+    function getPlayerTotalAssets(player, stocks) {
       let stockVal = 0;
-      for (const st of stocks) {
-        stockVal += Number((player.holdings && player.holdings[st.id]) || 0) * st.price;
+      STOCK_BASE.forEach(d => {
+        stockVal += (player.holdings[d.id] || 0) * stocks[d.id].price;
+      });
+      return player.cash + stockVal;
+    }
+
+    function getRankedPlayers(state) {
+      return [...state.players]
+        .map(p => ({ ...p, totalAssets: getPlayerTotalAssets(p, state.stocks) }))
+        .sort((a, b) => b.totalAssets - a.totalAssets);
+    }
+
+    function renderRoomQRs(roomCode) {
+      const baseUrl = window.location.href.split('?')[0];
+      const joinUrl = `${baseUrl}?room=${roomCode}`;
+      MiniQR.renderToElement(document.getElementById('modalQrBox'), joinUrl, 200);
+      document.getElementById('modalRoomCodeText').textContent = roomCode;
+      document.getElementById('modalShareUrl').textContent = joinUrl;
+      return joinUrl;
+    }
+
+    function renderSparklineSVG(history, isUp) {
+      const w = 110, h = 28;
+      if (!history || history.length < 2) {
+        return `<svg width="${w}" height="${h}"><line x1="2" y1="${h / 2}" x2="${w - 2}" y2="${h / 2}" stroke="#475569" stroke-width="2" stroke-dasharray="3,3"/></svg>`;
       }
-      return stockVal;
+      const min = Math.min(...history);
+      const max = Math.max(...history);
+      const span = max - min || 1;
+      const pts = history.map((val, idx) => {
+        const x = 3 + (idx / (history.length - 1)) * (w - 6);
+        const y = (h - 4) - ((val - min) / span) * (h - 8);
+        return `${x.toFixed(1)},${y.toFixed(1)}`;
+      }).join(' ');
+      const stroke = isUp ? '#ef4444' : '#3b82f6';
+      return `<svg width="${w}" height="${h}"><polyline fill="none" stroke="${stroke}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="${pts}"/></svg>`;
     }
 
-    function computeNetWorth(player, stocks) {
-      return (Number(player.cash) || 0) + computeStockValue(player, stocks);
-    }
+    function renderWarroomMultiChart(stocks, focusedId) {
+      const w = 560, h = 196;
+      const padL = 46, padR = 14, padT = 12, padB = 22;
+      const list = STOCK_BASE.map(b => stocks[b.id]);
+      const activeList = focusedId ? list.filter(s => s.id === focusedId) : list;
 
-    function renderTicker(room) {
-      const bar = document.getElementById("tickerBar");
-      const track = document.getElementById("tickerTrack");
-      if (!room) {
-        bar.style.display = "none";
-        return;
-      }
-      bar.style.display = "flex";
-      const items = room.stocks.map(st => {
-        const diff = st.price - st.prevPrice;
-        const pct = st.prevPrice ? ((diff / st.prevPrice) * 100).toFixed(1) : "0.0";
-        const cls = diff >= 0 ? "up" : "down";
-        const sign = diff >= 0 ? "▲ +" : "▼ ";
-        return `<span class="ticker-item mono"><strong>${st.name}</strong> ${formatWon(st.price)} <span class="${cls}">${sign}${pct}%</span></span>`;
-      }).join('<span class="muted">|</span>');
-      track.innerHTML = items + '<span class="muted">•</span>' + items;
-    }
-
-    function buildMultiSeriesSvg(stocks, focusedIdx) {
-      const w = 560;
-      const h = 196;
-      const padL = 46;
-      const padR = 14;
-      const padT = 12;
-      const padB = 22;
-
-      const activeStocks = focusedIdx !== null ? [stocks[focusedIdx]] : stocks;
-      let allVals = [10000];
-      activeStocks.forEach(s => (s.history || [s.price]).forEach(v => allVals.push(v)));
-      const rawMin = Math.min(...allVals);
-      const rawMax = Math.max(...allVals);
-      const step = 500;
-      const minV = Math.floor(rawMin / step) * step;
-      const maxV = Math.max(minV + 1000, Math.ceil(rawMax / step) * step);
+      let allVals = [INITIAL_PRICE];
+      activeList.forEach(s => (s.history || [s.price]).forEach(v => allVals.push(v)));
+      const minV = Math.floor(Math.min(...allVals) / 500) * 500;
+      const maxV = Math.max(minV + 1000, Math.ceil(Math.max(...allVals) / 500) * 500);
       const span = Math.max(500, maxV - minV);
+      const maxLen = Math.max(2, ...list.map(s => (s.history ? s.history.length : 1)));
 
-      const maxLen = Math.max(2, ...stocks.map(s => (s.history ? s.history.length : 1)));
-      const xAt = (idx, len) => {
-        if (len <= 1) return padL + 18;
-        return padL + (idx / Math.max(1, maxLen - 1)) * (w - padL - padR - 18);
-      };
-      const yAt = (val) => padT + (1 - (val - minV) / span) * (h - padT - padB);
+      const xAt = (i, len) => len <= 1 ? padL + 18 : padL + (i / Math.max(1, maxLen - 1)) * (w - padL - padR - 18);
+      const yAt = (v) => padT + (1 - (v - minV) / span) * (h - padT - padB);
+      const ticks = [...new Set([0, 0.5, 1].map(t => Math.round(minV + span * t)))];
 
-      const ticks = [0, 0.5, 1].map(t => Math.round(minV + span * t));
-      const uniqueTicks = [...new Set(ticks)];
-
-      let gridLines = uniqueTicks.map(v => {
+      const gridLines = ticks.map(v => {
         const y = yAt(v);
         return `
           <line x1="${padL}" y1="${y.toFixed(1)}" x2="${w - padR}" y2="${y.toFixed(1)}" stroke="rgba(148,163,184,0.14)" stroke-dasharray="3,3" />
           <text x="${padL - 6}" y="${(y + 3).toFixed(1)}" fill="#94a3b8" font-size="9" text-anchor="end">${(v / 1000).toFixed(1)}k</text>
         `;
-      }).join("");
+      }).join('');
 
-      const baseY = yAt(10000);
-      const baseLine = (minV <= 10000 && maxV >= 10000)
+      const baseY = yAt(INITIAL_PRICE);
+      const baseLine = (minV <= INITIAL_PRICE && maxV >= INITIAL_PRICE)
         ? `<line x1="${padL}" y1="${baseY.toFixed(1)}" x2="${w - padR}" y2="${baseY.toFixed(1)}" stroke="rgba(251,191,36,0.45)" stroke-dasharray="4,3" />`
-        : "";
+        : '';
 
-      const paths = stocks.map((st, idx) => {
-        const hist = st.history && st.history.length ? st.history : [st.price];
-        const isFocus = focusedIdx === null || focusedIdx === idx;
-        const pts = hist.map((v, i) => `${xAt(i, hist.length).toFixed(1)},${yAt(v).toFixed(1)}`).join(" ");
-        const lastX = xAt(hist.length - 1, hist.length).toFixed(1);
-        const lastY = yAt(hist[hist.length - 1]).toFixed(1);
-        const opacity = isFocus ? 0.95 : 0.14;
+      const paths = list.map(st => {
+        const hist = (st.history && st.history.length) ? st.history : [st.price];
+        const isFocus = !focusedId || focusedId === st.id;
+        const pts = hist.map((v, i) => `${xAt(i, hist.length).toFixed(1)},${yAt(v).toFixed(1)}`).join(' ');
+        const lx = xAt(hist.length - 1, hist.length).toFixed(1);
+        const ly = yAt(hist[hist.length - 1]).toFixed(1);
         return `
-          <polyline fill="none" stroke="${st.color}" stroke-width="${focusedIdx === idx ? 2.8 : 2}" stroke-opacity="${opacity}" points="${pts}" />
-          <circle cx="${lastX}" cy="${lastY}" r="${focusedIdx === idx ? 3.8 : 2.6}" fill="${st.color}" fill-opacity="${opacity}" />
+          <polyline fill="none" stroke="${st.color}" stroke-width="${focusedId === st.id ? 2.8 : 2}" stroke-opacity="${isFocus ? 0.95 : 0.14}" points="${pts}" />
+          <circle cx="${lx}" cy="${ly}" r="${focusedId === st.id ? 3.8 : 2.6}" fill="${st.color}" fill-opacity="${isFocus ? 0.95 : 0.14}" />
         `;
-      }).join("");
+      }).join('');
 
       return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid meet">${gridLines}${baseLine}${paths}</svg>`;
     }
 
-    function buildSparkSvg(hist, color) {
-      const arr = hist && hist.length ? hist : [10000];
-      const w = 140;
-      const h = 28;
-      const minV = Math.min(...arr);
-      const maxV = Math.max(...arr);
-      const span = Math.max(100, maxV - minV);
-      const pts = arr.map((v, i) => {
-        const x = arr.length <= 1 ? w / 2 : (i / (arr.length - 1)) * (w - 4) + 2;
-        const y = h - 3 - ((v - minV) / span) * (h - 6);
-        return `${x.toFixed(1)},${y.toFixed(1)}`;
-      }).join(" ");
-      return `<svg class="stock-spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><polyline fill="none" stroke="${color}" stroke-width="1.8" points="${pts}" /></svg>`;
+    function renderReturnTraceSVG(stocks, focusedId) {
+      const w = 420, h = 156;
+      const padL = 36, padR = 12, padT = 10, padB = 18;
+      const seriesList = STOCK_BASE.map(b => {
+        const st = stocks[b.id];
+        const hist = (st.history && st.history.length) ? st.history : [INITIAL_PRICE];
+        const pctHist = hist.map(v => ((v - INITIAL_PRICE) / INITIAL_PRICE) * 100);
+        return { id: b.id, name: b.name, color: b.color, pctHist, lastPct: pctHist[pctHist.length - 1] || 0 };
+      });
+
+      const activeList = focusedId ? seriesList.filter(s => s.id === focusedId) : seriesList;
+      let vals = [0];
+      activeList.forEach(s => s.pctHist.forEach(v => vals.push(v)));
+      const rawMin = Math.min(...vals);
+      const rawMax = Math.max(...vals);
+      const minP = Math.min(-5, Math.floor(rawMin / 5) * 5);
+      const maxP = Math.max(5, Math.ceil(rawMax / 5) * 5);
+      const span = Math.max(10, maxP - minP);
+      const maxLen = Math.max(2, ...seriesList.map(s => s.pctHist.length));
+
+      const xAt = (i, len) => len <= 1 ? padL + 10 : padL + (i / Math.max(1, maxLen - 1)) * (w - padL - padR - 10);
+      const yAt = (v) => padT + (1 - (v - minP) / span) * (h - padT - padB);
+      const zeroY = yAt(0);
+
+      const lines = seriesList.map(s => {
+        const isFocus = !focusedId || focusedId === s.id;
+        const pts = s.pctHist.map((v, i) => `${xAt(i, s.pctHist.length).toFixed(1)},${yAt(v).toFixed(1)}`).join(' ');
+        const lx = xAt(s.pctHist.length - 1, s.pctHist.length).toFixed(1);
+        const ly = yAt(s.pctHist[s.pctHist.length - 1]).toFixed(1);
+        return `
+          <polyline fill="none" stroke="${s.color}" stroke-width="${focusedId === s.id ? 2.8 : 1.9}" stroke-opacity="${isFocus ? 0.95 : 0.16}" points="${pts}" />
+          <circle cx="${lx}" cy="${ly}" r="${focusedId === s.id ? 3.5 : 2.4}" fill="${s.color}" fill-opacity="${isFocus ? 0.95 : 0.16}" />
+        `;
+      }).join('');
+
+      return `
+        <svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">
+          <line x1="${padL}" y1="${padT}" x2="${w - padR}" y2="${padT}" stroke="rgba(148,163,184,0.14)" stroke-dasharray="3,3" />
+          <line x1="${padL}" y1="${h - padB}" x2="${w - padR}" y2="${h - padB}" stroke="rgba(148,163,184,0.14)" stroke-dasharray="3,3" />
+          <line x1="${padL}" y1="${zeroY.toFixed(1)}" x2="${w - padR}" y2="${zeroY.toFixed(1)}" stroke="rgba(251,191,36,0.45)" stroke-dasharray="4,3" />
+          <text x="${padL - 5}" y="${padT + 8}" fill="#94a3b8" font-size="9" text-anchor="end">${maxP > 0 ? '+' : ''}${maxP}%</text>
+          <text x="${padL - 5}" y="${(zeroY + 3).toFixed(1)}" fill="#fbbf24" font-size="9" text-anchor="end">0%</text>
+          <text x="${padL - 5}" y="${h - padB}" fill="#94a3b8" font-size="9" text-anchor="end">${minP}%</text>
+          ${lines}
+        </svg>
+      `;
     }
 
-    function renderLobby() {
-      const root = document.getElementById("appRoot");
-      document.getElementById("roomChip").style.display = "none";
-      document.getElementById("roundChip").style.display = "none";
-      document.getElementById("timerChip").style.display = "none";
-      document.getElementById("qrBtn").style.display = "none";
-      document.getElementById("pauseBtn").style.display = "none";
-      document.getElementById("exitBtn").style.display = "none";
-      renderTicker(null);
+    window.toggleTraceFocus = (sid) => {
+      focusedTraceStockId = (focusedTraceStockId === sid) ? null : sid;
+      if (session.role === 'screen_host') renderHostDashboard();
+      else renderMobileTerminal();
+    };
 
-      const scriptTabs = Object.values(SCRIPTS).map(sc => `
-        <button class="script-tab ${lobbyState.script === sc.id ? "active" : ""}" onclick="lobbyState.script='${sc.id}'; renderLobby();">
-          <span style="font-size:11px; color:var(--muted); font-weight:700;">${sc.tag}</span>
-          <strong style="font-size:13px; color:var(--accent-2);">${sc.name}</strong>
-          <span style="font-size:11px; color:var(--muted); line-height:1.35;">${sc.desc}</span>
-        </button>
-      `).join("");
+    window.openMobileSetupModal = (ruleMode = 'mystery') => {
+      document.getElementById('mobileModeSelect').value = ruleMode;
+      openModal('createMobileModal');
+    };
 
-      root.innerHTML = `
-        <div class="lobby-wrap">
-          <div class="lobby-card">
-            <div class="lobby-header">
+    window.confirmStartMobileMode = async () => {
+      const dur = clampSec(document.getElementById('mobileDurInput').value);
+      const ruleMode = document.getElementById('mobileModeSelect').value;
+      const roomCode = Math.floor(1000 + Math.random() * 9000).toString();
+      const state = createInitialState({
+        hostType: 'mobile',
+        ruleMode,
+        scenarioKey: selectedScenario,
+        roundDuration: dur
+      });
+      const myId = `host_${Date.now()}`;
+
+      state.players.push(createPlayer(myId, '玩家 1', false));
+      for (let i = 0; i < 6; i++) {
+        state.players.push(createPlayer(`ai_${i}`, AI_ROSTER[i], true));
+      }
+
+      session = {
+        role: 'mobile_host',
+        roomCode,
+        myPlayerId: myId,
+        state,
+        mobileTab: 'market',
+        hostTimer: null,
+        hostPaused: false,
+        settling: false,
+        finishedShown: false
+      };
+
+      closeModal('createMobileModal');
+      renderRoomQRs(roomCode);
+      await saveRoomState(roomCode, state);
+
+      showView('mobileTerminalView');
+      document.getElementById('termPlayerName').textContent = '玩家 1';
+      document.getElementById('termRoomTag').textContent = `房號 ${roomCode}`;
+      document.getElementById('termScenName').textContent = state.scenarioLabel;
+
+      startUnifiedClockWatcher();
+      subscribeToRoom(roomCode, (latest) => {
+        const prevRound = session.state ? session.state.round : 1;
+        session.state = latest;
+        if (latest.round > prevRound) {
+          showToast(`第 ${prevRound} 回合已結算！進入第 ${latest.round} 回合。`);
+        }
+        if (latest.status === 'finished' && !session.finishedShown) {
+          session.finishedShown = true;
+          showFinalSummary(latest, myId);
+        }
+        renderMobileTerminal();
+      });
+
+      renderMobileTerminal();
+      showToast(`【${state.scenarioLabel}】房號 ${roomCode}（${dur}s）已開始！`);
+    };
+
+    window.createScreenRoom = async () => {
+      const dur = clampSec(document.getElementById('screenDurInput').value);
+      const ruleMode = document.getElementById('screenModeSelect').value;
+      const roomCode = Math.floor(1000 + Math.random() * 9000).toString();
+
+      const state = createInitialState({
+        hostType: 'screen',
+        ruleMode,
+        scenarioKey: selectedScenario,
+        roundDuration: dur
+      });
+      for (let i = 0; i < 7; i++) {
+        state.players.push(createPlayer(`ai_${i}`, AI_ROSTER[i], true));
+      }
+
+      session = {
+        role: 'screen_host',
+        roomCode,
+        myPlayerId: null,
+        state,
+        mobileTab: 'market',
+        hostTimer: null,
+        hostPaused: false,
+        settling: false,
+        finishedShown: false
+      };
+
+      renderRoomQRs(roomCode);
+      await saveRoomState(roomCode, state);
+
+      closeModal('createScreenModal');
+      showView('hostDashboardView');
+
+      document.getElementById('hostRoomBadge').textContent = `#${roomCode}`;
+      document.getElementById('wrFlowRoom').textContent = `#${roomCode}`;
+      document.getElementById('hostScenarioBadge').textContent = state.scenarioLabel;
+
+      startUnifiedClockWatcher();
+      subscribeToRoom(roomCode, (latest) => {
+        session.state = latest;
+        renderHostDashboard();
+      });
+
+      renderHostDashboard();
+      showToast(`大螢幕戰情室 #${roomCode} (${state.scenarioLabel}) 已啟動！`);
+    };
+
+    window.hostStartGame = async () => {
+      const state = session.state;
+      const dur = clampSec(state.roundDuration);
+      state.status = 'playing';
+      state.roundDuration = dur;
+      state.timeLeft = dur;
+      state.deadlineAt = Date.now() + dur * 1000;
+      state.latestLog = `第 1 回合開始（${dur}s）`;
+      await saveRoomState(session.roomCode, state);
+      startUnifiedClockWatcher();
+      renderHostDashboard();
+    };
+
+    function startUnifiedClockWatcher() {
+      if (session.hostTimer) clearInterval(session.hostTimer);
+      session.hostPaused = false;
+      const pauseBtn = document.getElementById('hostPauseBtn');
+      if (pauseBtn) pauseBtn.textContent = '暫停計時';
+
+      session.hostTimer = setInterval(async () => {
+        const state = session.state;
+        if (!state || state.status !== 'playing' || session.settling) return;
+        if (session.hostPaused && session.role === 'screen_host') return;
+
+        if (state.deadlineAt) {
+          state.timeLeft = Math.max(0, Math.ceil((state.deadlineAt - Date.now()) / 1000));
+        } else if (state.timeLeft > 0) {
+          state.timeLeft = Math.max(0, state.timeLeft - 1);
+        }
+
+        applyTimerUrgencyVisual(state.timeLeft);
+
+        if (state.timeLeft <= 0 && (session.role === 'screen_host' || session.role === 'mobile_host')) {
+          await settleCurrentRound('時間到強制下回合');
+        }
+      }, 500);
+    }
+
+    function applyTimerUrgencyVisual(sec) {
+      const urgent = sec <= 20;
+      const hostTxt = document.getElementById('hostTimerText');
+      if (hostTxt) {
+        hostTxt.textContent = formatSec(sec);
+        hostTxt.classList.toggle('timer-urgent', urgent);
+      }
+      const termPill = document.getElementById('termTimerPill');
+      if (termPill) {
+        termPill.textContent = `⏱ ${formatSec(sec)}`;
+        termPill.classList.toggle('timer-urgent', urgent);
+      }
+    }
+
+    window.toggleHostPause = async () => {
+      const state = session.state;
+      if (!state || state.status !== 'playing') return;
+      session.hostPaused = !session.hostPaused;
+      document.getElementById('hostPauseBtn').textContent = session.hostPaused ? '繼續計時' : '暫停計時';
+      if (!session.hostPaused) {
+        state.deadlineAt = Date.now() + (state.timeLeft || clampSec(state.roundDuration)) * 1000;
+        await saveRoomState(session.roomCode, state);
+      } else {
+        state.deadlineAt = null;
+        await saveRoomState(session.roomCode, state);
+      }
+    };
+
+    async function settleCurrentRound(reasonTag = '') {
+      const state = session.state;
+      if (!state || state.status !== 'playing' || session.settling) return;
+      session.settling = true;
+      try {
+        const { unlocked, settledRound, reportLines } = executeRoundSettlement(state);
+        const dur = clampSec(state.roundDuration);
+        state.roundDuration = dur;
+        state.timeLeft = dur;
+        state.deadlineAt = state.status === 'finished' ? null : (Date.now() + dur * 1000);
+        if (reasonTag) {
+          state.latestLog = `${reasonTag} · ${state.latestLog}`;
+        }
+        await saveRoomState(session.roomCode, state);
+        if (session.role === 'screen_host') renderHostDashboard();
+        else renderMobileTerminal();
+
+        if (state.status === 'finished') {
+          if (session.hostTimer) clearInterval(session.hostTimer);
+          session.finishedShown = true;
+          showFinalSummary(state, session.myPlayerId);
+        } else {
+          const humans = state.players.filter(p => !p.isAI);
+          if (session.role === 'mobile_host' && humans.length === 1) {
+            document.getElementById('summaryTitle').textContent = `📊 第 ${settledRound} 回合盤後快報`;
+            document.getElementById('summaryBody').innerHTML = `
+              ${unlocked ? '<div style="padding:8px 10px; border-radius:10px; background:var(--gold-bg); color:var(--gold-light); font-weight:800; margin-bottom:10px;">🔓 系統已自動解鎖新一階段股票規則線索！</div>' : ''}
+              <div>${reportLines.join('<br>')}</div>
+            `;
+            const btn = document.getElementById('summaryActionBtn');
+            btn.textContent = '繼續操盤';
+            btn.dataset.mode = 'continue';
+            openModal('summaryModal');
+          } else {
+            showToast(reasonTag ? `${reasonTag}，進入第 ${state.round} 回合` : `第 ${settledRound} 回合結算完成`);
+          }
+        }
+      } finally {
+        session.settling = false;
+      }
+    }
+
+    window.openJoinModal = (prefill = '') => {
+      if (prefill) document.getElementById('joinCodeInput').value = prefill;
+      document.getElementById('joinNameInput').value = '';
+      openModal('joinRoomModal');
+    };
+
+    window.confirmJoinRoom = async () => {
+      const code = document.getElementById('joinCodeInput').value.trim();
+      const nickname = document.getElementById('joinNameInput').value.trim();
+
+      if (code.length !== 4) {
+        showToast('請輸入 4 碼房間代碼！');
+        return;
+      }
+      if (!nickname) {
+        showToast('請輸入你的玩家名稱！');
+        return;
+      }
+
+      const state = await fetchRoomState(code);
+      if (!state) {
+        showToast(`找不到房號 ${code}`);
+        return;
+      }
+      if (state.status === 'finished' || state.status === 'aborted') {
+        showToast('該房間對局已結束！');
+        return;
+      }
+
+      const aiIdx = state.players.findIndex(p => p.isAI);
+      if (aiIdx === -1) {
+        showToast('該房間 7 個席位已全數為真人玩家！');
+        return;
+      }
+
+      const replacedAi = state.players[aiIdx];
+      const myId = `p_${Date.now()}_${Math.floor(Math.random() * 999)}`;
+
+      state.players[aiIdx] = {
+        ...replacedAi,
+        id: myId,
+        name: nickname,
+        isAI: false,
+        lockedIn: false,
+        pendingSecret: null
+      };
+
+      await saveRoomState(code, state);
+
+      session = {
+        role: 'party_player',
+        roomCode: code,
+        myPlayerId: myId,
+        state,
+        mobileTab: 'market',
+        hostTimer: null,
+        hostPaused: false,
+        settling: false,
+        finishedShown: false
+      };
+
+      renderRoomQRs(code);
+      closeModal('joinRoomModal');
+      showView('mobileTerminalView');
+      document.getElementById('termPlayerName').textContent = nickname;
+      document.getElementById('termRoomTag').textContent = `房號 ${code}`;
+      document.getElementById('termScenName').textContent = state.scenarioLabel || '標準局';
+
+      startUnifiedClockWatcher();
+      subscribeToRoom(code, (latest) => {
+        const prevRound = session.state ? session.state.round : 1;
+        session.state = latest;
+        if (latest.round > prevRound) {
+          showToast(`第 ${prevRound} 回合已結算！進入第 ${latest.round} 回合。`);
+        }
+        if (latest.status === 'finished' && !session.finishedShown) {
+          session.finishedShown = true;
+          showFinalSummary(latest, myId);
+        }
+        renderMobileTerminal();
+      });
+
+      renderMobileTerminal();
+      showToast(`成功加入房號 ${code}，你已取代「${replacedAi.name}」！`);
+    };
+
+    function getMe() {
+      if (!session.state) return null;
+      return session.state.players.find(p => p.id === session.myPlayerId);
+    }
+
+    window.buyStock = async (stockId, qty) => {
+      const state = session.state;
+      const me = getMe();
+      if (!state || !me || state.status !== 'playing') return;
+      if (me.lockedIn) {
+        showToast('已確認本回合委託，請先按下方「取消委託」再修改！');
+        return;
+      }
+
+      const stock = state.stocks[stockId];
+      const maxAffordable = Math.floor(me.cash / stock.price);
+      const actualQty = Math.min(qty, maxAffordable);
+      if (actualQty <= 0) {
+        showToast('可用現金不足！');
+        return;
+      }
+
+      me.cash -= actualQty * stock.price;
+      me.holdings[stockId] += actualQty;
+      me.roundBought[stockId] += actualQty;
+      renderMobileTerminal();
+      await saveRoomState(session.roomCode, state);
+    };
+
+    window.sellStock = async (stockId, qty) => {
+      const state = session.state;
+      const me = getMe();
+      if (!state || !me || state.status !== 'playing') return;
+      if (me.lockedIn) {
+        showToast('已確認本回合委託，請先按下方「取消委託」再修改！');
+        return;
+      }
+
+      const owned = me.holdings[stockId] || 0;
+      const actualQty = qty === 'ALL' ? owned : Math.min(qty, owned);
+      if (actualQty <= 0) {
+        showToast('目前沒有可賣出的持股！');
+        return;
+      }
+
+      const stock = state.stocks[stockId];
+      me.holdings[stockId] -= actualQty;
+      me.cash += actualQty * stock.price;
+      renderMobileTerminal();
+      await saveRoomState(session.roomCode, state);
+    };
+
+    window.openPieceModal = () => {
+      const state = session.state;
+      const me = getMe();
+      if (!state || !me) return;
+
+      document.getElementById('pieceModalCount').textContent = me.pieces;
+      const list = document.getElementById('piecePeekList');
+
+      if (state.round >= 20) {
+        list.innerHTML = `<div class="text-muted" style="font-size:12px;">第 20 回合起已全場公開所有公式，無需再消耗皮斯偷看。</div>`;
+      } else {
+        list.innerHTML = STOCK_BASE.map(base => {
+          const st = state.stocks[base.id];
+          const curLvl = Math.max(st.publicClueLevel, me.privateClues[base.id] || 0);
+          const maxed = curLvl >= 4;
+          return `
+            <button class="list-btn" ${maxed || me.pieces < 1 ? 'disabled' : ''} onclick="usePieceToPeek('${base.id}')">
               <div>
-                <h2 style="font-size:20px; font-weight:800;">神秘交易所</h2>
-                <p class="muted" style="font-size:12px; margin-top:4px;">24 回合 · 7 檔股票 · 電腦統一秒數倒數</p>
+                <strong>${base.name}</strong>
+                <div class="text-muted" style="font-size:11px;">目前你的線索等級：階段 ${curLvl} / 4</div>
               </div>
-              <span class="chip chip-ok">上限 300s</span>
+              <span class="text-gold font-bold">${maxed ? '已全解鎖' : '偷看下一階段 (-1 ◆)'}</span>
+            </button>
+          `;
+        }).join('');
+      }
+      openModal('pieceModal');
+    };
+
+    window.usePieceForCash = async () => {
+      const state = session.state;
+      const me = getMe();
+      if (!state || !me || me.pieces < 1) {
+        showToast('皮斯不足！');
+        return;
+      }
+      if (state.round >= 20) {
+        showToast('第 20 回合後已無法使用皮斯兌換！');
+        return;
+      }
+      me.pieces -= 1;
+      me.cash += 10000;
+      closeModal('pieceModal');
+      renderMobileTerminal();
+      await saveRoomState(session.roomCode, state);
+      showToast('已消耗 1 顆皮斯，獲得 +10,000 ₩ 現金！');
+    };
+
+    window.usePieceToPeek = async (stockId) => {
+      const state = session.state;
+      const me = getMe();
+      if (!state || !me || me.pieces < 1) return;
+      const st = state.stocks[stockId];
+      const curLvl = Math.max(st.publicClueLevel, me.privateClues[stockId] || 0);
+      if (curLvl >= 4) return;
+
+      me.pieces -= 1;
+      me.privateClues[stockId] = curLvl + 1;
+      closeModal('pieceModal');
+      renderMobileTerminal();
+      await saveRoomState(session.roomCode, state);
+      showToast(`🔍 已在你的手機私下解鎖「${st.name}」階段 ${curLvl + 1} 線索！`);
+    };
+
+    window.openSecretModal = () => {
+      const state = session.state;
+      const me = getMe();
+      if (!state || !me) return;
+      if (me.secretUsed) {
+        showToast('你本場的 Secret 已經使用完畢！');
+        return;
+      }
+      if (me.lockedIn) {
+        showToast('請先取消委託再設定 Secret！');
+        return;
+      }
+
+      const list = document.getElementById('secretStockList');
+      list.innerHTML = STOCK_BASE.map(base => {
+        const selected = me.pendingSecret === base.id;
+        return `
+          <button class="list-btn" style="${selected ? 'border-color:var(--purple); background:var(--purple-bg);' : ''}" onclick="togglePendingSecret('${base.id}')">
+            <div>
+              <strong>${base.name}</strong>
+              <div class="text-muted" style="font-size:11px;">${base.en}</div>
             </div>
+            <span class="text-purple font-bold">${selected ? '✓ 已預約（點擊取消）' : '選擇蓋牌'}</span>
+          </button>
+        `;
+      }).join('');
+      openModal('secretModal');
+    };
 
-            <div class="script-tabs">${scriptTabs}</div>
+    window.togglePendingSecret = async (stockId) => {
+      const me = getMe();
+      if (!me || me.secretUsed) return;
+      me.pendingSecret = (me.pendingSecret === stockId) ? null : stockId;
+      closeModal('secretModal');
+      renderMobileTerminal();
+      await saveRoomState(session.roomCode, session.state);
+      if (me.pendingSecret) {
+        const base = STOCK_BASE.find(d => d.id === stockId);
+        showToast(`🔮 已預約本回合結算時對「${base.name}」發動 Secret！`);
+      } else {
+        showToast('已取消 Secret 預約。');
+      }
+    };
 
-            <div class="lobby-form-grid">
-              <div class="field-box">
-                <label>裝置模式</label>
-                <select id="lobbyMode">
-                  <option value="warroom" ${lobbyState.mode === "warroom" ? "selected" : ""}>大螢幕戰情室</option>
-                  <option value="mobile" ${lobbyState.mode === "mobile" ? "selected" : ""}>手機操盤終端</option>
-                </select>
-              </div>
-              <div class="field-box">
-                <label>提示揭露</label>
-                <select id="lobbyReveal">
-                  <option value="progressive" ${lobbyState.revealMode === "progressive" ? "selected" : ""}>逐步解鎖</option>
-                  <option value="open" ${lobbyState.revealMode === "open" ? "selected" : ""}>全程公開</option>
-                </select>
-              </div>
-              <div class="field-box">
-                <label>玩家暱稱</label>
-                <input id="lobbyNick" value="${lobbyState.nickname}" placeholder="輸入暱稱" />
-              </div>
-              <div class="field-box">
-                <label>每回合秒數（10s ~ 300s）</label>
-                <input id="lobbySec" type="number" min="10" max="300" value="${lobbyState.roundSeconds}" class="mono" />
-              </div>
-            </div>
+    window.handleMobileCommit = async () => {
+      const state = session.state;
+      const me = getMe();
+      if (!state || !me || state.status !== 'playing') return;
 
-            <button class="btn-primary btn-lg" onclick="createRoomAction()">⚡ 建立新房間</button>
+      if (me.lockedIn) {
+        me.lockedIn = false;
+        renderMobileTerminal();
+        await saveRoomState(session.roomCode, state);
+        showToast('已取消委託，可再次修改買賣決定。');
+        return;
+      }
 
-            <div class="join-strip">
-              <input id="joinCodeInput" maxlength="4" value="${lobbyState.joinCode}" placeholder="4 碼房號" style="width:110px; background:var(--bg-0); border:1px solid var(--line); border-radius:8px; padding:8px 10px; font-size:14px;" class="mono" />
-              <input id="joinNickInput" value="${lobbyState.nickname}" placeholder="你的暱稱" style="flex:1; min-width:140px; background:var(--bg-0); border:1px solid var(--line); border-radius:8px; padding:8px 10px; font-size:14px;" />
-              <button class="btn-primary btn-md" onclick="joinRoomAction()">📱 加入房間</button>
-            </div>
-          </div>
-        </div>
-      `;
+      me.lockedIn = true;
+      renderMobileTerminal();
+      await saveRoomState(session.roomCode, state);
+
+      const humans = state.players.filter(p => !p.isAI);
+      const allLocked = humans.length > 0 && humans.every(p => p.lockedIn);
+      if (allLocked && (session.role === 'mobile_host' || state.hostType === 'mobile')) {
+        showToast('每位玩家皆已確認委託，提早進入下回合！');
+        setTimeout(() => settleCurrentRound('全員確認委託'), 350);
+      } else {
+        showToast('✓ 已確認委託！結算前隨時可按取消委託修改。');
+      }
+    };
+
+    function simulateAITrades(state) {
+      state.players.forEach(p => {
+        if (!p.isAI) return;
+
+        if (!p.secretUsed && state.round >= 7 && state.round <= 19 && Math.random() < 0.08) {
+          const randStock = STOCK_BASE[Math.floor(Math.random() * STOCK_BASE.length)].id;
+          p.pendingSecret = randStock;
+        }
+
+        STOCK_BASE.forEach(base => {
+          const st = state.stocks[base.id];
+          const held = p.holdings[base.id] || 0;
+
+          if (held > 0 && Math.random() < 0.35) {
+            const sellQty = Math.max(1, Math.floor(held * (0.3 + Math.random() * 0.5)));
+            p.holdings[base.id] -= sellQty;
+            p.cash += sellQty * st.price;
+          }
+
+          let buyWeight = 0.30;
+          if (st.price <= 2500) buyWeight += 0.25;
+
+          if (p.cash >= st.price && Math.random() < buyWeight) {
+            const maxCanBuy = Math.floor((p.cash * 0.45) / st.price);
+            if (maxCanBuy >= 1) {
+              const buyQty = Math.min(maxCanBuy, 1 + Math.floor(Math.random() * 4));
+              p.cash -= buyQty * st.price;
+              p.holdings[base.id] += buyQty;
+              p.roundBought[base.id] += buyQty;
+            }
+          }
+        });
+      });
     }
 
-    function renderFinished(room) {
-      const root = document.getElementById("appRoot");
-      const sc = SCRIPTS[room.script] || SCRIPTS.classic;
-      const ranked = [...room.players]
-        .map(p => {
-          const stockVal = computeStockValue(p, room.stocks);
-          const netWorth = (Number(p.cash) || 0) + stockVal;
-          return { ...p, stockVal, netWorth };
-        })
-        .sort((a, b) => b.netWorth - a.netWorth);
+    function executeRoundSettlement(state) {
+      const settledRound = state.round;
+      simulateAITrades(state);
 
-      const champion = ranked[0];
-      const rankHtml = ranked.map((p, idx) => {
-        const isTop1 = idx === 0;
-        const reachedGoal = p.netWorth >= 10000000;
-        return `
-          <div class="final-rank-item ${isTop1 ? "top1" : ""} ${p.isAI ? "" : "human"}">
-            <div>
-              <div style="font-weight:800; font-size:14px;">
-                <span class="mono" style="color:var(--accent-2); margin-right:6px;">#${idx + 1}</span>
-                ${p.name}
-                ${reachedGoal ? `<span class="chip chip-ok" style="margin-left:6px;">10,000,000 ₩</span>` : ""}
-              </div>
-              <div class="muted mono" style="font-size:11px; margin-top:3px;">
-                現金 ${formatWon(p.cash)} · 持股 ${formatWon(p.stockVal)} · 皮斯 ${p.pieces || 0}
-              </div>
-            </div>
-            <div style="text-align:right;">
-              <div class="mono" style="font-weight:900; font-size:16px; color:${isTop1 ? "var(--accent-2)" : "var(--text)"};">
-                ${formatWon(p.netWorth)}
-              </div>
-            </div>
-          </div>
-        `;
-      }).join("");
+      const roundBuyVol = {};
+      const totalHeldNow = {};
+      const secretTriggered = {};
+      STOCK_BASE.forEach(b => {
+        roundBuyVol[b.id] = 0;
+        totalHeldNow[b.id] = 0;
+        secretTriggered[b.id] = false;
+      });
 
-      const stockRevealHtml = room.stocks.map((st, idx) => {
-        const diff = st.price - 10000;
-        const pct = ((diff / 10000) * 100).toFixed(1);
-        const cls = diff >= 0 ? "up" : "down";
-        const sign = diff >= 0 ? "+" : "";
-        return `
-          <div class="final-stock-item">
-            <div style="display:flex; justify-content:space-between; align-items:center;">
-              <strong>${st.name}</strong>
-              <span class="mono" style="font-weight:800;">
-                ${formatWon(st.price)}
-                <span class="${cls}" style="margin-left:6px;">(${sign}${pct}%)</span>
-              </span>
-            </div>
-            <div class="muted" style="font-size:11px; line-height:1.4;">${sc.rules[idx] || ""}</div>
-          </div>
-        `;
-      }).join("");
+      state.players.forEach(p => {
+        STOCK_BASE.forEach(b => {
+          roundBuyVol[b.id] += (p.roundBought[b.id] || 0);
+          totalHeldNow[b.id] += (p.holdings[b.id] || 0);
+        });
+        if (p.pendingSecret && !p.secretUsed) {
+          secretTriggered[p.pendingSecret] = true;
+          p.secretUsed = true;
+        }
+      });
 
-      root.innerHTML = `
-        <div class="final-wrap">
-          <div class="final-hero">
-            <div>
-              <div class="chip chip-warn" style="margin-bottom:6px;">24/24 · ${room.code}</div>
-              <h2 style="font-size:22px; font-weight:900;">最終結算</h2>
-              <p class="muted" style="font-size:13px; margin-top:4px;">
-                #${1} <strong style="color:var(--accent-2);">${champion ? champion.name : "-"}</strong>（<strong class="mono">${champion ? formatWon(champion.netWorth) : "-"}</strong>） · ${sc.tag} ${sc.name}
-              </p>
-            </div>
-            <button class="btn-primary btn-lg" onclick="leaveRoom()">🏠 回到首頁</button>
-          </div>
+      STOCK_BASE.forEach(b => {
+        const st = state.stocks[b.id];
+        if (st.secretRemainingRounds > 0) st.secretRemainingRounds -= 1;
+        if (secretTriggered[b.id]) st.secretRemainingRounds = 2;
+      });
 
-          <div class="final-grid">
-            <div class="final-card">
-              <strong style="font-size:15px;">最終排名</strong>
-              <div style="display:flex; flex-direction:column; gap:8px;">${rankHtml}</div>
-            </div>
+      const nextPrices = {};
+      const deferredIds = [];
 
-            <div class="final-card">
-              <strong style="font-size:15px;">收盤與公式</strong>
-              <div style="display:flex; flex-direction:column; gap:7px;">${stockRevealHtml}</div>
-            </div>
-          </div>
+      STOCK_BASE.forEach(b => {
+        const st = state.stocks[b.id];
+        if (st.formulaId === 'classic_follow_banger') {
+          deferredIds.push(b.id);
+          return;
+        }
+        const formulaObj = FORMULA_POOL[st.formulaId];
+        const rawPrice = formulaObj.evalPrice({
+          state,
+          settledRound,
+          stock: st,
+          heldNow: totalHeldNow[b.id],
+          buyVol: roundBuyVol[b.id],
+          totalHeldNow,
+          roundBuyVol,
+          secretTriggered,
+          nextPrices
+        });
+        nextPrices[b.id] = Math.max(MIN_PRICE, rawPrice);
+      });
 
-          <div style="display:flex; justify-content:center; padding-top:4px;">
-            <button class="btn-primary btn-lg" style="min-width:220px;" onclick="leaveRoom()">🏠 回到首頁</button>
-          </div>
-        </div>
-      `;
+      deferredIds.forEach(sid => {
+        const st = state.stocks[sid];
+        const formulaObj = FORMULA_POOL[st.formulaId];
+        const rawPrice = formulaObj.evalPrice({
+          state,
+          settledRound,
+          stock: st,
+          heldNow: totalHeldNow[sid],
+          buyVol: roundBuyVol[sid],
+          totalHeldNow,
+          roundBuyVol,
+          secretTriggered,
+          nextPrices
+        });
+        nextPrices[sid] = Math.max(MIN_PRICE, rawPrice);
+      });
+
+      let upCount = 0, downCount = 0;
+      const reportLines = [];
+
+      STOCK_BASE.forEach(b => {
+        const st = state.stocks[b.id];
+        const oldP = st.price;
+        const newP = nextPrices[b.id];
+        const delta = newP - oldP;
+        const pct = oldP > 0 ? ((delta / oldP) * 100).toFixed(1) : '0.0';
+
+        if (delta > 0) upCount++;
+        else if (delta < 0) downCount++;
+
+        st.prevPrice = oldP;
+        st.price = newP;
+        st.lastDelta = delta;
+        st.lastDeltaPct = pct;
+        st.lastTotalHeld = totalHeldNow[b.id];
+        st.lastBuyVolume = roundBuyVol[b.id];
+        st.history.push(newP);
+
+        if (st.secretRemainingRounds > 0) {
+          reportLines.push(`• <strong>${b.name}</strong>：<span class="text-purple">🔮 Secret 蓋牌隱藏中</span>`);
+        } else {
+          const sign = delta > 0 ? '+' : '';
+          const cls = delta > 0 ? 'text-up' : (delta < 0 ? 'text-down' : 'text-muted');
+          reportLines.push(`• <strong>${b.name}</strong>：${newP.toLocaleString()} ₩ (<span class="${cls}">${sign}${delta.toLocaleString()} / ${sign}${pct}%</span>)`);
+        }
+      });
+
+      state.prevRoundUpCount = upCount;
+      state.prevRoundDownCount = downCount;
+
+      state.players.forEach(p => {
+        p.lockedIn = false;
+        p.pendingSecret = null;
+        STOCK_BASE.forEach(b => { p.roundBought[b.id] = 0; });
+      });
+
+      let unlocked = false;
+      if (settledRound >= MAX_ROUNDS) {
+        state.status = 'finished';
+        state.latestLog = '第 24 回合最終結算完成！最終排名與獎金代幣結算已出爐。';
+      } else {
+        state.round = settledRound + 1;
+        const targetClueLevel = state.ruleMode === 'open'
+          ? 4
+          : (state.round >= 20 ? 4 : state.round >= 15 ? 3 : state.round >= 10 ? 2 : state.round >= 5 ? 1 : 0);
+
+        STOCK_BASE.forEach(b => {
+          if (state.stocks[b.id].publicClueLevel < targetClueLevel) {
+            state.stocks[b.id].publicClueLevel = targetClueLevel;
+            unlocked = true;
+          }
+        });
+        state.latestLog = `第 ${settledRound} 回合已結算（${upCount} 漲 / ${downCount} 跌）。進入第 ${state.round} 回合！`;
+      }
+
+      return { unlocked, settledRound, reportLines };
     }
 
-    function renderWarRoom(room) {
-      const root = document.getElementById("appRoot");
-      const humans = getHumans(room);
-      const startedCount = humans.filter(p => p.gameStarted).length;
-      const lockedCount = humans.filter(p => p.ready).length;
+    function showFinalSummary(state, myId) {
+      const ranked = getRankedPlayers(state);
+      const topTotal = ranked[0].totalAssets;
+      const teamBonus = topTotal >= 10000000;
 
-      const stockCards = room.stocks.map((st, idx) => {
-        const diff = st.price - st.prevPrice;
-        const pct = st.prevPrice ? ((diff / st.prevPrice) * 100).toFixed(1) : "0.0";
-        const cls = diff >= 0 ? "up" : "down";
-        const sign = diff >= 0 ? "+" : "";
-        const isSecret = (st.secretRoundsLeft || 0) > 0;
+      const rowsHtml = ranked.map((p, idx) => {
+        const rank = idx + 1;
+        let zone = rank <= 4 ? '🏠 生活館' : (rank === ranked.length ? '💀 淘汰候補' : '⛓️ 監獄館');
+        let bonusPieces = p.totalAssets >= 6000000 ? 3 : p.totalAssets >= 3000000 ? 2 : p.totalAssets >= 1500000 ? 1 : 0;
+        const isMe = p.id === myId;
         return `
-          <div class="stock-card ${isSecret ? "is-secret" : ""}">
+          <div class="rank-row" style="${isMe ? 'border:1px solid var(--gold);' : ''}">
+            <div>
+              <strong>#${rank} ${p.name}</strong>
+              <div class="text-muted" style="font-size:11px;">${zone} ${bonusPieces > 0 ? `• 獎勵 +${bonusPieces} ◆` : ''}</div>
+            </div>
+            <div class="text-gold mono font-bold">${p.totalAssets.toLocaleString()} ₩</div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('summaryTitle').textContent = '🏆 第 24 回合最終大結算';
+      document.getElementById('summaryBody').innerHTML = `
+        <div style="padding:10px; border-radius:12px; background:${teamBonus ? 'var(--emerald-bg)' : 'var(--bg-input)'}; margin-bottom:12px; font-size:12px;">
+          ${teamBonus
+            ? '🎉 <strong>恭喜達成 1,000 萬韓元團隊任務！</strong> 為全體贏得 1 枚獎金代幣！'
+            : `最高總資產為 <strong>${topTotal.toLocaleString()} ₩</strong>（未達 1,000 萬獎金門檻）。`}
+        </div>
+        ${rowsHtml}
+      `;
+      const btn = document.getElementById('summaryActionBtn');
+      btn.textContent = '🏠 回到首頁';
+      btn.dataset.mode = 'home';
+      openModal('summaryModal');
+    }
+
+    window.handleSummaryContinue = () => {
+      const btn = document.getElementById('summaryActionBtn');
+      const mode = btn.dataset.mode || 'continue';
+      btn.dataset.mode = 'continue';
+      btn.textContent = '繼續操盤';
+      closeModal('summaryModal');
+      if (mode === 'home') {
+        exitToLanding(false);
+      }
+    };
+
+    window.switchMobileTab = (tab) => {
+      session.mobileTab = tab;
+      document.getElementById('tabMarketBtn').classList.toggle('active', tab === 'market');
+      document.getElementById('tabIntelBtn').classList.toggle('active', tab === 'intel');
+      renderMobileTerminal();
+    };
+
+    function renderMobileTerminal() {
+      const state = session.state;
+      const me = getMe();
+      if (!state || !me) return;
+
+      const ranked = getRankedPlayers(state);
+      const myRank = ranked.findIndex(p => p.id === me.id) + 1;
+      let stockVal = 0;
+      STOCK_BASE.forEach(b => { stockVal += (me.holdings[b.id] || 0) * state.stocks[b.id].price; });
+
+      document.getElementById('termRound').textContent = state.round;
+      document.getElementById('termRank').textContent = `#${myRank}/${ranked.length}`;
+      document.getElementById('termPieces').textContent = me.pieces;
+      document.getElementById('termCash').textContent = `${me.cash.toLocaleString()} ₩`;
+      document.getElementById('termStockVal').textContent = `${stockVal.toLocaleString()} ₩`;
+      document.getElementById('termTotal').textContent = `${(me.cash + stockVal).toLocaleString()} ₩`;
+
+      const timerPill = document.getElementById('termTimerPill');
+      timerPill.classList.remove('hidden');
+      applyTimerUrgencyVisual(state.timeLeft);
+
+      const secBtn = document.getElementById('mobSecretBtn');
+      if (me.pendingSecret) {
+        const base = STOCK_BASE.find(d => d.id === me.pendingSecret);
+        secBtn.className = 'btn-secret-dock active';
+        secBtn.textContent = `🔮 Secret: ${base.name}`;
+      } else if (me.secretUsed) {
+        secBtn.className = 'btn-secret-dock';
+        secBtn.style.opacity = '0.45';
+        secBtn.textContent = '🔮 Secret (已用)';
+      } else {
+        secBtn.className = 'btn-secret-dock';
+        secBtn.style.opacity = '1';
+        secBtn.textContent = '🔮 Secret (1/1)';
+      }
+
+      const commitBtn = document.getElementById('mobCommitBtn');
+      if (state.status === 'finished') {
+        commitBtn.className = 'btn-commit-dock locked';
+        commitBtn.textContent = '🏠 回到首頁';
+        commitBtn.onclick = () => exitToLanding(false);
+      } else if (me.lockedIn) {
+        commitBtn.className = 'btn-commit-dock locked';
+        commitBtn.textContent = '✓ 已確認委託（點擊取消委託）';
+        commitBtn.onclick = () => handleMobileCommit();
+      } else {
+        commitBtn.className = 'btn-commit-dock';
+        commitBtn.textContent = `確認委託（第 ${state.round} 回合）`;
+        commitBtn.onclick = () => handleMobileCommit();
+      }
+
+      const marketEl = document.getElementById('mobMarketView');
+      const intelEl = document.getElementById('mobIntelView');
+      if (session.mobileTab === 'market') {
+        marketEl.classList.remove('hidden');
+        intelEl.classList.add('hidden');
+      } else {
+        marketEl.classList.add('hidden');
+        intelEl.classList.remove('hidden');
+      }
+
+      marketEl.innerHTML = STOCK_BASE.map(base => {
+        const st = state.stocks[base.id];
+        const isSecret = st.secretRemainingRounds > 0;
+        const owned = me.holdings[base.id] || 0;
+        const clueLvl = Math.max(st.publicClueLevel, me.privateClues[base.id] || 0);
+        const isUp = st.lastDelta >= 0;
+        const sign = st.lastDelta > 0 ? '+' : '';
+        const deltaClass = st.lastDelta > 0 ? 'text-up' : (st.lastDelta < 0 ? 'text-down' : 'text-muted');
+
+        return `
+          <div class="stock-card ${isSecret ? 'secret-active' : ''}">
             <div class="stock-top">
               <div>
-                <div class="stock-name">${st.name}</div>
-                <div class="mono" style="font-size:10px; color:${st.color};">${st.id}</div>
+                <div class="stock-name-row">
+                  <span class="stock-name">${base.name}</span>
+                  ${clueLvl >= 3 ? `<span class="room-pill" style="font-size:10px;">${st.formulaTag}</span>` : ''}
+                  ${isSecret ? `<span class="tag-secret">🔮 蓋牌剩 ${st.secretRemainingRounds} 回</span>` : ''}
+                </div>
+                <div class="stock-sub">
+                  你持有：<strong style="color:#fff;" class="mono">${owned} 股</strong> •
+                  全場總持有：<strong class="mono">${isSecret ? '???' : st.lastTotalHeld + ' 股'}</strong>
+                </div>
               </div>
-              ${isSecret ? `<span class="chip chip-secret">${st.secretRoundsLeft}T</span>` : ""}
+              <div class="stock-price-box">
+                <div class="stock-price ${isSecret ? 'text-purple' : deltaClass}">
+                  ${isSecret ? '??? ₩' : st.price.toLocaleString() + ' ₩'}
+                </div>
+                <div class="stock-delta ${isSecret ? 'text-purple' : deltaClass}">
+                  ${isSecret ? '資訊隱藏中' : `${sign}${st.lastDelta.toLocaleString()} (${sign}${st.lastDeltaPct}%)`}
+                </div>
+              </div>
             </div>
-            <div>
-              <div class="stock-price mono">${formatWon(st.price)}</div>
-              <div class="stock-chg mono ${cls}">${sign}${diff.toLocaleString()} (${sign}${pct}%)</div>
+
+            <div class="spark-row">
+              <div style="font-size:11px; color:var(--text-muted);">
+                上回全場買入：<strong class="mono" style="color:#fff;">${isSecret ? '???' : st.lastBuyVolume + ' 股'}</strong>
+              </div>
+              ${isSecret ? '<span class="text-purple" style="font-size:11px; font-weight:800;">走勢隱藏</span>' : renderSparklineSVG(st.history, isUp)}
             </div>
-            ${buildSparkSvg(st.history, st.color)}
-            <div class="stock-meta mono">
-              <span>${st.totalHeld || 0}股</span>
-              <span>買${st.lastBought || 0}/賣${st.lastSold || 0}</span>
+
+            <div class="clue-box">${st.clues[clueLvl]}</div>
+
+            <div class="trade-btns">
+              <button class="btn-trade btn-buy" onclick="buyStock('${base.id}', 1)">+買 1</button>
+              <button class="btn-trade btn-buy" onclick="buyStock('${base.id}', 5)">+買 5</button>
+              <button class="btn-trade btn-sell" onclick="sellStock('${base.id}', 1)">賣 1</button>
+              <button class="btn-trade btn-sell" onclick="sellStock('${base.id}', 'ALL')">全賣</button>
             </div>
-            <div class="stock-rule">${getStockHintText(room, idx)}</div>
           </div>
         `;
-      }).join("");
+      }).join('');
 
-      const maxHeld = Math.max(1, ...room.stocks.map(s => s.totalHeld || 0));
-      const flowRows = room.stocks.map(st => {
-        const h = st.totalHeld || 0;
+      const legendPills = STOCK_BASE.map(base => {
+        const st = state.stocks[base.id];
+        const pct = (((st.price - INITIAL_PRICE) / INITIAL_PRICE) * 100).toFixed(1);
+        const sign = pct > 0 ? '+' : '';
+        const dim = focusedTraceStockId && focusedTraceStockId !== base.id ? 'dim' : '';
+        return `
+          <button class="trace-pill ${dim}" onclick="toggleTraceFocus('${base.id}')">
+            <span class="trace-dot" style="background:${base.color};"></span>
+            <span>${base.name}</span>
+            <span class="mono">${sign}${pct}%</span>
+          </button>
+        `;
+      }).join('');
+
+      const formulaListHtml = STOCK_BASE.map(base => {
+        const st = state.stocks[base.id];
+        const clueLvl = Math.max(st.publicClueLevel, me.privateClues[base.id] || 0);
+        return `
+          <div style="padding:8px 10px; border-radius:9px; background:var(--bg-input); border:1px solid var(--border); margin-bottom:6px; font-size:11.5px;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:3px;">
+              <strong>${base.name}</strong>
+              <span class="text-gold mono">階段 ${clueLvl}/4</span>
+            </div>
+            <div style="color:#e2e8f0; line-height:1.45;">${st.clues[clueLvl]}</div>
+          </div>
+        `;
+      }).join('');
+
+      intelEl.innerHTML = `
+        <div class="panel-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <span style="font-size:13px; font-weight:900;">📈 7 檔股票累計漲幅 Trace ${focusedTraceStockId ? `(聚焦 ${state.stocks[focusedTraceStockId].name})` : ''}</span>
+            <span class="text-muted" style="font-size:10px;">基準 10,000 ₩</span>
+          </div>
+          <div class="trace-svg-wrap">${renderReturnTraceSVG(state.stocks, focusedTraceStockId)}</div>
+          <div class="trace-legend">${legendPills}</div>
+        </div>
+        <div class="panel-box">
+          <div style="font-size:13px; font-weight:900; margin-bottom:6px;">📢 最新盤勢摘要</div>
+          <div style="font-size:12px; color:#cbd5e1;">${state.latestLog}</div>
+        </div>
+        <div class="panel-box">
+          <div style="font-size:13px; font-weight:900; margin-bottom:8px;">🏆 7 人即時資產排名</div>
+          ${ranked.map((p, idx) => `
+            <div class="rank-row" style="${p.id === me.id ? 'border:1px solid var(--gold);' : ''}">
+              <div>
+                <strong>#${idx + 1} ${p.name}</strong>
+                <span class="text-muted" style="font-size:11px; margin-left:6px;">${p.isAI ? 'AI' : (p.lockedIn ? '✓ 已確認' : '操盤中')}</span>
+              </div>
+              <div class="text-gold mono font-bold">${p.totalAssets.toLocaleString()} ₩</div>
+            </div>
+          `).join('')}
+        </div>
+        <div class="panel-box">
+          <div style="font-size:13px; font-weight:900; margin-bottom:8px;">🧩 公式與線索情報</div>
+          ${formulaListHtml}
+        </div>
+      `;
+    }
+
+    function renderHostDashboard() {
+      const state = session.state;
+      if (!state) return;
+
+      document.getElementById('hostRoomBadge').textContent = `#${session.roomCode}`;
+      document.getElementById('wrFlowRoom').textContent = `#${session.roomCode}`;
+      document.getElementById('hostRoundBadge').textContent = `${state.round}/${MAX_ROUNDS}`;
+      const humans = state.players.filter(p => !p.isAI);
+      const lockedHumans = humans.filter(p => p.lockedIn);
+      document.getElementById('hostReadyLabel').textContent = `確認 ${lockedHumans.length}/${humans.length}`;
+      applyTimerUrgencyVisual(state.timeLeft);
+
+      document.getElementById('wrTickerTrack').innerHTML = STOCK_BASE.map(b => {
+        const st = state.stocks[b.id];
+        const sign = st.lastDelta >= 0 ? '+' : '';
+        const cls = st.lastDelta > 0 ? 'text-up' : (st.lastDelta < 0 ? 'text-down' : 'text-muted');
+        return `<span class="mono"><strong>${b.name}</strong> ${st.price.toLocaleString()} ₩ <span class="${cls}">${sign}${st.lastDeltaPct}%</span></span>`;
+      }).join(' <span class="text-muted">|</span> ');
+
+      document.getElementById('hostStocksGrid').innerHTML = STOCK_BASE.map(base => {
+        const st = state.stocks[base.id];
+        const isSecret = st.secretRemainingRounds > 0;
+        const sign = st.lastDelta > 0 ? '+' : '';
+        const deltaClass = st.lastDelta > 0 ? 'text-up' : (st.lastDelta < 0 ? 'text-down' : 'text-muted');
+
+        return `
+          <div class="wr-stock-card ${isSecret ? 'secret-active' : ''}">
+            <div class="stock-top">
+              <div>
+                <div class="wr-stock-name">${base.name}</div>
+                <div class="mono" style="font-size:10px; color:${base.color};">${base.id.toUpperCase()}</div>
+              </div>
+              <div class="stock-price-box">
+                <div class="wr-stock-price mono ${isSecret ? 'text-purple' : deltaClass}">
+                  ${isSecret ? '??? ₩' : st.price.toLocaleString() + ' ₩'}
+                </div>
+                <div class="wr-stock-chg mono ${isSecret ? 'text-purple' : deltaClass}">
+                  ${isSecret ? '蓋牌中' : `${sign}${st.lastDelta.toLocaleString()} (${sign}${st.lastDeltaPct}%)`}
+                </div>
+              </div>
+            </div>
+            <div class="wr-stock-meta mono">
+              <span>${isSecret ? '???' : st.lastTotalHeld}股</span>
+              <span>買${isSecret ? '?' : st.lastBuyVolume}</span>
+            </div>
+            <div class="wr-stock-rule">${st.clues[st.publicClueLevel]}</div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('wrFocusLabel').textContent = focusedTraceStockId ? `· ${state.stocks[focusedTraceStockId].name}` : '';
+      document.getElementById('wrChartBox').innerHTML = renderWarroomMultiChart(state.stocks, focusedTraceStockId);
+      document.getElementById('wrLegendBox').innerHTML = STOCK_BASE.map(b => {
+        const dim = focusedTraceStockId && focusedTraceStockId !== b.id ? 'dim' : '';
+        return `
+          <button class="wr-pill ${dim}" onclick="toggleTraceFocus('${b.id}')">
+            <span class="wr-dot" style="background:${b.color};"></span>
+            <span>${b.name}</span>
+          </button>
+        `;
+      }).join('');
+
+      const maxHeld = Math.max(1, ...STOCK_BASE.map(b => state.stocks[b.id].lastTotalHeld || 0));
+      document.getElementById('wrFlowList').innerHTML = STOCK_BASE.map(b => {
+        const h = state.stocks[b.id].lastTotalHeld || 0;
         const pct = Math.min(100, Math.round((h / maxHeld) * 100));
         return `
-          <div class="flow-row">
-            <span style="font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${st.name}</span>
-            <div class="bar-track"><div class="bar-fill" style="width:${pct}%;"></div></div>
-            <span class="mono muted" style="text-align:right;">${h}股</span>
+          <div class="wr-flow-row">
+            <span style="font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${b.name}</span>
+            <div class="wr-bar-track"><div class="wr-bar-fill" style="width:${pct}%;"></div></div>
+            <span class="mono text-muted" style="text-align:right;">${h}股</span>
           </div>
         `;
-      }).join("");
+      }).join('');
 
-      const feedItems = (room.feed || []).slice(0, 12).map(msg => `
-        <div class="feed-item">${msg}</div>
-      `).join("");
+      document.getElementById('hostLogBox').innerHTML = `<div class="wr-feed-item">${state.latestLog}</div>`;
 
-      const ranked = [...room.players]
-        .map(p => ({ ...p, netWorth: computeNetWorth(p, room.stocks) }))
-        .sort((a, b) => b.netWorth - a.netWorth);
-
-      const rankRows = ranked.map((p, i) => `
-        <div class="rank-row ${p.isAI ? "" : "human"}">
-          <span>
-            <strong class="mono" style="color:var(--accent-2);">#${i + 1}</strong>
-            ${p.name} ${p.isAI ? "" : (p.ready ? '<span class="chip chip-ok" style="padding:1px 6px;">已確認</span>' : (p.gameStarted ? '<span class="chip" style="padding:1px 6px;">就緒</span>' : '<span class="chip chip-warn" style="padding:1px 6px;">待開始</span>'))}
-          </span>
-          <span class="mono" style="font-weight:700;">${formatWon(p.netWorth)}</span>
-        </div>
-      `).join("");
-
-      const legendPills = room.stocks.map((st, idx) => `
-        <button class="legend-pill ${focusedStockIdx !== null && focusedStockIdx !== idx ? "dimmed" : ""}" onclick="focusedStockIdx = (focusedStockIdx === ${idx} ? null : ${idx}); render();">
-          <span class="dot" style="background:${st.color};"></span>
-          <span>${st.name}</span>
-        </button>
-      `).join("");
-
-      let controlArea = "";
-      if (room.status !== "playing") {
-        if (humans.length === 0) {
-          controlArea = `<button class="btn-primary btn-sm" onclick="directStartAIOrRoom()">▶ 直接開始</button>`;
-        } else {
-          controlArea = `
-            <span class="chip chip-warn" style="font-size:10px;">開始 ${startedCount}/${humans.length}</span>
-            <button class="btn-ghost btn-sm" onclick="directStartAIOrRoom()">直接開始</button>
-          `;
-        }
-      } else {
-        controlArea = `<span class="chip chip-ok" style="font-size:10px;">確認 ${lockedCount}/${humans.length}</span>`;
-      }
-
-      root.innerHTML = `
-        <div class="warroom-page">
-          <div class="stocks-row">${stockCards}</div>
-          <div class="bottom-grid">
-            <div class="panel">
-              <div class="panel-hd">
-                <span class="panel-title">走勢圖 ${focusedStockIdx !== null ? `· ${room.stocks[focusedStockIdx].name}` : ""}</span>
-                <div style="display:flex; gap:6px; align-items:center;">
-                  <button class="btn-ghost btn-sm" onclick="openQrModal()">QR Code</button>
-                  ${controlArea}
-                </div>
-              </div>
-              <div class="chart-box">${buildMultiSeriesSvg(room.stocks, focusedStockIdx)}</div>
-              <div class="legend-pills">${legendPills}</div>
-            </div>
-
-            <div class="mid-split">
-              <div class="panel">
-                <div class="panel-hd">
-                  <span class="panel-title">持股分布</span>
-                  <span class="mono muted" style="font-size:10px;">#${room.code}</span>
-                </div>
-                <div class="flow-list">${flowRows}</div>
-              </div>
-              <div class="panel">
-                <div class="panel-hd">
-                  <span class="panel-title">快訊</span>
-                </div>
-                <div class="feed-list">${feedItems}</div>
-              </div>
-            </div>
-
-            <div class="panel">
-              <div class="panel-hd">
-                <span class="panel-title">資產排行</span>
-                <span class="chip" style="font-size:10px;">${SCRIPTS[room.script]?.name || room.script}</span>
-              </div>
-              <div class="rank-list">${rankRows}</div>
-            </div>
+      const ranked = getRankedPlayers(state);
+      document.getElementById('hostLeaderboard').innerHTML = ranked.map((p, idx) => `
+        <div class="wr-rank-row ${p.isAI ? '' : 'human'}">
+          <div>
+            <strong class="mono text-gold">#${idx + 1}</strong>
+            <span>${p.name}</span>
+            <span class="text-muted" style="font-size:10px; margin-left:4px;">${p.isAI ? 'AI' : (p.lockedIn ? '✓已確認' : '思考中')}</span>
           </div>
+          <div class="mono font-bold">${p.totalAssets.toLocaleString()} ₩</div>
         </div>
-      `;
+      `).join('');
     }
 
-    function renderMobile(room) {
-      const root = document.getElementById("appRoot");
-      const pIdx = findMyPlayerIndex(room);
-      const me = pIdx >= 0 ? room.players[pIdx] : room.players[0];
-      const netWorth = computeNetWorth(me, room.stocks);
-      const isLocked = Boolean(me.ready);
-      const isWaitingStart = room.status !== "playing";
-      const humans = getHumans(room);
-      const startedCount = humans.filter(p => p.gameStarted).length;
-
-      const stockListHtml = room.stocks.map((st, idx) => {
-        const diff = st.price - st.prevPrice;
-        const pct = st.prevPrice ? ((diff / st.prevPrice) * 100).toFixed(1) : "0.0";
-        const cls = diff >= 0 ? "up" : "down";
-        const owned = Number((me.holdings && me.holdings[st.id]) || 0);
-        const draftVal = Number(mobileDraft.orders[st.id] || 0);
-        const disabledInput = isLocked || isWaitingStart;
-
-        return `
-          <div class="m-stock-card">
-            <div class="m-stock-head">
-              <div>
-                <div style="font-weight:800; font-size:14px;">${st.name} <span class="mono muted" style="font-size:11px;">(${st.id})</span></div>
-                <div class="muted" style="font-size:11px;">持有 <strong>${owned}</strong> · 全場 ${st.totalHeld || 0}</div>
-              </div>
-              <div style="text-align:right;">
-                <div class="mono" style="font-weight:800; font-size:15px;">${formatWon(st.price)}</div>
-                <div class="mono ${cls}" style="font-size:11px; font-weight:700;">${diff >= 0 ? "+" : ""}${pct}%</div>
-              </div>
-            </div>
-            <div style="font-size:11px; color:#cbd5e1; background:var(--bg-2); padding:6px 8px; border-radius:7px;">
-              ${getStockHintText(room, idx)}
-            </div>
-            <div class="trade-controls">
-              <input type="number" class="mono" value="${draftVal}" ${disabledInput ? "disabled" : ""} onchange="setDraftQty('${st.id}', this.value)" />
-              <button class="btn-sm" ${disabledInput ? "disabled" : ""} onclick="adjustDraftQty('${st.id}', 1)">+1 買</button>
-              <button class="btn-sm" ${disabledInput ? "disabled" : ""} onclick="adjustDraftQty('${st.id}', -1)">-1 賣</button>
-              <button class="btn-ghost btn-sm" ${disabledInput ? "disabled" : ""} onclick="mobileDraft.orders['${st.id}']=0; render();">清除</button>
-            </div>
-          </div>
-        `;
-      }).join("");
-
-      const waitingBanner = isWaitingStart ? `
-        <div class="m-stock-card" style="border-color:rgba(245,158,11,0.55); background:rgba(245,158,11,0.08);">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-            <div style="font-weight:800; font-size:13px; color:var(--accent-2);">開始 ${startedCount}/${humans.length}</div>
-            <div style="display:flex; gap:6px;">
-              <button class="btn-primary btn-md" ${me.gameStarted ? "disabled" : ""} onclick="playerClickStartGame()">${me.gameStarted ? "已按開始" : "開始遊戲"}</button>
-              ${humans.length === 0 ? `<button class="btn-ghost btn-md" onclick="directStartAIOrRoom()">直接開始</button>` : ""}
-            </div>
-          </div>
-        </div>
-      ` : "";
-
-      root.innerHTML = `
-        <div class="mobile-page">
-          ${waitingBanner}
-          <div class="wallet-bar">
-            <div>
-              <div class="muted" style="font-size:11px;">現金</div>
-              <div class="wallet-val mono">${formatWon(me.cash)}</div>
-            </div>
-            <div>
-              <div class="muted" style="font-size:11px;">總資產</div>
-              <div class="wallet-val mono" style="color:var(--accent-2);">${formatWon(netWorth)}</div>
-            </div>
-            <div>
-              <div class="muted" style="font-size:11px;">皮斯</div>
-              <div class="wallet-val mono">${me.pieces || 0}</div>
-            </div>
-          </div>
-
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn-sm" style="flex:1;" onclick="usePieceAction('clue')">提示 (-1 皮斯)</button>
-            <button class="btn-sm" style="flex:1;" onclick="usePieceAction('cash')">+25k ₩ (-1 皮斯)</button>
-          </div>
-
-          ${stockListHtml}
-        </div>
-
-        <div class="sticky-footer">
-          <div class="sticky-footer-inner">
-            <span class="chip ${isLocked ? "chip-ok" : ""}">${isWaitingStart ? "待開始" : (isLocked ? "已鎖定" : "未鎖定")}</span>
-            <div style="display:flex; gap:8px;">
-              ${!isLocked
-                ? `<button class="btn-primary btn-md" ${isWaitingStart ? "disabled" : ""} onclick="submitMobileOrders()">確認委託</button>`
-                : `<button class="btn-ghost btn-md" ${isWaitingStart ? "disabled" : ""} onclick="cancelMobileOrders()">取消委託</button>`}
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    function render() {
-      if (!currentRoom) {
-        renderLobby();
-        return;
+    window.exitToLanding = async (fromRemoteAbort = false) => {
+      const code = session.roomCode;
+      const wasHost = session.role === 'screen_host' || session.role === 'mobile_host';
+      if (session.hostTimer) clearInterval(session.hostTimer);
+      if (fsUnsub) {
+        fsUnsub();
+        fsUnsub = null;
       }
-      document.getElementById("roomChip").style.display = "inline-flex";
-      document.getElementById("roomChip").textContent = `#${currentRoom.code}`;
-      document.getElementById("roundChip").style.display = "inline-flex";
-      document.getElementById("roundChip").textContent = `${currentRoom.round}/${currentRoom.maxRounds}`;
-      document.getElementById("qrBtn").style.display = "inline-flex";
-      document.getElementById("exitBtn").style.display = "inline-flex";
-      syncTimeLeftFromRoom(currentRoom);
-      updateTimerDisplay();
-      renderTicker(currentRoom);
+      activeSubRoom = null;
+      activeSubCallback = null;
+      session.role = 'landing';
+      session.roomCode = null;
+      session.state = null;
+      focusedTraceStockId = null;
+      showView('landingView');
 
-      if (currentRoom.status === "finished") {
-        renderFinished(currentRoom);
-        return;
+      if (!fromRemoteAbort && wasHost && code) {
+        try {
+          fsDb = fsDb || ensureFirestore();
+          if (fsDb) {
+            await fsDb.collection('rooms').doc(code).set({ status: 'aborted', updatedAt: Date.now() }, { merge: true });
+          }
+        } catch (e) {}
       }
+    };
 
-      if (lobbyState.mode === "mobile") {
-        renderMobile(currentRoom);
-      } else {
-        renderWarRoom(currentRoom);
+    window.addEventListener('DOMContentLoaded', () => {
+      ensureFirestore();
+      updateSyncStatusBadge();
+      const params = new URLSearchParams(window.location.search);
+      const roomParam = params.get('room');
+      if (roomParam && roomParam.length === 4) {
+        openJoinModal(roomParam);
       }
-    }
-
-    window.addEventListener("DOMContentLoaded", async () => {
-      startTickerLoop();
-      const params = new URLSearchParams(location.search);
-      const qRoom = params.get("room");
-      if (qRoom && /^\d{4}$/.test(qRoom)) {
-        lobbyState.joinCode = qRoom;
-        lobbyState.mode = "mobile";
-      }
-      render();
-      await initFirebase();
     });
   </script>
 </body>
